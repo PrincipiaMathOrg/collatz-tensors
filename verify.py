@@ -1,0 +1,13 @@
+"""Run all finite examples and checks with assertions enabled."""
+from pathlib import Path
+import subprocess
+import sys
+
+if __name__ == "__main__":
+    root = Path(__file__).resolve().parent
+    for name in ("examples", "crossings", "atgd_reversal_semigroup",
+                 "atgd_substitution_tensor", "atgd_return_incidence"):
+        print(f"Running {name}", flush=True)
+        subprocess.run([sys.executable, "-E", "-B", f"checks/{name}.py"],
+                       cwd=root, check=True)
+    print("All finite checks passed.")
