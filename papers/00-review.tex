@@ -393,4 +393,21 @@ A single weight in 06 now supports comparisons at different clocks and from inte
 For the cycle argument in 07, the manuscript names the logarithmic estimate and gives a finite calculation. In other papers, some choices of sufficient conditions require outside results while alternative statements avoid them. The paper-specific bookmarks give the exact scope of each option.
 
 \sources{The \href{\repo/tree/main/papers}{paper index} gives all four rounds, links to the ten manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 96 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
+\newpage
+\section{Three tests developed after the ratings}
+
+These additions came after the four rounds of ratings. They test three ways one might try to turn the informal arguments into proofs.
+
+\heading{\articlelink{09-inverse-histories}{09. Can one reverse path outweigh all successful choices?}}
+Shift each address up by one. From $v$, try $2v/3$ with probability $p$ and otherwise take $2v-1$. Stop on a failed division. Write $Z_j$ for $3^j$ times the chance of completing $j$ divisions. Its mean over a full ternary period equals one.
+
+On any extra cycle the path that keeps following the lap backwards always succeeds. At $p=5/7$ its contribution to $Z_j$ grows exponentially, because there are more than five odd departures per eight steps. Even a subexponential upper along a subsequence at the specified target would contradict that. At $p=3/4$ the full sum $\sum_j Z_j$ is finite for every target, yet cyclic contributions could still decay too slowly. See \textbf{J} on page 18. This cycle test needs \textbf{E} on page 6 for escape.
+
+\heading{\articlelink{10-paired-bases}{10. How much weight survives the worst prefix?}}
+Give each start the smallest of the weights $2^{K_j-5j/8}$ over its prefixes, where $K_j$ is the odd count. Divide by the start and add. The sum converges without any time bound. A least counterexample retains full weight and forces a strictly positive excess in one trit class.
+
+Strip the factors of two and reverse $x\mapsto4x+1$ on odd inputs when possible. If $G_c$ is the combined weight of the groups rooted at $c\bmod3$, then $60G_2\le7G_1+54G_0$ would suffice for full Collatz. A complete rational basin violates this comparison. Page 20 adds a simultaneous binary and ternary interval condition which the basin fails. Either \textbf{H} or \textbf{U} would suffice on the positive integers. Both signs are still open.
+
+\heading{\articlelink{03-digit-addition}{03. How much can a potential learn from digit frequencies?}}
+A continuous leading score using every fixed modulus, the logarithmic mantissa and binary block frequencies by relative position cannot supply \textbf{V}. Tripling permutes suitable periodic patterns. Pulling back these patterns yields fair digits and forces the same leading value on all large inputs. The long rises contradict this value. Pages 10--13 give the proof. The sign of the actual time average in \textbf{S} remains undecided.
 \end{document}

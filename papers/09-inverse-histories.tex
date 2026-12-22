@@ -7,7 +7,7 @@
 \newcommand{\forw}{\mathcal F}
 \begin{document}
 \paper{09}{Inverse histories}{Two readings of the same trajectories}
-\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. The cycle argument applies to every possible least period.}
+\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. Every cycle argument applies to every possible least period.}
 
 \section{Why the argument might work}
 
@@ -461,4 +461,126 @@ by Stirling's formula, the count follows from the bijection on page 2. For the w
 At a cycle minimum $y$ the first step is odd. Thus $1-Q\ge1/(3y+1)$ from that factor alone. A joint bound $o(1/Y)$ on the defects of all cycles above $Y$ would exclude one with $Y\le y<2Y$ for large $Y$. Counting all passing starts with charge $1/x$ leaves at least $2^{-(1-H(\alpha))l-o(l)}$ on one interval. Overlapping tests of the given kind cannot supply the needed bound by this direct count. The proof imposes no later trajectory constraint on the starts it counts.
 
 \status{The estimate $\mathcal D\le1/2$ on the domain of L would also suffice with E. The geometric remainder on page 13 is uncontrolled. The entropy obstruction only concerns tests fixed inside the initial digit window.}
+\newpage
+\section{Stopping at a specified number of divisions}
+\label{sec:probability}
+
+\heading{An alternative heuristic.}
+Make a random choice each time an inverse history can be extended. A division by three ought to cost a factor of three because the current address must be in the right residue class. On an integer cycle, there is a specific successful choice at every step, however many times we go around. Can the probability of that one sequence exceed the entire budget for surviving the divisions?
+
+The shift $s=y+1$ from \articlelink{10-paired-bases}{Paper 10} makes the reverse experiment particularly simple. Fix an integer $s\ge2$ and $0<p<1$. Start at $s$. At each step, independently, make one of two choices at the current integer $v$.
+\[
+ \begin{array}{ccl}
+ \toprule
+ \text{Probability}&\text{Update}&\text{Condition}\\
+ \midrule
+ 1-p & v\mapsto 2v-1 & \text{always allowed}\\
+ p   & v\mapsto 2v/3 & 3\mid v\\
+ \bottomrule
+ \end{array}
+\]
+Stop at the first failed division. Let $J$ count the successful divisions and set
+\[
+             Z_j(p,s)=3^j\PP_{p,s}(J\ge j),\qquad j\ge1.
+\]
+The branch $2v/3$ reverses an odd departure of the unshifted shortcut. The other branch reverses an even departure.
+
+\begin{proposition}
+Over any complete residue system modulo $3^j$ represented by integers $s\ge2$, the average of $Z_j(p,s)$ is exactly one.
+\end{proposition}
+\begin{proof}
+Generate the choices without checking legality, up to and including division number $j$. The list is almost surely finite. For a fixed list, every update on the branch $2v-1$ permutes the remaining ternary residues. A division requires a multiple of three and maps the allowed classes bijectively to those at one lower precision. Hence precisely one initial residue works. Average over the lists.
+\end{proof}
+
+For example $Z_1$ equals $3/(2-p)$ on $s\equiv0\bmod3$, vanishes on $s\equiv1\bmod3$, and equals $3(1-p)/(2-p)$ on $s\equiv2\bmod3$. The first and last expressions move in opposite directions with $p$.
+
+\newpage
+\subsection{A summable series at one choice of probability}
+
+A success list ending at the $j$th division determines an even shifted ancestor $D\ge2$. Reading forward, $D-1$ reaches $s-1$ after $n$ steps of grade $j$. Conversely every such arrival from an even $D$ gives one list, since the first forward departure is odd. This gives
+\begin{equation}
+ Z_j(p,s)=\sum_{\substack{D\ge2\ {\rm even},\ n\ge1\\
+                \T^n(D-1)=s-1,\ k_n(D-1)=j}}
+           (3p)^j(1-p)^{n-j},                         \label{eq:prefixprob}
+\end{equation}
+where $k_n(x)$ is the number of odd departures.
+
+\begin{theorem}\label{th:sum34}
+For every fixed $s\ge2$, let $Q_s=0$ if $s-1$ is nonperiodic. Otherwise let $Q_s=3^K/2^S$ for its least period of length $S$ and grade $K$. Then
+\[
+ \sum_{j\ge1} Z_j(3/4,s)
+ \le \frac{s^2}{1-Q_s^2}
+                    \sum_{\substack{D\ge2\\2\mid D}}D^{-2}<\infty .
+\]
+In particular $Z_j(3/4,s)\to0$, despite the exact mean on page 16.
+\end{theorem}
+\begin{proof}
+At $p=3/4$ the summand is $(3^j/2^n)^2$. The shifted recurrence
+\[
+             2D_{i+1}=3^{e_i}D_i+1-e_i
+\]
+with $e_i$ the unshifted parity gives $3^j D/2^n\le s$. Each $D$ contributes at most once if $s-1$ is nonperiodic. Otherwise, after its first arrival the additional visits are separated by exactly one period. Each multiplies the summand by $Q_s^2<1$. The strict inequality follows from at least one positive additive term on a lap. A wholly odd lap would increase strictly. Sum the geometric series and then sum over $D$.
+\end{proof}
+
+\heading{What summability misses.}
+The factor $1/(1-Q_s^2)$ permits arbitrarily slow exponential decay along a hypothetical cycle with a small defect per odd step. Convergence of the series by itself therefore poses no contradiction.
+
+\newpage
+\subsection{The rate that would exclude every extra cycle}
+
+Write $\gamma=\lgx 3$. For $t=-\lgx(1-p)$ the summand in \eqref{eq:prefixprob} factors as
+\[
+ (3p)^j(1-p)^{n-j} =
+     [3p(1-p)^{\gamma-1}]^j\big(3^j/2^n\big)^t.
+\]
+The first factor equals one for $p=3/4$. For $p=5/7$ its base is strictly greater than one. Applying the same summation argument to the second factor cannot remove this difference.
+
+\target{J}{A probability bound on any sequence of depths}
+For each integer $s\ge34$, prove at least one of the following two inequalities. The choice may depend on $s$.
+\[
+\begin{split}
+ \liminf_{j\to\infty} Z_j(5/7,s)^{1/j}&\le1,\\
+ \liminf_{j\to\infty} Z_j(3/4,s)^{1/j}&\le 2^{-2(8/5-\gamma)} .
+\end{split}
+\]
+
+\begin{theorem}
+J excludes every additional positive cycle. J and E together imply full Collatz.
+\end{theorem}
+\begin{proof}
+Take an extra cycle of least period $S$ and grade $K$. Its minimum $s-1$ exceeds 32. As on page 6, $8K>5S$. Follow the unique predecessor \emph{on the cycle} until the $j$th division. This works for every $j$, using
+\[
+                        n=(S/K)j+O_s(1)
+\]
+steps. One term of \eqref{eq:prefixprob} therefore gives a lower limit of the $j$th roots at least $3p(1-p)^{S/K-1}$.
+
+For $p=5/7$ this is strictly greater than $(15/7)(2/7)^{3/5}>1$, since $15^5\cdot2^3>7^8$. For $p=3/4$ it equals $2^{-2(S/K-\gamma)}$, strictly greater than the second threshold. This contradicts either choice in J. The forward-path argument on page 6 supplies the conclusion with E.
+\end{proof}
+
+\status{The inequality at $5/7$ asks only for subexponential growth along a subsequence. The proved bound at $3/4$ does not imply this.}
+
+\newpage
+\subsection{Why the order of the quantifiers matters}
+
+The proof used every sufficiently large $j$ for its lower bound. Hence an upper bound along \emph{any} sequence tending to infinity would do. Replacing the lower limits in J by upper limits would ask for information even on paths that reach their target just once.
+
+\begin{proposition}
+Suppose at a fixed $s\ge34$ that at least one inequality of J holds with $\limsup$. Then the first arrival of any positive $x$ at $s-1$, if it occurs, takes $O_s(1+\lgx x)$ steps.
+\end{proposition}
+\begin{proof}
+Drop the initial halvings, of which there are at most $\lgx x$, stopping if the target is reached. Rename the resulting odd start $u$. Let the remaining first-arrival length be $n>0$, with grade $j$.
+
+The visited states, including the target, are distinct. Their reciprocal sum is bounded absolutely. To see this, apply the proof on page 14 to the finite segment, removing the requirement $x\ge32$ by adding a fixed finite cost below 32. For each state $v$ with at least $l=\lfloor\lgx v\rfloor$ steps remaining, the same early test and injective charge apply. If only $r<l$ steps remain, its reciprocal is at most $2^{-r-1}$, summing to at most one. Absorption still applies. Thus the sum of the logarithmic corrections on the segment is bounded. Consequently
+\[
+           n=\gamma j+\lgx u-\lgx(s-1)+O(1).
+\]
+
+For $j$ large, the single term with $D=u+1$ in \eqref{eq:prefixprob} forces $n/j\ge8/5-o(1)$ under the upper limit at $3/4$. Under the upper limit at $5/7$ it forces
+\[
+             n/j\ge 1+\frac{\ln(15/7)}{\ln(7/2)}-o(1)>8/5
+\]
+eventually. Since $\gamma<8/5$, either conclusion gives $j=O_s(1+\lgx u)$. Bounded $j$ is covered by the same identity.
+\end{proof}
+
+\sources{The argument above uses only the elementary count in this paper. For a stronger power estimate on distinct images see Weaver, \href{https://rstation.ai/problems/collatz/papers/28/v2}{\emph{A power improvement for uniform Collatz interval compression}}, Theorem A. The \code{survival}{survival checks} test the trit averages and the exact clock weights.}
 \end{document}

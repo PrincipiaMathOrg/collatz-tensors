@@ -9,7 +9,7 @@
 \newcommand{\cost}{\mathcal C}
 \begin{document}
 \paper{10}{Paired bases}{How many bits can a correction buy?}
-\abstracttext{Move the shortcut Collatz states up by one. Every odd step is now homogeneous. Every even step adds a positive term. A return of length $N$ requires at least $N$ bits of divisibility in their sum with the initial term. We construct a tensor that measures this requirement at two, three and infinity. A bound of $5/2$ bits per correction up to sublinear error would settle both cycles and escape. We obtain a fixed-dimensional estimate from the Subspace Theorem and explain precisely where it stops.}
+\abstracttext{Move the shortcut Collatz states up by one. Every odd step is now homogeneous. Every even step adds a positive term. A return of length $N$ requires at least $N$ bits of divisibility in their sum with the initial term. We construct a tensor that measures this requirement at two, three and infinity. A bound of $5/2$ bits per correction up to sublinear error would settle both cycles and escape. A second test uses the least favorable prefix of each path. We give two sufficient sign estimates and a complete rational basin that separates the arithmetic used in them.}
 
 \section{The heuristic first}
 
@@ -414,4 +414,249 @@ Take any sequence from P. Append $v_2D_N$ ones as on page 5 and put $m=N+v_2D_N=
 Since $4\cdot 3^5<4^5$, the fraction of translates with $R_m(u)>2^{-2m/5}$ tends to zero exponentially. But for $u=-6$ the term $D=2$ starts at $-5$. Its contribution on $3h$ steps is $2^{-h-1}$. Thus a fixed nearby shift already violates the desired rate. Any use of the average must distinguish $u=0$ from this example.
 
 \status{The complete average has a numerical margin. The estimate for the specified positive representatives is open. There is no implication from the margin alone.}
+\newpage
+\section{Weighting the least favorable prefix}
+
+\heading{A different heuristic.}
+The even departures in the shifted identity are exactly the steps that supply corrections. Suppose we penalize a start each time a prefix has too many of them. A start that stays above itself forever receives full weight. If the weighted starts use the three residue classes modulo three about equally, there should be too few odd predecessors to sustain that weight.
+
+There are two difficulties. The weights depend on the trajectories, so a uniform residue estimate needs proof. Also, an estimate for the final number of corrections may impose a time bound we do not need. We will keep the least favorable prefix instead. This produces a convergent sum and a test requiring only a sign.
+
+\subsection{The weights}
+For a positive unshifted start $x$ write $E_j(x)=d_j(x+1)$ for the even count and $K_j(x)=j-E_j(x)$. Set
+\[
+ \lambda=2^{-3/8},\qquad
+ g_n(x)=\min_{0\le j\le n}2^{K_j(x)-5j/8}
+       =\min_{0\le j\le n} 2^{-E_j(x)}\lambda^{-j},\qquad
+ g(x)=\lim_n g_n(x).
+\]
+
+\begin{lemma}
+One has $0\le g\le1$. The weight is positive precisely on starts never reaching 1. Moreover $A=\sum_{x\ge1}g(x)/x$ is finite and, for any bounded $f$,
+\[
+       \lim_{n\to\infty}\sum_{x\le 2^n} f(x)g_n(x)/x
+                    =\sum_{x\ge1} f(x)g(x)/x .
+\]
+\end{lemma}
+\begin{proof}
+The ordinary loop drives the exponent to $-\infty$. On a failing path every state exceeds 32, so
+\[
+       1\le\T^j x\le x(100/33)^{K_j(x)}2^{-j}.
+\]
+Since $(100/33)^5<2^8$, the exponent tends to $+\infty$ and its infimum is finite. On $2^\ell\le x<2^{\ell+1}$ with $\ell\le n$, keep just the prefix of length $\ell$. Every parity word occurs once. The sum of $g_n(x)/x$ on this interval is at most
+\[
+                   \big(3/2^{13/8}\big)^\ell .
+\]
+This is summable since $3^8<2^{13}$. Apply dominated convergence interval by interval.
+\end{proof}
+
+\newpage
+\subsection{A single residue and an exact excess}
+
+The first step gives the recursion
+\[
+        g(x)=\min\{1,2^{-\ind_{\{2\mid x\}}}g(\T x)/\lambda\}.
+\]
+For the odd predecessor put
+\[
+     b(y)=\ind_{\{y\equiv2\bmod3\}}\frac{2y}{2y-1},\qquad
+     \tau=\frac23(\lambda-1/4)>0.3473 .
+\]
+
+\begin{proposition}\label{prop:cap}
+The signed sum satisfies
+\begin{equation}
+       \sum_{y\ge1}(b(y)-\tau)\frac{g(y)}y
+         =\sum_{y\ge1}\frac{b(y)}y\,(g(y)-\lambda)_+ .
+                                                   \label{eq:cap}
+\end{equation}
+The right side is strictly positive if any start fails.
+\end{proposition}
+\begin{proof}
+Split $A$ by parity of the source. The even sources supply $A/(4\lambda)$. The odd predecessor $(2y-1)/3$, when it exists, contributes
+\[
+     \frac{3}{2y-1}\min(1,g(y)/\lambda)
+       =\frac{3 b(y)}{2\lambda y}
+                        \big(g(y)-(g(y)-\lambda)_+\big).
+\]
+Rearrange to obtain \eqref{eq:cap}.
+
+Let $m$ be the least failing integer. It is odd, since otherwise $m/2$ fails. Its path stays at least $m$. The proof on page 15 now gives $8K_j(m)>5j$ for every $j\ge1$, so $g(m)=1$. Removing the first odd step and using the integral gap of at least one gives
+\[
+                   g(\T m)\ \ge\ 2^{1/8}\lambda>\lambda .
+\]
+The point $\T m$ is $2$ modulo three. It supplies a strict term.
+\end{proof}
+
+\heading{What remains.}
+An upper bound of zero on the left would suffice. Taken alone this is an equivalent formulation of full Collatz. It asks for no rate of approach to zero. To use the sign we need information about the specific addresses with large $g$. The next calculation collects many of those addresses exactly.
+
+\newpage
+\subsection{All the compulsory copies of a root}
+
+For odd $p$, put $L(p)=4p+1$. Call $p$ a root if $p\not\equiv5\bmod8$. Every positive integer $x$ has a unique representation
+\[
+                      x=2^j L^i(p),\qquad i,j\ge0
+\]
+with $p$ a root. Strip the factors of two, then reverse $L$ as long as the predecessor is odd. Write $p(x)$ for this root. For $c\in\{0,1,2\}$ let
+\[
+ G_c(n)=\sum_{\substack{x\le2^n\\p(x)\equiv c\bmod3}}\frac{g_n(x)}x,
+             \qquad G_c=\lim_n G_c(n).
+\]
+The limits exist by page 15.
+
+\target{H}{A comparison of three classes of roots}
+Prove
+\[
+        \liminf_{n\to\infty}\big(60G_2(n)-7G_1(n)-54G_0(n)\big)\le0 .
+\]
+In particular, equal total weights of the three classes would suffice. The coefficients allow a small excess in the class where the unweighted trit heuristic is most vulnerable.
+
+\begin{theorem}\label{th:H}
+H implies full Collatz.
+\end{theorem}
+\begin{proof}
+We first determine the weights for each fixed root. Let $h=2^{-5/8}$, $a=h/2$ and $R=a^2$. Since $\T(Lp)=4\T p$,
+\[
+             g(2y)=h g(y),\qquad
+             g(Lp)=h^2g(\T p)/\lambda<1 .
+\]
+A root with zero weight contributes nothing. For any other root put $s=g(\T p)/(\lambda g(p))$. The recursion gives $1\le s\le1/\lambda$ and
+\[
+ \frac{g(2^j L^i p)}{g(p)}
+       = h^{j+2i}
+                  \begin{cases}1&i=0,\\s&i\ge1.\end{cases}
+\]
+Indeed the minimum with one is inactive from the first copy onwards. Each group thus depends on just one additional parameter $s$.
+
+
+\newpage
+\subsection{The calculation of the three bounds}
+
+Continue the proof of Theorem~\ref{th:H}. We need an upper bound on the mean of $b(x)$ with weights $g(x)/x$ within the group of a root $p\equiv c\bmod3$. Temporarily replace $L^ip$ in the denominators by $4^ip$ and $b$ by its indicator, retaining the exact residues. Then the relative weights are $a^j$, with an additional factor $sR^i$ for $i\ge1$.
+
+Since $L^ip\equiv c+i\bmod3$ and doubling interchanges 1 and 2, the three indicator averages over $j$ are
+\[
+       (w_0,w_1,w_2)=\frac{(0,a,1)}{1+a}.
+\]
+After removing a common factor the reference numerator and denominator are
+\[
+ w_c+sW_c,\qquad 1+sR/(1-R),\qquad
+ W_c=\frac{Rw_{c+1}+R^2w_{c+2}+R^3w_c}{1-R^3}
+\]
+with subscripts modulo three.
+
+Every contributing root satisfies $p\ge33$. In the true denominator use $L^ip\le4^i(p+1/3)$ for $i\ge1$. For the numerator at those indices, $L^ip\ge4^ip+1$ already covers the change from $1/x$ to $1/(x-1/2)$. At $i=0$ a positive $b$ requires $x\ge2p$ in class 1 and $x\ge p$ in class 2. The true mean is therefore at most
+\[
+ \frac{w_c+\epsilon_c+sW_c}{1+(99/100)sR/(1-R)},
+           \qquad \epsilon=(0,w_1/131,w_2/65).
+\]
+The respective strict upper bounds are $0.0386$, $0.305$ and $0.6902$. To verify them use $0.9170<2^{-1/8}<0.9171$, bounding numerator terms upwards and the denominator downwards. A ratio of affine functions with positive denominator takes its maximum at an endpoint, so test $s=1$ and $s=0.9170^{-3}$. The \code{survival}{rational checks} include this calculation.
+
+Thus the left side of \eqref{eq:cap} is at most
+\[
+      0.3429G_2-0.0423G_1-0.3087G_0 .
+\]
+This is nonpositive under H since $0.3429\cdot7/60<0.0423$ and $0.3429\cdot54/60<0.3087$. Proposition~\ref{prop:cap} proves the claim.
+\end{proof}
+
+\newpage
+\section{A whole rational basin violates H}
+
+\heading{Why this control matters.}
+One might try to prove H from the exact copies on page 17, the odd predecessor rule, positivity, and the exclusion of small states. There is a complete system satisfying all of these requirements in which H fails.
+
+Use halving and the odd rule $u\mapsto(3u+5)/2$ on positive integers. The following list returns to 347 and has 17 odd departures in 27 steps.
+\[
+\begin{gathered}
+347,\ 523,\ 787,\ 1183,\ 1777,\ 2668,\ 1334,\ 667,\ 1003,\\
+1507,\ 2263,\ 3397,\ 5098,\ 2549,\ 3826,\ 1913,\ 2872,\ 1436,\\
+718,\ 359,\ 541,\ 814,\ 407,\ 613,\ 922,\ 461,\ 694 .
+\end{gathered}
+\]
+Take \emph{all} positive numerators that reach 347 and divide each by five. Call the resulting set $\mathcal B$. The least numerator is 171. Direct iteration to a repeat excludes 1 through 170, and
+\[
+             171\to259\to391\to589\to886\to443\to667 .
+\]
+Thus every member exceeds 33. None is integral, since the numerator update preserves multiples of five and 347 is a unit modulo five.
+
+On this set $\T$ has exactly its original formula, with residues taken by inverting five. Every even predecessor $2y$ is present, as is every odd predecessor $(2y-1)/3$ when $y\equiv2\bmod3$. The root decomposition and its inverses stay in the set. Indeed an inverse of $L$ on odd arguments reaches the same next state after removing two extra halvings. The floor ensures positivity.
+
+Every point has positive $g$ since $8K-5S=1$ per lap. Use only $\mathcal B$ in the sums, or set the weight to zero outside $\mathcal B$. The octave majorant on page 15 holds with factor five by the five representatives per parity word on the ambient lattice. The splitting proof gives a strict excess at the successor of $171/5$. The estimates on page 18 apply unchanged, so $60G_2>7G_1+54G_0$ here.
+
+\status{This control rules out a deduction from those local identities alone. The next test uses ordinary integer representatives in both bases.}
+
+\newpage
+\section{A column that uses both integer representatives}
+
+\heading{The arithmetic difference.}
+Fix an integer $a\ge1$. For each odd $x\ge2a$ let
+\[
+ h=\lfloor\lgx(x/a)\rfloor,\qquad k=K_h(x),\qquad y=\T^h x.
+\]
+The same word now gives two simultaneous address conditions
+\begin{equation}
+           a2^h\le x<2a2^h,\qquad
+           a3^k\le y<2a3^k.                         \label{eq:shell}
+\end{equation}
+Indeed $x-a2^h$ and $x-2a2^h$ have the same first $h$ parities as $x$. The first is nonnegative, the second negative. These signs persist for integer inputs, and the endpoints differ from $y$ by $a3^k$ and $2a3^k$ respectively. The trit intervals for different $k$ are disjoint.
+
+At $x=2549/5$ on the rational lap, $a=1$ gives $h=8$, $k=4$ and $y=814/5>2\cdot3^4$. Thus \eqref{eq:shell} detects a difference that survived the complete inverse test.
+
+For each target $y$ define the column
+\[
+ C_a(y)=\sum_{\substack{x\ge2a\ {\rm odd}\\\T^{h(x)}x=y}}
+                 \frac{y}{x}\,2^{K_{h(x)}(x)-5h(x)/8}.
+\]
+It vanishes outside the displayed trit intervals. Write $C_{a,n}$ for the finite version keeping only $h\le n$. Summing the contribution of all longer words before grouping by $y$ gives
+\[
+    \sum_y\frac{C_a(y)-C_{a,n}(y)}{y}
+    \le\sum_{h>n}\frac{2\cdot 3^{h-1}}{2^{13h/8}},
+\]
+since each word beginning with one occurs at $a$ sources and $x\ge a2^h$. Thus even the infinite column can be used with an explicit tail.
+
+\target{U}{The weighted column at the first scale}
+With $g_n$ from page 15, prove
+\[
+   \liminf_{n\to\infty}
+   \sum_{y\le2^n}\big(C_{1,n}(y)-(1-2^{-13/8})\big)\frac{g_n(y)}y
+          \ \le\ 0 .
+\]
+
+\begin{theorem}\label{th:column}
+U implies full Collatz. In fact, if $m$ is the least failure, replacing $C_{1,n}$ by $C_{a,n}$ for \emph{any} integer $1\le a\le m/2$ gives a limit of at least $(2^{1/8}-1)/m$.
+\end{theorem}
+
+\newpage
+\subsection{Small ordinary mean and the missing weighted mean}
+
+For $k\ge1$ one has
+\[
+ \frac1{a3^k}\sum_{a3^k\le y<2a3^k} C_a(y)
+ \le (1+2^{-k}/a)\left(\frac{2}{2^{13/8}-1}\right)^k .
+\]
+Indeed, for fixed $h,k$ there are $a\binom{h-1}{k-1}$ eligible sources. If their odd dates are $t_0<\cdots<t_{k-1}$ then $t_i\le h-k+i$ and
+\[
+  0<y/3^k-x/2^h
+    =\sum_{i<k}2^{t_i-h}3^{-i-1}<2^{-k}.
+\]
+Thus $y/x\le(1+2^{-k}/a)3^k2^{-h}$. Sum using
+$\sum_{h\ge k}\binom{h-1}{k-1}z^h=(z/(1-z))^k$ at $z=2^{-13/8}$. The displayed base is less than one. Since $y\ge a3^k$ on each interval, this also proves $\sum_y C_a(y)/y<\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{th:column}]
+The tail bound and dominated convergence let us use $C_a$ and $g$ in the limit. Write
+$W_h(x)=2^{K_h(x)-5h/8}g(\T^h x)$. By the recursion on page 16 this is nondecreasing in $h$, with $W_0(x)=g(x)$. At $x=m$ every nonempty prefix has $8K_j(m)-5j\ge1$, so $W_h(m)\ge2^{1/8}$ for every $h\ge1$.
+
+The even mass is $2^{-13/8}A$. For $2a\le m$, all odd sources omitted by the cutoff have zero weight. Therefore
+\[
+ \sum_y C_a(y)g(y)/y
+   =\sum_{\substack{x\ge2a\\x\ {\rm odd}}} W_{h(x)}(x)/x
+   \ \ge\ (1-2^{-13/8})A+(2^{1/8}-1)/m .
+\]
+\end{proof}
+
+\heading{Two limits of the heuristic.}
+The input $a2^{k+1}-1$ with $k$ consecutive ones contributes at least $(3\cdot2^{-5/8})^k$ at $y=2a3^k-1$. Any fixed convex combination of finitely many columns is therefore unbounded. Also the true weighted sum decreases weakly as $a$ grows, by the monotonicity of $W_h$ and the shrinking source set. Averaging admissible scales cannot beat their last value.
+
+\sources{See the \code{survival}{exact examples} for the finite controls. Both H and U are open. Each would handle every cycle and escape without a prescribed rate.}
 \end{document}

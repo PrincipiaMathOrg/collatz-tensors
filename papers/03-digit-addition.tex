@@ -2,7 +2,7 @@
 \usepackage{collatzpaper}
 \begin{document}
 \paper{03}{Digit addition}{Digit addition with every carry set to zero}
-\abstracttext{Two choices of radix give a strict exponential separation on every prefix from a least failing integer. We give a precise budget for an injection in the opposite direction. A second approach reduces both kinds of failure to the sign of a sum using only residues modulo eight. Long rises rule out a class of potential functions for proving that sign. An appendix gives a conditional test at a single observation time.}
+\abstracttext{Two choices of radix give a strict exponential separation on every prefix from a least failing integer. We give a precise budget for an injection in the opposite direction. A second approach reduces both kinds of failure to the sign of a sum using only residues modulo eight. Long rises and periodic digit patterns rule out potentials with a continuous leading dependence on the frequencies of binary blocks, even when their positions are retained. An appendix gives a conditional test at a single observation time.}
 
 \section{One tensor and two slices}
 Use the shortcut $\Tdef$ on positive integers. A \emph{failure} is a start that never reaches $1$. Reinstating the even steps omitted by $T$ preserves this property. An orbit in the failure set either enters another cycle or eventually leaves every finite set, since repetition forces periodicity.
@@ -314,4 +314,97 @@ On $\sigma>H$ the terminal average is $\bar Q+O_Q(2^{-j})$ by periodicity. On $\
 Use \eqref{eq:joint} on the central range and then let $D\to\infty$. The weights decrease on $t\ge0$. Summation by parts with \eqref{eq:QS} gives a lower bound of $\eta c\sum_{t\ge0}w_K(t)-O_Q((1+j)/\sqrt K)$ for the inner sum when D supplies the failure fraction $c$ throughout these large intervals. This gives at least $\eta c/2$ in the limit after integration. If all starts converge, each of the finitely many $y\le2^j$ has bounded prefix sums since the loop mean is zero. The inner sum then tends to zero. Letting $j\to\infty$ removes the transport and rounding errors. This proves Theorem~\ref{th:central}.\hfill$\square$
 
 \sources{The \src{reversal-semigroup}{original digit construction} gives the two slices. The central observation theorem extends the campaign argument in \emph{Counting odd steps through the central time}, \S\S12--14, to nonzero reference means. See \code{paper_cases}{finite checks} for the constants. The signed upper estimates remain open.}
+\newpage
+\section{Can the binary expansion supply the potential?}
+\label{sec:digitprofile}
+
+\heading{The idea.}
+A residue sees the end of the number. Leading digits and the distribution of blocks in between look like useful extra information for V. Try repeating a binary pattern in the middle of a long integer. We can change both ends while leaving almost all the repeated pattern intact. In the middle, an odd step acts essentially by tripling. On selected lists of patterns this action is a permutation. A proposed potential would have to decrease weakly around a loop, so its leading term must balance there.
+
+The key question is how many patterns this argument reaches. We will pull back any periodic pattern under repeated tripling. The preimages approach fair binary digits, forcing the same answer for very different patterns.
+
+\subsection{What the statistic records}
+Write $\mathbb T=\RR/\ZZ$ and $\Sigma=\{0,1\}^{\NN_0}$. For $x\ge1$ put $L=1+\lfloor\log_2 x\rfloor$. At each $1\le j\le L$, read from bit $j-1$ down to bit zero and append zeros forever. This gives the terminating binary expansion $w_j(x)$ of $\{x/2^j\}$. Record the probability
+\[
+           \nu_x=\frac1L\sum_{j=1}^L\delta_{(j/L,w_j(x))}
+             \quad\text{on }[0,1]\times\Sigma .
+\]
+Continuous tests of relative position and a fixed number of digits determine weak convergence. Thus the statistic records, for instance, the frequency of $10110$ separately in the first and last thirds. For any fixed block the choice of padding affects only $O(1)$ terms.
+
+Let $\Omega$ be the profinite trit units of page 6, $Z=\Omega\times\mathbb T$ and $z_x=(x,\log_2 x\bmod1)$ for $3\nmid x$. The first coordinate records all fixed moduli. The second records the leading magnitude on the logarithmic circle.
+
+\begin{theorem}\label{th:profile2}
+No potential satisfying V can have
+\[
+       V(x)/\log_2 x=\Psi(z_x,\nu_x)+o(1)
+       \quad(x\to\infty,\ 3\nmid x)
+\]
+for any finite continuous function $\Psi$ on $Z$ times the space of probabilities on $[0,1]\times\Sigma$ with its weak topology.
+\end{theorem}
+
+The leading dependence may be nonlinear. The theorem leaves open scores that require finer information as the input grows.
+
+\newpage
+\subsection{Steering the ends of the integer}
+
+Put $\gamma=\log_2 3$. For $z=(u,s)\in Z$ put $e=u\bmod2$ and
+\[
+          Rz=\big((3^e u+e)/2,\ s+e\gamma\bmod1\big).
+\]
+Division by two uses the input residue modulo twice the desired modulus. The actual $z_{Tx}$ differs from $Rz_x$ only by $o(1)$ on the circle.
+
+\begin{lemma}\label{lem:steering}
+Append a coordinate $i\in\ZZ/r\ZZ$ with $r\ge1$. The update $(z,i)\mapsto(Rz,i+e)$ takes some point of any prescribed nonempty open set into any other in a positive number of steps. Every continuous function nonincreasing under this update is constant.
+\end{lemma}
+\begin{proof}
+It suffices to prescribe initial and final residues modulo $2^b3^d m$, where $d\ge1$ and $(m,6)=1$, open intervals for $s$, and values of $i$. First prescribe the initial $b$ parity bits. Reserve $b$ bits \emph{after} the last step to give the final binary residue. The parity lifting bijection leaves every intervening bit free.
+
+Fix a last word containing $d$ odd steps that sends every input to the desired trit residue. To construct it backwards from a unit $y$, choose $a\ge1$ with $2^a y\equiv4\bmod9$, possible since $2$ generates the units modulo nine. The unit $(2^a y-1)/3$ goes to $y$ by an odd step and $a-1$ even steps in the odd-modulus calculation. Iterate this choice $d$ times. The resulting slope is divisible by $3^d$, and this word acts invertibly modulo $m$ and on $i$.
+
+For the middle word use the permutations $A(v)=v/2$, $B(v)=(3v+1)/2$ modulo $m$, paired with increments zero and one on $i$. Their inverses are positive powers. The commutator $ABA^{-1}B^{-1}$ translates $v$ by $-1/4$ and fixes $i$. Thus any required pair before the last word is accessible. Insert repetitions of a power $B^q$ acting trivially on both finite coordinates. The added rotations by $q\gamma$ are dense on the circle.
+
+The Chinese remainder theorem combines the binary word with the initial odd residues. The final trits remain as prescribed. A nonconstant continuous function would have two open sets with separated values, contradicting passage from the lower to the higher set.
+\end{proof}
+
+\newpage
+\subsection{Filling the middle with periodic blocks}
+
+Use $D(t)=2t$ and $M(t)=3t$ modulo one. A nonconstant periodically repeated word gives a finite orbit under $D$, with the uniform law on its phases. We use both the binary strings and the corresponding circle points. None of these points is dyadic.
+
+Divide $[0,1]$ into finitely many intervals. Give position the uniform law and in each interval prescribe one such periodic law for the digits. Call the resulting probability $\nu$. First require each period $p$ to be odd. Each denominator divides $2^p-1$, hence is prime to three. Acting by $M$ on the digit coordinate therefore permutes a finite list of profiles containing $\nu$. Denote its orbit by $\nu_0,\ldots,\nu_{r-1}$, in order.
+
+\begin{lemma}\label{lem:profile-orbit}
+For such an orbit the values $\Psi(z,\nu_i)$ are equal for all $i$ and every $z\in Z$ if a potential satisfying V has the displayed form in Theorem~\ref{th:profile2}.
+\end{lemma}
+\begin{proof}
+Fix $z=(u,s)$ with $0\le s<1$. Inside a word of $L$ bits reserve $J=\lfloor\sqrt L\rfloor$ bits at each end. Choose the high bits so the logarithm modulo one tends to $s$, using the first $J$ significant digits of $2^s$. Choose the low bits to obtain residue $u$ modulo $\lfloor L^{1/4}\rfloor!$. This modulus is less than $2^J$ for large $L$, so adjustment of these bits after the middle is fixed always works.
+
+In each remaining interval of positions repeat its prescribed block, with the reading direction of $w_j$. For the resulting integers $x$ we have $\nu_x\to\nu_i$. Indeed only a bounded number of positions near each join can spoil any fixed test of the first few digits, apart from the two reserved ends. The repeating phases occur uniformly in relative position on each interval.
+
+For $Tx$, the fractional part at position $j$ is obtained from that for $x$ at $j+1$ by multiplying by $3^e$ and adding $e/2^{j+1}$ modulo one. The finitely many limiting phases and their images avoid every fixed dyadic boundary. Hence $\nu_{Tx}\to\nu_{i+e}$, since the length changes by at most one. Divide the V inequality by $\log_2 x$. The score $F$ is bounded and the logarithms have ratio tending to one. This gives $\Psi(z,\nu_i)\ge\Psi(Rz,\nu_{i+e})$. Apply Lemma~\ref{lem:steering}.
+\end{proof}
+
+\newpage
+\subsection{The uniform preimages determine the answer}
+
+We finish the proof of Theorem~\ref{th:profile2}. Keep the interval partition but now allow \emph{any} nonconstant periodic word on each interval. For $h\ge1$ let $\nu^{(h)}$ lift each periodic law by taking uniform preimages under $M^h$. Concretely the lifts of $t$ are
+\[
+               \frac{t+a}{3^h},\qquad 0\le a<3^h .
+\]
+Doubling permutes each full lifted collection, since it permutes the original orbit and is invertible on the odd denominators. Thus each lifted law is a finite mixture of periodic laws.
+
+\heading{Why Lemma~\ref{lem:profile-orbit} still applies.}
+For fixed $h$, approximate each mixture by a single odd-period word. Concatenate long repetitions of the constituent words in their prescribed proportions, appending one bit if needed to make the length odd. The fraction of positions near a join tends to zero for each fixed block length. At every point of the lifted collection the image under $M^h$ is non-dyadic. Multiplying by $3^h$ and reading the resulting binary digits is therefore continuous there. The same approximation passes to the image laws. Applying the lemma before the limit gives
+\[
+                  \Psi(z,\nu^{(h)})=\Psi(z',\nu)
+                  \qquad(z,z'\in Z).
+\]
+As $h\to\infty$ the grids give uniform mass to each fixed binary interval in the limit. The lifted laws approach the product of uniform position and independent fair bits. Hence the right side is one constant, independent of the partition, the words and $z'$.
+
+\heading{Why every large integer is covered.}
+Take any subsequence of trit units tending to infinity, then a further subsequence on which $z_x,\nu_x$ converge. Partition the positions into $m$ equal intervals and repeat the actual digits in each interval periodically. Once $L\ge2m$, change one digit in each constant block to make it nonconstant. For tests reading $k$ digits, the joins and changes affect $O(km/L)$ of the terms. Replacing positions by uniform positions in each interval costs at most the test's modulus of continuity at $1/m$, plus a vanishing rounding error. Let $L\to\infty$ and then $m\to\infty$. Every subsequential law is thus approximable by these profiles.
+
+Consequently $V(x)/\log_2 x$ has a single finite limit on all trit units. This contradicts Corollary~\ref{cor:profile}.\hfill$\square$
+
+\status{The obstruction concerns the form of V. The signed average S and the original injection I remain open.}
 \end{document}

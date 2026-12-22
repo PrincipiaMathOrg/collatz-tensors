@@ -12,6 +12,8 @@ All three reviewers put **[09, inverse histories](09-inverse-histories.pdf)** fi
 
 The [comparative review, pages 2–6](00-review.pdf#page=2), starts with the intuition behind backward averaging, residue collisions, positive corrections, signed scores and cheaper companion paths. Each sketch identifies the unproved step. The collision estimate (*) in the review would exclude all extra cycles. For full Collatz it can be paired with E in 09.
 
+After the fourth round, [page 13 of the review](00-review.pdf#page=13) adds the intuition for a stopped inverse-history test, a harmonic comparison of three classes and an obstruction for potentials built from binary blocks. The [survival checks](../checks/survival.py) verify the new constants and integer examples. The scores retain their original scope.
+
 ## Read by proof obligation
 
 Letters are local to a paper. Pick one sufficient option within a row. Joint options require every named part.
@@ -20,14 +22,14 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 |---|---|---|---|---|
 | 01 | [Affine residues](01-affine-residues.pdf) | [TeX](01-affine-residues.tex) | A p. 2 **or** B p. 5 | A is an exact coverage problem. B is sufficient. |
 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | [TeX](02-semigroup-multiplication.tex) | S p. 4 **or** M p. 5 | S is equivalent. M is sufficient. |
-| 03 | [Digit addition](03-digit-addition.pdf) | [TeX](03-digit-addition.tex) | I p. 2, S p. 4, **or** V p. 4 | C p. 7 also needs P and D. |
+| 03 | [Digit addition](03-digit-addition.pdf) | [TeX](03-digit-addition.tex) | I p. 2, S p. 4, **or** V p. 4 | C p. 7 also needs P and D. Pages 10–13 exclude a class of potentials based on binary block frequencies. |
 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | [TeX](04-walsh-parity.tex) | T p. 5 | W p. 3 also needs G and D. |
 | 05 | [First crossings](05-first-crossings.pdf) | [TeX](05-first-crossings.tex) | S or P p. 4, A p. 9, **or** J p. 12 | E **and** C p. 7 give another route. |
 | 06 | [Signed path substitutions](06-signed-substitutions.pdf) | [TeX](06-signed-substitutions.tex) | G p. 8, D p. 9 **or** H p. 20 | R p. 9 covers cycles only. Combine with G for escape. |
 | 07 | [Weighted return incidence](07-return-incidence.pdf) | [TeX](07-return-incidence.tex) | Z+P p. 35, C+E p. 14, **or** N p. 24 with E p. 14 | These routes use the logarithmic estimate and finite calculation on pp. 2–4. The large base on p. 9 is optional. |
 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | [TeX](08-growing-repetitions.tex) | W p. 21 | The lift bound is equivalent to Collatz. The tests on p. 20 eliminate classes before computing the lift. |
-| 09 | [Inverse histories](09-inverse-histories.pdf) | [TeX](09-inverse-histories.tex) | C p. 5 **or** L p. 12, together with E p. 6 | C and L each cover all cycles. E is equivalent to boundedness. The discounted version on p. 13 also suffices with E. |
-| 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), **or** R p. 14 | Closed-path P suffices for cycles. The unrestricted form of P is equivalent to a uniform logarithmic bound on time to 1. The external theorem (ST) is on p. 6. |
+| 09 | [Inverse histories](09-inverse-histories.pdf) | [TeX](09-inverse-histories.tex) | C p. 5, L p. 12 **or** J p. 18, together with E p. 6 | Each cycle test covers every possible period. E is equivalent to boundedness. The discounted version on p. 13 also suffices with E. |
+| 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), R p. 14, H p. 17 **or** U p. 20 | Closed-path P suffices for cycles. Unrestricted P is equivalent to a uniform logarithmic time bound. Only B uses (ST) on p. 6. H and U require no specified rate. |
 
 ## Where the strongest estimates stop
 

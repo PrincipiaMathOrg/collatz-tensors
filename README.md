@@ -25,7 +25,15 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 
 Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the two ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
 
-### Recent results
+### After the three reviewers scored the ten papers
+
+The [review on page 13](papers/00-review.pdf#page=13) gives the intuition and the remaining gaps. The ratings above refer to the linked snapshot.
+
+- [09, pages 16–19](papers/09-inverse-histories.pdf#page=16) stops a random inverse history at its $j$th division by three. At probability $3/4$ the normalized survival probabilities have a finite sum. **J** asks for an exponential rate along a subsequence, or a weaker rate at $5/7$. Either would exclude every extra cycle.
+- [10, pages 15–21](papers/10-paired-bases.pdf#page=15) weights each integer by its worst prefix. Either **H** or **U** would give full Collatz. A complete basin of fractions with denominator five violates the proposed comparison of three classes. The second test uses an interval identity that fails on that basin.
+- [03, pages 10–13](papers/03-digit-addition.pdf#page=10) proves that a potential for its signed score cannot have a continuous leading dependence on fixed congruences, logarithmic mantissa and the frequencies of binary blocks at different relative positions.
+
+### Further results
 
 - [Paper 09](papers/09-inverse-histories.pdf), pages 5–15, gives two sufficient bounds **C** and **L** for every extra cycle. **E** would exclude unbounded trajectories. A discount for near returns isolates one geometric series per starting integer. The remaining sum includes repetitions on the cycle itself.
 - [Paper 10](papers/10-paired-bases.pdf), pages 3–5, reads one list of states in two bases of linear forms. The closed-path case of **P** applies to every cycle. Its unrestricted form would even give a logarithmic bound on total stopping time. Fixed dimension admits a bound using the Subspace Theorem. A 65-step rational loop shows how an argument that ignores denominators can fail.
@@ -92,6 +100,7 @@ The first command shows the first eight examples. The second runs those examples
 | [Inverse histories](checks/inverse_histories.py) | Forward and backward averages, the discount and the repeated-state term |
 | [Paired bases](checks/paired_bases.py) | Products at three places, prescribed words, signed and rational returns and translated sums |
 | [Cycle controls](checks/cycle_controls.py) | Entropy comparisons and exact rotations in the collision example |
+| [Survival checks](checks/survival.py) | Inverse probabilities, rational bounds for the three classes, a denominator-five control and simultaneous integer intervals |
 
 To rebuild all eleven PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
