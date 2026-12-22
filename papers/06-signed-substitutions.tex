@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{06}{Signed path substitutions}{Signed substitutions on Collatz paths}
+\abstracttext{An integer combination of translated paths can preserve the affine equations while increasing the range of a centered odd count. On a periodic path the period equation supplies integrality. For one explicit graph we replace the period equation by bounded denominators and prove a descent for either type of failure. We describe the uncovered case and show why a fixed finite graph cannot provide arbitrary new trajectories without mergers.}
+
+\section{A signed identity that survives substitution}
+Let $e_t$ be a periodic binary word of period $n$ containing $m$ ones. Extend $J_0=0$, $J_{t+1}=J_t+e_t$ over $t\in\ZZ$. The path tensor is
+\[
+             \mathcal A(t,j,b)=\ind_{\{J_t=j,\ e_t=b\}} .
+\]
+Take finitely many integer triples $(c_i,h_i,p_i)$ with $\sum_i c_i=1$. Test the Laurent identities
+\begin{equation}
+          \sum_i c_i z^{J_{t+h_i}-p_i}=z^{J'_t},\qquad
+          e'_t=J'_{t+1}-J'_t\in\{0,1\}                       \label{eq:mask}
+\end{equation}
+at every $t$, with integral $J'_t$. Then $J'_{t+n}=J'_t+m$. Subtract the equation at $t+1$ from that at $t$ and cancel $1-z$. This isolates exactly the departures with bit one. Subtracting them from the vertex identity isolates bit zero. Therefore the signed combination gives the entire new tensor, with the departing bit retained.
+
+\begin{proposition}[Lifting]
+Replace the letters by any two nonempty shortcut words $B_0,B_1$ with lengths $s_b$ and odd counts $k_b$. Define
+\[
+    M(t,j)=(s_0t+(s_1-s_0)j,\ k_0t+(k_1-k_0)j),\quad
+    (S,K)=M(n,m),\quad (u_i,v_i)=M(h_i,p_i).
+\]
+The physical heights $H,H'$ satisfy
+\[
+              \sum_i c_i z^{H_{t+u_i}-v_i}=z^{H'_t}
+                     \qquad(t\in\ZZ).
+\]
+\end{proposition}
+\begin{proof}
+At each image vertex under $M$ put the indicated block, counting its initial vertex and omitting its terminal vertex. On each path these blocks partition the physical dates because each time increment is positive. Use $M(0,J'_0)$ as the output boundary at auxiliary index zero. Expansion is linear in the tensor retaining the symbol. A translated block starts at $M(t+h_i,J_{t+h_i})-M(h_i,p_i)$, giving the asserted shifts. The proof needs neither injectivity of $M$ nor uniqueness of a parsing.
+\end{proof}
+
+\newpage
+\section{Two evaluations on a periodic path}
+
+Let $T(2a)=a$ and $T(2a+1)=3a+2$. Suppose the expanded input is a genuine positive cycle disjoint from $1$, possibly traversed several times. Write $X_t$ for its states and $b_t=H_{t+1}-H_t$. The relations are
+\[
+    2X_{t+1}=3^{b_t}X_t+b_t,\qquad
+    2^S=\prod_{0\le t<S:\ b_t=1}(3+1/X_t),\qquad
+    3^K<2^S<4^K.
+\]
+The product follows by multiplying the step ratios. An extra cycle has odd states strictly above $1$.
+
+\begin{theorem}[Arithmetic and range]\label{th:range}
+A lifted identity produces another positive integer cycle with the same $(S,K)$, disjoint from $1$. The range of $R_t=SH_t-Kt$ increases by exactly the width of
+\[
+  P(z)=\sum_i c_i z^{Ku_i-Sv_i},\qquad
+  Ku_i-Sv_i=(s_0 k_1-k_0s_1)(mh_i-np_i).
+\]
+Width means largest exponent minus smallest exponent after cancellation.
+\end{theorem}
+\begin{proof}
+Set $U_t=3^{-H_t}X_t$. The two branches give
+\[
+       2U_{t+1}=U_t+(3^{-H_t}-3^{-H_{t+1}})/2.
+\]
+Evaluate the lifted identity at $z=1/3$. Then
+\begin{equation}
+                  Y_t=3^{H'_t}\sum_i c_i 3^{v_i}U_{t+u_i}     \label{eq:Y}
+\end{equation}
+satisfies the primed affine recurrence and is $S$-periodic. Its denominator is supported at three. The period equation writes the same value as a positive integer numerator divided by $2^S-3^K$, which is positive and prime to three. Thus $Y_t$ is a positive integer, and integrality at the next step forces the prescribed bit. The usual loop has $S=2K$, so it cannot occur here.
+
+Next replace $z$ in the lifted identity by $z^S$ and multiply by $z^{-Kt}$. The exponents on the left are $R_{t+u_i}+Ku_i-Sv_i$. Summing over a period gives
+\[
+              \sum_{t=0}^{S-1}z^{R'_t}
+                    =P(z)\sum_{t=0}^{S-1}z^{R_t}.
+\]
+Both extreme coefficients of a product multiply. Since $P(1)=1$, its width is defined, and widths add. The determinant formula follows by expanding $M$.
+\end{proof}
+
+At fixed $S,K$ finitely many bit words are possible and each has at most one periodic solution. A range maximizer among integer extra laps therefore forbids every such move of positive width. A singular $M$ gives $P=1$ and no gain.
+
+\newpage
+\section{Five columns and a periodic descent}
+
+Use positive columns $(0,0),(1,1),(-1,-1)$ and negative columns $(3,2),(-3,-2)$ in \eqref{eq:mask}. On a window $a b c d e f g$ centered at $d$, subtracting $J_t$ from each exponent gives the local conditions
+\begin{equation}
+ \{2-a-b-c,\ d+e+f-2\}\subseteq_{\rm mult}\{0,1-c,d-1\},
+       \qquad c+d+e-a-g\in\{0,1\}.                           \label{eq:seven}
+\end{equation}
+The inclusion counts multiplicities. The remaining exponent gives $J'_t=J_t+a+b-e-f$ and the next difference gives the second condition. When $1/2<m/n<3/4$ and $\Delta=s_0k_1-k_0s_1\ne0$, one has $|3m-2n|<n-m$. Hence the extreme exponents in $P$ are $\pm|\Delta|(n-m)$, giving strict gain.
+
+\begin{proposition}[Numerical minimum at a block boundary]\label{pr:min}
+Suppose on an extra cycle the auxiliary word obeys \eqref{eq:seven}, has no $00$, and its boundary at index zero is the actual minimum $x=x_0$. Let the two block maps be $u\mapsto Au+a$ and $u\mapsto Bu+b$. If
+\[
+           P_0=AB<1<AB^2,\qquad x>(a+Ab)/(1-P_0),
+\]
+the transformed cycle has a point strictly below $x$.
+\end{proposition}
+\begin{proof}
+Here $A<P_0<1<B$, with nonnegative intercepts. The block $0$ would decrease $x$ and a preceding $1$ would have come from below it. Thus the previous block is $0$, preceded by $1$. A final $110$ is impossible by its expanding slope. The preceding four bits are consequently $1010$. The next two must be $11$ because $10$ would decrease $x$.
+
+For $Q=B/A$ the output at a boundary satisfies
+\[
+            y_t=\sum_i c_i Q^{J'_t-J_{t+h_i}+p_i} x_{t+h_i}.
+\]
+To check this, divide $x_t$ by $A^tQ^{J_t}$. Each increment is now the relevant intercept divided by $A^{t+1}Q^{J_{t+1}}$. Sum the translates with weights $c_i A^{h_i}Q^{p_i}$ and use the symbol identity at $1/Q$. Undoing the normalization gives the primed recurrence, and periodic uniqueness identifies its solution with \eqref{eq:Y} at the boundary.
+
+Substitution at $t=-1$ in $1010\mid11$ gives
+\[
+            y_{-1}=x+(x_{-1}+x_{-2}-x_{-4}-x_2)/Q.
+\]
+Now $x_2=B^2x+(B+1)b>(x-a)/A=x_{-1}$. Also $x_{-4}>x_{-2}$ by applying the inverse of $10$ twice above its fixed point. Theorem~\ref{th:range} gives positivity, so $0<y_{-1}<x$.
+\end{proof}
+
+\newpage
+\section{An affine graph on the physical bits}
+
+We now use \eqref{eq:seven} directly on shortcut bits. A vertex $u=abcdef$ carries input $d$. Its possible successor $v=bcdefg$ must pass \eqref{eq:seven}, and the output bit on the edge is $f_{uv}=c+d+e-a-g$. Starting with all six-bit vertices, repeatedly delete vertices with no incoming or no outgoing edge. Call the remaining graph $\mathcal G_0$. A graph word is the sequence of departing input bits of a walk, with any initial vertex.
+
+For each vertex put $L_u(x)=(a_u x+b_u)/216$. The following is the entire graph, with each successor followed by its output.
+\[
+\begin{array}{c|rr|ll}
+ \toprule
+ u&a_u&b_u&\multicolumn{2}{l}{v/f_{uv}}\\ \midrule
+ 010101&249&-33&101010/1&101011/0\\
+ 010110&249&21&101101/1&\\
+ 011010&249&6&110101/1&\\
+ 011011&83&-34&110111/1&\\
+ 011101&249&87&111011/1&\\
+ 101010&249&-66&010101/0&\\
+ 101011&83&-58&010110/1&\\
+ 101101&249&15&011010/1&011011/0\\
+ 101110&249&69&011101/1&\\
+ 110101&747&117&101010/0&\\
+ 110110&747&279&101101/0&\\
+ 110111&249&57&101110/1&\\
+ 111011&249&114&110110/1&110111/0\\
+ \bottomrule
+\end{array}
+\]
+The maps arise from \eqref{eq:Y} using the formal history in $u$. Set $X_0=x$, $J_0=0$ and use its six bits to extend both recurrences to indices $-3,\ldots,3$. With the five columns on page 3 this gives
+\[
+       L_u(x)=\sum_i c_i 3^{a+b-e-f-J_{h_i}+p_i}X_{h_i}.
+\]
+This calculation may use rational past states. The property needed below is independently verifiable at $x=0,1$ on each of the sixteen edges. Write $T_e(x)=(3^e x+e)/2$ for a formal branch. Then
+\begin{equation}
+                     L_v\circ T_d=T_{f_{uv}}\circ L_u .        \label{eq:edge}
+\end{equation}
+Equality at two points suffices because both sides are affine. The \code{signed_transfer}{exact graph check} derives the table and verifies these identities over the rationals.
+
+For a walk reading a true future $X_i=T^i m$ write $Y_i=L_{u_i}(X_i)$. Equation \eqref{eq:edge} gives the output recurrence. It does not by itself make the $Y_i$ integers.
+
+\newpage
+\section{Affine continuations without a period equation}
+
+Let $\mathcal E$ consist of unbounded positive starts and $\mathcal C$ of starts eventually entering a cycle disjoint from $1$. Each set is invariant in both directions across a shortcut edge. Every failure belongs to one of them. Every state of a failure exceeds $64$ by finite iteration of the first $64$ starts.
+
+\begin{lemma}[A dyadic entrance]\label{lem:dyadic}
+Let a finite graph have rational affine maps with positive slopes satisfying \eqref{eq:edge}. Suppose an infinite walk reads the future of a start in $\mathcal F=\mathcal E$ or $\mathcal C$. If at some time $t$ we have $Y_t\in\ZZ[1/2]$ and $Y_i>2$ for all $i\ge t$, then $Y_t$ is an integer in $\mathcal F$.
+\end{lemma}
+\begin{proof}
+The denominators divide one fixed integer because there are finitely many maps. A nonintegral dyadic value would acquire one further factor of two in its reduced denominator at each step. From an integer the first wrong parity would create the same defect. Thus the output from $t$ is genuine. Positive slopes from a finite list and bounded intercepts transfer both boundedness and unboundedness. In the bounded case the strict lower bound excludes the ordinary loop.
+\end{proof}
+
+\subsection{Extending the thirteen maps}
+Denote the graph of page 4 by $\mathcal G_0$. Identify a map $(ax+b)/216$ with its pair $(a,b)$. To the original pairs adjoin
+\[
+          a\in\{83,249,747\},\qquad -96\le b\le96,\quad b\in\ZZ.
+\]
+At $(a,b)$ use input $e=b\bmod2$. For each output $f\in\{0,1\}$ draw the edge to $(A,B)$ if that pair is present and
+\begin{equation}
+          A=a\,3^{f-e},\qquad 2B=3^f b+216 f-Ae.             \label{eq:larger}
+\end{equation}
+Keep pairs reachable from the original maps and from which some original map is reachable, and keep all edges between them. The resulting graph $\mathcal G$ has 34 vertices and 43 edges. It contains every original edge. Equation \eqref{eq:larger} is exactly \eqref{eq:edge} after clearing denominators. Every retained map is above two on $x\ge65$.
+
+The \code{expanded_transfer}{expanded graph checker} builds this finite set and checks the next two finite calculations. For a simple example of the added freedom, the six pairs
+\[
+ (249,6),\ (249,3),\ (83,-40),\ (249,48),\ (249,24),\ (249,12)
+\]
+form a circuit with input $010000$ and output $001000$. The original graph admits no consecutive zeros.
+
+\newpage
+\section{Producing a cheaper integer from a finite word}
+
+For any positive integer $z$ skip an initial $0$ by $T$ and an initial $10$ by $T^2$, repeating until reaching $1$ or an initial $11$. Write $q(z)$ for the result. Each skip strictly decreases $z>1$, since $(3z+1)/4<z$. Put
+\[
+ h(z)=\lfloor\log_2 z\rfloor+52,\qquad
+ w(z)=\begin{cases}
+  127z& q(z)>1\text{ and its first }h(q(z))\text{ bits are read by }\mathcal G,\\
+  64z&\text{otherwise}.
+ \end{cases}
+\]
+A skip preserves $q$ and lowers $w$ for $z>1$. Thus a minimizer on a nonempty failure set begins $11$. The multiplier ratio $127/64<2$ will matter in the merger test below.
+
+\begin{theorem}[Finite comparison]\label{th:one}
+Suppose $m$ begins $11$, $X_i=T^i m\ge65$ for $0\le i\le h(m)$, and the first $h(m)$ inputs admit a walk in $\mathcal G$. Then $w(m)=127m$. For each such walk there is either a date $1\le t\le9$ with $X_t<m$ or a date $1\le s\le15$ at which $Y_s$ is a positive integer and $w(Y_s)<w(m)$. In the latter case the output steps from the dyadic entrance through state $Y_{h(m)-3}$ are genuine.
+\end{theorem}
+
+\subsection{The finite entrance calculation}
+Write $X_t=A_tm+B_t$ using the input branches, starting with $(A_0,B_0)=(1,0)$. Substitute in the map at the current vertex to get $Y_t=C_tm+D_t$. For every nine-edge walk beginning $11$ test, in increasing order of positive $t$, whether
+\[
+ \begin{array}{ll}
+ X_t:& A_t\le1,\quad 65A_t+B_t<65,\\
+ Y_t:& C_t,D_t\in\ZZ[1/2],\quad C_t\le127/64,\quad
+                      65C_t+D_t<65\cdot127/64 .
+ \end{array}
+\]
+With ties resolved in favor of $X$, the first valid options have the counts below.
+\[
+\begin{array}{c|rrrrrr}
+ \text{option}&X_4&Y_3&Y_4&Y_6&Y_8&Y_9\\ \hline
+ \text{walks}&3&32&16&1&2&2
+\end{array}
+\]
+This exhausts all 56 walks. The inequalities hold throughout $m\ge65$ by affinity.
+
+An $X$ option already gives $w(X_t)<w(m)$. At a $Y$ option we have a dyadic value below $127m/64$. Every later denominator through the observed walk divides $216=2^3 3^3$. A nonintegral dyadic would exceed the available power of two after three more steps. Thus $Y_t$ is integral. A wrong output parity at $i\le h(m)-4$ would likewise force a denominator divisible by $16$ at $i+4$. This proves the asserted finite integrality.
+
+\newpage
+\section{Why the new start has lower weight}
+
+Starting at the selected $Y_t$, apply the skips of page 6 until the current $Y_s<m$ or it starts with $11$. At values at least $m\ge65$, a skip multiplies by at most $(3\cdot65+1)/(4\cdot65)=49/65$. Since $(127/64)(49/65)^3<1$, we stop after at most three skips, at $s\le t+6\le15$. These steps lie inside the genuine output. If $Y_s<m$, even $127Y_s<w(m)$. It remains to handle $Y_s\ge m$ beginning with $11$.
+
+\subsection{The paired graph}
+Pair two copies of $\mathcal G$. A transition is allowed when the first edge outputs the input of the second. Repeatedly delete pairs without successors. The counts are
+\[
+ 1156,\ 743,\ 488,\ 313,\ 234,\ 177,\ 142,\ 115,\ 99,\ 90,\ 81,\ 75,\ 70,\ 69.
+\]
+All surviving pairs have exactly one surviving successor. Among them, nine start with second input $11$. For each, the first input is eventually periodic. Direct iteration gives the following table of transient and repeating words.
+\[
+\begin{array}{c|ccccccc}
+ \text{transient}&\emptyset&\emptyset&\emptyset&0&1010101&110&1101\\
+ \text{period}&110000&1101&1110&1101&01&1110&001100\\ \hline
+ \text{pairs}&1&1&1&1&1&2&2
+\end{array}
+\]
+Each transient of length $a$ has slope and intercept at most two. Its length plus period length $d$ is at most ten. For the period map $(3^k x+C)/2^d$ the table gives, for $x\ge65$,
+\[
+                    0<|(2^d-3^k)x-C|<64x.
+\]
+
+Suppose $m\le Y_s<127m/64$ starts $11$ with $s\le15$. If it had the higher multiplier, there would be a paired walk of length at least $H=h(m)-3-s$, since $h(Y_s)\ge h(m)$ and the output is genuine through $h(m)-3$. Its first $H-13$ edges follow the stable rule, since thirteen further edges guarantee membership in the stable set. After the transient we obtain $L=d\lfloor(H-13-a)/d\rfloor\ge\lfloor\log_2m\rfloor+12$ repeating bits.
+
+Here $X_s\le(216Y_s+96)/83<6m$, hence $X_{s+a}<13m$. Under one period the nonzero integer $N=(2^d-3^k)X_{s+a}-C$ is multiplied by $3^k/2^d$. Thus $2^L\mid N$, yet $|N|<64\cdot13m<2^L$. The lower multiplier follows, giving $64Y_s<127m$. This proves Theorem~\ref{th:one}.\hfill$\square$
+
+\newpage
+\section{The missing transfer}
+
+\begin{corollary}[One-sided descent]\label{cor:full}
+For either nonempty $\mathcal F=\mathcal E$ or $\mathcal C$, no minimizer of $w$ in $\mathcal F$ has a walk as in Theorem~\ref{th:one} admitting a compatible infinite continuation. Here a continuation uses finitely many rational affine maps of positive slope, shares the map at the join, obeys \eqref{eq:edge}, reads the remaining input, and keeps the output above two.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:one}. The $X$ alternative contradicts minimality by forward invariance. In the other case, Lemma~\ref{lem:dyadic} applied from the entrance and the continuation give $Y_s\in\mathcal F$ with $w(Y_s)<w(m)$.
+\end{proof}
+
+This includes every infinite walk of $\mathcal G$. It also allows inserting the following sequence of pairs at a matching map after the weight test.
+\[
+  (249,75),\ (83,-4),\ (249,102),\ (249,51),\
+                     (83,-16),\ (83,-8),\ (249,96).
+\]
+Its input is $100100$ and its output $010001$. Both endpoint maps belong to $\mathcal G$, each edge obeys \eqref{eq:larger}, yet the input is unreadable in $\mathcal G$. These are formal edges. There is no assertion of a failing integer following them.
+
+Call $m$ \emph{residual} when $m>64$, it starts $11$, $T^i m>2$ for all $i\ge0$, and no first $h(m)$ edges in $\mathcal G$ admit such a continuation along the true input. This includes inputs with no readable prefix of that length.
+
+\target{G}{Descent on residual inputs}
+For each residual $m$, find either $j\ge1$ with $w(T^jm)<w(m)$, or a finite graph of positive-slope rational affine maps $L_u$ with input and output bits satisfying \eqref{eq:edge} on every edge, an infinite walk reading the entire input of $m$, and $t\ge0$ such that
+\[
+       Y_t\in\ZZ[1/2],\qquad Y_i>2\ (i\ge t),\qquad w(Y_t)<w(m),
+       \qquad Y_i=L_{u_i}(T^i m).
+\]
+Evaluate the final weight only after Lemma~\ref{lem:dyadic} gives integrality. The graph may depend on $m$. The weight is fixed by page 6.
+
+\begin{theorem}
+G implies full Collatz. Restricted to $\mathcal E$ or $\mathcal C$ it excludes that set.
+\end{theorem}
+\begin{proof}
+A weight minimizer on either set must begin $11$ by the two skips. By the finite base and Corollary~\ref{cor:full} it is residual. Both options of G give a cheaper member of the same set, by forward invariance or Lemma~\ref{lem:dyadic}.
+\end{proof}
+
+\newpage
+\section{A version using only actual odd counts}
+
+Let $p_n(x)$ count the odd departures in the first $n$ shortcut steps. The graph formulation has an exact description in terms of the two trajectories.
+
+\begin{proposition}\label{pr:intrinsic}
+For a fixed residual $m$, the disjunction in G is equivalent to the existence of an integer $y>0$ with $w(y)<w(m)$ and $a\in\QQ_{>0}$ such that
+\begin{equation}
+   \sup_{n\ge0}\Big(|\Delta_n|+
+      |T^ny-a3^{\Delta_n}T^nm|\Big)<\infty,\qquad
+           \Delta_n=p_n(y)-p_n(m).                             \label{eq:relative}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the second option of G use $y=Y_t$ and let $a_0$ be the slope there. At date $t+n$ the slope is $a_0 3^{p_n(y)-p_n(T^tm)}$. This takes finitely many values, as do the intercepts. Rewrite $T^{t+n}m$ as the $t$-step affine image of $T^nm$. Its additive term is bounded for fixed $t$, and
+\[
+        p_n(T^tm)=p_n(m)+p_t(T^nm)-p_t(m).
+\]
+This gives \eqref{eq:relative} with $a=a_0 3^{p_t(m)}/2^t$. For ordinary descent take $y=T^j m$ and the same calculation starting at the identity at $t=j$.
+
+Conversely, the indicated slopes form a finite set of rationals. The bounded intercepts $T^ny-a3^{\Delta_n}T^nm$ have bounded common denominator and hence form a finite set. Use these maps as vertices and join successive ones with the true bits. The slopes satisfy the edge relation, and equality at the actual input establishes the affine identity. The output cannot reach $1$. Otherwise $p_n(y)=n/2+O(1)$, while $p_n(m)\ge(5/8)(n-\log_2 m)$ by the growth bound on failures. This contradicts bounded $\Delta_n$. The second option of G now holds with $t=0$.
+\end{proof}
+
+\target{D}{A weaker alternative for both failure types together}
+For every residual $m$, find $y>0$ with $w(y)<w(m)$ such that
+\[
+                   \liminf_{n\to\infty}
+                    \frac{p_n(m)-p_n(y)}{n}\le 1/8 .
+\]
+Indeed $p_n(m)\ge(n-\log_2 m)/\log_2(97/32)$ and $\log_2(97/32)<8/5$. Thus any $y$ reaching the loop would give a strictly larger lower limit. A minimizer over the union of both failure sets would have no cheaper failure. This proves sufficiency. D allows the type of failure to change.
+
+\target{R}{An alternative for cycles alone}
+For every $S,K$ admitting an extra lap, some range maximizer, with repetitions allowed, admits a parsing and \eqref{eq:mask} with $P$ of positive width. Theorem~\ref{th:range} contradicts this on any nonempty cycle class. Combine R with G for $\mathcal E$ to obtain full Collatz.
+
+\newpage
+\section{A restriction on finite affine graphs}
+
+A merger means that a state of one trajectory equals some state of the other, allowing different dates. Once this happens the two futures coincide from those dates. The meeting equation is the one in \articlelink{01-affine-residues}{Paper 01}, with its numerical comparison replaced by $w(y)<w(m)$. This may allow $y\ge m$.
+
+\begin{proposition}\label{pr:run}
+Consider a walk of the kind in G along which both paths are already integral with the indicated bits. Suppose there are $d$ distinct affine maps and every slope is a $2$-adic unit. If the input contains $d+1$ runs of at least $d$ ones with consecutive runs separated by a single zero, a merger occurs.
+\end{proposition}
+\begin{proof}
+Across an edge the slope changes by a factor $3^{f-e}$. During a run of input ones it never increases. Among the $d+1$ vertices of the first $d$ steps of a run some map repeats. Therefore all intervening outputs are ones. The repeated map commutes with an iterate of $T_1$ and must fix its unique fixed point $-1$. It has the form
+\[
+                       L(x)=a(x+1)-1.
+\]
+Since $a$ is a $2$-adic unit, the output now has the same parity as the input. Through the rest of the ones the map stays $L$, by the edge identity. At the intervening zero both paths take the even branch. The next map is
+\[
+                       G(x)=a x+(a-1)/2 .
+\]
+Unless $a=1$, in which case the paths have already met, $G$ does not fix $-1$. Conjugation by $T_1$ preserves this defect. Thus before reaching a repeated map in the next run at least one output must be zero, giving a strict slope decrease. Between the selected repetitions in consecutive runs the slope can never increase. The $d$ transitions would require $d+1$ distinct slopes, a contradiction.
+\end{proof}
+
+The same conclusion holds with zeros and ones interchanged. A repetition inside a zero run fixes $0$, so $L(x)=ax$. The intervening one sends this map to $ax+(1-a)/2$, which loses that fixed point unless $a=1$. Now the slopes must strictly increase between the repetitions.
+
+\heading{Arbitrary rational slopes.}
+The valuation $c=v_2(a)$ is constant along a walk. If $c>0$, advance the output by $c$ dates and postcompose each current map with those $c$ branches. If $c<0$, advance the input by $-c$ dates and precompose with the inverse of those input branches. These operations give finitely many affine maps of unit slope at two, satisfying the same edge relations on the shifted paths. Apply Proposition~\ref{pr:run} with the new number of maps. In particular, a tail containing arbitrarily long collections of such runs, with their minimum length also unbounded, forces a merger for any fixed finite graph.
+
+\heading{Why the multiplier is below two.}
+Suppose $m$ starts with $r$ ones, then $01$. The start $2m+1$ has $r+1$ initial ones. With $n=T^{r+1}m$ odd its next state after these ones is $6n+2=4Tn$. Two halvings therefore give a merger. For an input beginning $11$ in the original graph, $r=2$ or $3$, and the graph has no $00$. Thus $2m+1$ would have the lower multiplier for that graph. A weight ratio of three would give a cheap merger without using the signed substitution. The price on page 6 makes $2m+1$ too expensive even at the lower multiplier.
+
+\newpage
+\section{How many extra odd steps can a merger require?}
+
+\begin{theorem}\label{th:merger}
+Suppose $m$ begins with $r\ge1$ copies of $1110$, $i\le4r$ and $0<y<2m$ satisfies $T^\ell y=T^i m$. Then either $y=T^j m$ for some $0\le j\le i$ or
+\begin{equation}
+                          p_\ell(y)-p_i(m)>v_3(m).             \label{eq:excess}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Cancel matching last bits of both paths by branch injectivity. This preserves the odd-count difference. If $\ell=0$ we are done. If $i=0$ an all-even predecessor would cost at least $2m$, and any odd step forces $3\nmid m$, giving \eqref{eq:excess}. Otherwise the last bits differ. A final zero of the input follows a one, so its endpoint is $1\bmod3$ and the other path cannot end odd. Thus the input ends odd and the other ends even.
+
+Write $i=4u+t$, $1\le t\le3$, $K=3u+t$. The word $1110$ fixes $-19/11$ under its formal branches. Its negative numerators $b_0,b_1,b_2,b_3=19,23,29,38$ form a cycle under the rule $D(z)=(3z-11)/2$ for odd $z$ and $D(z)=z/2$ for even $z$. Thus
+\[
+           X_i=2^{-i}3^K(m+19/11)-b_t/11 .
+\]
+Read the other path backwards. After a suffix of length $l$ with $j\le K$ ones the state is
+\begin{equation}
+      A(m+19/11)-z_l/11,\qquad A=2^{l-i}3^{K-j},             \label{eq:shadow}
+\end{equation}
+where $z_0=b_t$ and the reverse choices are $2z$ and $(2z+11)/3$. Each $z_l$ is integral. Its denominator is a power of three by construction and a power of two by \eqref{eq:shadow}. These are true positive predecessors for $D$. The first reverse step doubles $b_t$ and leaves the cycle.
+
+Among positive integers at most $38$ off the displayed cycle, only $27$ and $35$ enter it, both first at $23$. The \code{expanded_transfer}{finite check} iterates this short list to repetition, a nonpositive value or that cycle. Hence $z_l>b_t$ for $l\ge1$. At an odd reverse step the current $z$ is at least $35$ because $27$ has no integral odd predecessor. The ratio is at most $27/35<2^{-1/3}$. Therefore
+\[
+      b_t<z_l\le b_t 2^{l-4j/3},\qquad
+      \log_2 A=l-4j/3+t/3+(\log_2 3-4/3)(K-j).
+\]
+Here $l-4j/3$ is a positive multiple of $1/3$, so $A\ge2$ unless $t=1$ and this difference is $1/3$. Then $j\equiv2\bmod3$, whence $K-j\ge2$ and again $A>2$. Also $b_t\le19\cdot2^{t/3}$, giving $z_l\le19A$.
+
+\newpage
+\subsection{Extra odd steps and the small positive starts}
+If $p_\ell(y)\le K$, applying \eqref{eq:shadow} at full length gives $y\ge Am\ge2m$. Otherwise stop just after the $K$th reversed odd step. Here $A=2^d$ with $d=l-i\ge1$ and the intermediate state equals $2^d m+b$, where
+\[
+                 b=(19\cdot2^d-z_l)/11\in\ZZ,\qquad
+                 0\le b<19\cdot2^d/11.
+\]
+Let $p=\ell-l$ and $e=p_\ell(y)-K>0$. If $e\le v_3(m)$, set $A_*=2^{p+d}/3^e$ and $h=y-A_*m$. This integer agrees with $y$ modulo $2^p$, so its first $p$ bits agree and $T^p h=b$. A negative input stays negative, and zero cannot take an odd step. Hence $h\ge1$ and $A_*<2$. The positive affine intercept gives
+\[
+                     2^{d-1}h<2^dh/A_*<b<19\cdot2^d/11.
+\]
+Thus $h\le3$. For $h=1,2$, $b\le2$, forcing $d=1,h=1,b=2$. But then $z_l=16<b_t$. For $h=3$ one has $b\le8$, impossible for $d\ge3$, and for $d=1,2$ the open intervals contain no integer. This proves \eqref{eq:excess}.
+\end{proof}
+
+\subsection{True graph prefixes exhibiting the obstruction}
+For each $D_0\ge1$ there are arbitrarily large $r$ with
+\[
+ m=(76\cdot16^r-19)/11\in3^{D_0}\ZZ_{>0},\qquad
+                X_{4r}=(76\cdot27^r-19)/11.
+\]
+Require $r\equiv2\bmod5$ for integrality and $16^r\equiv19/76\bmod3^{D_0}$. The latter is one class modulo $3^{D_0-1}$ since $v_3(16-1)=1$ and each cubing raises it by one. The affine word $(1110)^r$ gives the displayed integral endpoint. A wrong branch would leave a growing dyadic denominator, so these bits are real.
+
+The \code{expanded_transfer}{checker} gives $v=623711633639769675\bmod2^{60}$ for the next sixty bits of $11(010000)^\infty$, and a graph continuation at the cut. Impose
+\[
+              19\cdot27^r\equiv(11v+19)/4\pmod{2^{58}} .
+\]
+After division by $19$ the right side is $1\bmod8$. The powers of $27^2$ generate this subgroup since $v_2(27^2-1)=3$ and squaring raises the valuation by one. This gives an even class modulo $2^{56}$ compatible by the Chinese remainder theorem with the two earlier conditions.
+
+Here $h(m)=4r+54$ for large $r$. Within the initial repetitions only $X_0,X_1,X_4$ can be below $2m$, by $X_4=(27m+19)/16$ and the three consecutive increases. All three begin $11$ and have enough readable bits for their own higher multiplier. Thus any cheaper merger through date $4r$ must have odd excess greater than $D_0$.
+
+\status{These are finite prefixes. Neither their infinite readability nor their failure is asserted. G and D are open alternatives for full Collatz. R covers cycles only.}
+\sources{See the \src{substitution-tensor}{original construction}, its \baselinecheck{atgd_substitution_tensor}{periodic checks}, the \code{signed_transfer}{five-column identities} and \code{expanded_transfer}{extended graph certificate}.}
+\end{document}

@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{03}{Digit addition}{Digit addition with every carry set to zero}
+\abstracttext{Two choices of radix give a strict exponential separation on every prefix from a least failing integer. We give a precise budget for an injection in the opposite direction. A second approach reduces both kinds of failure to the sign of a sum using only residues modulo eight. Long rises rule out a class of potential functions for proving that sign. An appendix gives a conditional test at a single observation time.}
+
+\section{One tensor and two slices}
+Use the shortcut $\Tdef$ on positive integers. A \emph{failure} is a start that never reaches $1$. Reinstating the even steps omitted by $T$ preserves this property. An orbit in the failure set either enters another cycle or eventually leaves every finite set, since repetition forces periodicity.
+
+Pass to successive odd terms $x_0,x_1,\ldots$ of a shortcut orbit. Write
+\[
+   g_i=v_2(3x_i+1),\quad q_i=2^{g_i},\quad q_ix_{i+1}=3x_i+1,\quad
+   s_p=\sum_{i<p}g_i,\quad L=2^{s_p},\quad M=3^p .
+\]
+Here $v_\ell$ counts factors of a prime $\ell$. With a radix flag $a_i\in\{3,q_i\}$ at each of the first $p$ dates, use the tensor
+\[
+ \mathcal D(a,b,d,e)=\prod_{i<p}
+   \ind_{\{0\le d_i,e_i<a_i\}}\,\ind_{\{e_i=d_i+b_i\}} .
+\]
+The $d_i$ are input digits, $e_i$ output digits and $b_i$ shift digits. All indices can be padded by zeros outside their allowed ranges. Fix $b_i=1$ and read each matrix with rows $d$ and columns $e$, using the allowed ranges for its dimensions.
+
+\begin{proposition}
+The fractions of input dimension attained as ranks by the all-trit and all-block slices are respectively
+\begin{equation}
+           A=(2/3)^p,\qquad C=\prod_{i<p}(1-2^{-g_i}).       \label{eq:ranks}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A row survives precisely if $d_i<a_i-1$ for every $i$. Distinct surviving rows have their single nonzero entries in different columns. This proves the claim over every field.
+\end{proof}
+
+This restriction disallows carrying across \emph{any} digit boundary. The multiplication tensor of \articlelink{02-semigroup-multiplication}{Paper 02} can recover an intermediate carry. At divisors $(2,8)$ the difference is already visible. Seven of sixteen rows survive here, and eleven survive the terminal test.
+
+\newpage
+\section{A strict gap and the price of reversing it}
+
+All starts through $32$ reach $1$ by direct iteration. If there is a failure, take its least positive representative $m$. It is odd by the even rule. Every later state is also a failure, hence at least $m>32$. On its first $p$ odd gaps,
+\begin{equation}
+    2^{s_p}=\frac m{x_p}\prod_{i<p}(3+1/x_i)
+       \le(97/32)^p<2^{8p/5}.                              \label{eq:clock}
+\end{equation}
+The strict inequality follows on taking fifth powers. For $g\ge1$ one has $1-2^{-g}\le (3/2)^{g-1}/2$. There is equality at $1,2$ and the successive ratios decrease. By \eqref{eq:ranks} and \eqref{eq:clock},
+\begin{equation}
+       \frac CA\le (3/4)^p(3/2)^{s_p-p}<\lambda^p,
+       \qquad \lambda=(3/4)(3/2)^{3/5},\quad
+       \lambda^5=\frac{6561}{8192}<1.                       \label{eq:separate}
+\end{equation}
+
+\target{I}{An injection on some prefix}
+For each odd $x_0>32$ find integers $p,J\ge1$ with $J<\lambda^{-p}$ and an injection between the following finite sets, for the actual first $p$ gaps of $x_0$. Set $[d]=\{0,\ldots,d-1\}$.
+\[
+           [2]^p\times\prod_{i<p}[q_i]
+                \ \lhook\joinrel\longrightarrow\
+           [3]^p\times\prod_{i<p}[q_i-1]\times[J].
+\]
+The $J$ labels must include any data needed to recover the source.
+
+\begin{theorem}
+I is equivalent to convergence of all positive starts.
+\end{theorem}
+\begin{proof}
+Cardinalities require $A\le JC$. This contradicts \eqref{eq:separate} at $m$. Conversely, after reaching the loop, each new gap has $q_i=4$ and multiplies $C/A$ by $9/8$. Eventually $J=1$ works, by cardinality alone.
+\end{proof}
+
+\heading{Controls.}
+The entries alone give no map between the slices. For each prescribed $p$, $x_0=2^{p+1}-1$ has $p$ gaps of length one. Then $C/A=(3/4)^p$. A proposed construction must allow its choice of prefix to depend on the initial address.
+
+Even integrality of the odd states has a control if one relaxes the radix condition. The loop
+\[
+      31,\ 47,\ 71,\ 107,\ 161,\ 121,\ 91,\ 137,\ 103,\ 31
+\]
+uses divisors $2,2,2,2,4,4,2,4,10$ in the equations $q_ix_{i+1}=3x_i+1$. Its two rank fractions are $512/19683$ and $243/20480$. Their ratio $C/A$ decays on repeated laps. The divisor $10$ disqualifies it from the binary problem.
+
+\newpage
+\section{A bounded score from a single digit}
+
+There is a way to ask for an additive upper bound. Clip just the current gap at three and read the one-digit block rank at this clipped size. On odd $x$ let $g=v_2(3x+1)$ and put
+\[
+       F(x)=16\bigl(3/4-(1-2^{-\min(g,3)})\bigr)-7\ind_{\{g\ge3\}}.
+\]
+Set $F(x)=0$ on even $x$. Equivalently,
+\[
+ \begin{array}{c|rrrrrrrr}
+ x\bmod8&0&1&2&3&4&5&6&7\\ \hline
+ F(x)&0&0&0&4&0&-9&0&4
+ \end{array}
+\]
+The uniform reference mean is $-1/8$. The actual loop $1,2$ has score zero.
+
+\begin{lemma}\label{lem:score}
+There is an absolute $C_0$ such that, for all positive $y,n$,
+\begin{equation}
+       S_n(y):=\sum_{i<n} F(T^iy)
+          \ge\frac{n}{16}\ind_{\{y\text{ fails}\}}
+                    -C_0(1+\log_2 y).                       \label{eq:prefix}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose every departure is above $32$. If $p$ dates are odd then $2^nT^ny\le y(97/32)^p$, so $p\ge(5/8)(n-\log_2 y)$. Each odd departure gives $F\ge(21-13g)/2$, by the three cases $g=1,2,\ge3$. Omit the last odd date at cost at most nine. The other gaps have sum at most $n$. Thus
+\[
+          S_n(y)\ge (21p-13n)/2-20
+              \ge n/16-(105/16)\log_2 y-20.
+\]
+This covers every failure. Otherwise stop before the first state at most $32$ if it occurs. The remaining sum is bounded in absolute value by an absolute constant, since those finitely many starts reach the zero-score loop.
+\end{proof}
+
+\heading{What parameter choice buys.}
+Replace the scores $4,0,-9$ by $1,0,-c$ on the three odd gap types. The lower support is $1-(1+c)(g-1)/2$ for $c\ge1$. The same proof gives rate $(7-3c)/16$ on a failure. The uniform mean $(2-c)/8$ is negative for $c>2$. Both strict signs therefore hold throughout $2<c<7/3$. We used $c=9/4$ and cleared denominators.
+
+Tuning $c$ gives a uniform reference sign and a lower bound under failure. The proof still needs an upper estimate for the genuine integer orbits.
+
+\newpage
+\section{Two sufficient estimates and a limitation}
+
+\target{S}{Signed average}
+With $S_n$ from \eqref{eq:prefix}, prove
+\[
+              \liminf_{n\to\infty}
+                   \sum_{y=1}^n\frac{S_n(y)}{ny^2}\ \le\ 0 .
+\]
+
+\target{V}{A potential, as an alternative to S}
+Find a finite function $V\colon\ZZ_{>0}\to[0,\infty)$ satisfying
+\[
+                    V(x)-V(Tx)\ge F(x)\quad(x\ge1).
+\]
+
+\begin{theorem}
+Each of S and V separately is equivalent to full Collatz.
+\end{theorem}
+\begin{proof}
+If $m$ fails, summing \eqref{eq:prefix} and using $\sum_{y\ge1}(1+\log_2 y)/y^2<\infty$ gives a lower limit of at least $1/(16m^2)$ in S. Telescoping V would give $S_n(m)\le V(m)$ for every $n$, also impossible. If all starts converge, each prefix sum is eventually constant. The bound $|S_n(y)|/n\le9$ gives S by dominated convergence, and $V(y)=\sup_{n\ge0} S_n(y)$ gives V, including the empty sum.
+\end{proof}
+
+\begin{proposition}[Long rises with matching data]
+For any fixed modulus $M$ no V can have the form
+\[
+ V(x)=a(x\bmod M,v_2(x+1),v_3(x+1))\log_2 x+o(\log x)
+\]
+along each fixed class of the displayed data.
+\end{proposition}
+\begin{proof}
+Enlarge $M$ to a multiple of six. Take arbitrarily large $r$ such that $2^r$ and $3^r$ are both one modulo the part of $2M$ coprime to six. Then $2^{r+2}-3^r$ is a unit modulo $2M$ by inspection at every prime. Choose $1\le u\le2M$ with
+\[
+           (2^{r+2}-3^r)u\equiv3\pmod{2M}.
+\]
+Thus $u$ is odd and divisible by three. Put $x=2(2^ru-1)$ and $y=(3^ru-1)/2$. They agree modulo $M$ and both offsets by one are coprime to six. One even step, $r$ odd steps, then one even step take $x$ to $y$. The odd inputs are $3^i2^{r-i}u-1$, $0\le i<r$. All but the last score four. Thus $V(x)-V(y)\ge4r-13$.
+
+Pass to a subsequence with fixed data. Nonnegativity gives $a\ge0$ on that class. Since $\log_2 x=r+O_M(1)$ and $\log_2 y=r\log_2 3+O_M(1)$, the proposed difference is at most $o(r)$, a contradiction.
+\end{proof}
+
+\newpage
+\section{Prescribing both residues of a rise}
+
+We strengthen the obstruction to independent choices of the two residues. This rules out even one point of regular behavior for a normalized potential on integers prime to three.
+
+\begin{theorem}\label{th:rises}
+Let $6\mid N$ and take arbitrary $a,b\bmod N$ with $3\nmid b$. There are arbitrarily large $r$ and true segments from $x\equiv a\bmod N$ to $y\equiv b\bmod N$ satisfying
+\[
+ \log_2 x=r+O_N(1),\qquad \log_2 y=r\log_2 3+O_N(1),\qquad
+ \sum_{\text{departures}}F=4r+O_N(1).
+\]
+\end{theorem}
+\begin{proof}
+Write $N=2^k3^cD$ with $\gcd(D,6)=1$ and put $M=3^cD$. Fix $d\ge1$ with $2^db\equiv-1\bmod 3^c$. Such $d$ exists since $2$ generates the units, as follows by induction from $v_3(4^{3^j}-1)=j+1$ using the binomial expansion.
+
+Start with the first $k$ bits of a positive representative of $a$. Modulo $D$, append a word sending the resulting residue to $2^db$. Indeed the two formal branches $E(z)=z/2$ and $O(z)=(3z+1)/2$ are permutations there. The maps $EO$ and $OE$ have slope $3/4$ and constants differing by $1/4$. Composing one with the inverse of the other gives a translation generating all residues. Inverses are positive powers of permutations. For $D=1$ no extension is needed.
+
+Let this prefix have length $t$ and $p$ ones. It specifies one residue modulo $2^t$ by parity lifting. Choose $x_0>0$ in that residue and congruent to $a\bmod M$ by the Chinese remainder theorem. Then $Z_0=T^t x_0\equiv2^db\bmod D$. Take arbitrarily large $r\ge c$ with $2^r\equiv3^r\equiv1\bmod D$. Choose a bounded positive $u$ by
+\[
+  2^r u-1\equiv Z_0\pmod{3^p M},\qquad
+  3^r u-1\equiv 2^d b\pmod{2^{k+d}} .
+\]
+The moduli are coprime and $u$ is odd. Set
+\[
+  x=x_0+2^t\frac{2^r u-1-Z_0}{3^p},\qquad
+  y=\frac{3^r u-1}{2^d}.
+\]
+For large $r$, $x>0$ and $x\equiv a\bmod N$. Its prefix persists and ends at $2^r u-1$. The next $r$ steps are odd, then $d$ halvings reach $y$. The second congruence gives $y\equiv b\bmod 2^k$, the choice of $d$ gives agreement modulo $3^c$, and $3^r u-1\equiv u-1\equiv Z_0\bmod D$. The first $r-1$ odd steps score four each. The fixed prefix and the last odd step have bounded cost. Bounded $u$ gives both logarithmic estimates.
+\end{proof}
+
+\newpage
+\section{Where a potential must be irregular}
+
+For this section, a profinite integer $\alpha$ is just a compatible choice of residue modulo every positive integer. Write $x_i\to\alpha$ if for each fixed $N$, eventually $x_i\equiv\alpha\bmod N$. We will always require the ordinary integers $x_i$ to grow to infinity in real size as well. Call $\alpha$ a trit unit when its residue modulo three is nonzero.
+
+\begin{corollary}\label{cor:profile}
+If V holds, the normalized values $V(x)/\log_2 x$ cannot have a finite limit at \emph{any} profinite trit unit. More precisely, writing $L_\alpha$ and $U_\alpha$ for their lower and upper limits under the two simultaneous requirements above, one has
+\[
+              U_\alpha\ge4+(\log_2 3)L_\beta
+\]
+for every profinite integer $\alpha$ and every trit unit $\beta$.
+\end{corollary}
+\begin{proof}
+For $j\ge3$ apply Theorem~\ref{th:rises} with $N=j!$ and the residues of $\alpha,\beta$. Take $r$ so large that after dividing all three estimates by $r$ their errors are at most $1/j$. The resulting $x_j,y_j$ converge to the respective residues at every fixed modulus. Telescoping V gives
+\[
+  \frac{V(x_j)}{\log_2 x_j}
+    \ \ge\ 4+o(1)+
+        \frac{\log_2 y_j}{\log_2 x_j}\frac{V(y_j)}{\log_2 y_j}.
+\]
+The ratio of logarithms tends to $\log_2 3$, and $V$ is nonnegative. Taking upper and lower limits gives the inequality, including the case $L_\beta=+\infty$. At $\alpha=\beta$ a common finite nonnegative limit is impossible.
+\end{proof}
+
+\heading{Fixed polynomial data.}
+In particular, one can allow the coefficient of $\log_2 x$ in the preceding potential test to depend on any fixed finite list
+\[
+                   x\bmod M,\qquad v_{p_i}(f_i(x)),
+\]
+where the $p_i$ are primes and the $f_i$ nonzero integer polynomials, with $v_p(0)=+\infty$. For a positive integer $a$ prime to three at which none of the polynomials vanish, convergence to $a$ modulo every integer eventually fixes every one of these data. A finite coefficient and a remainder $o(\log x)$ along that fixed class would give the forbidden finite limit.
+
+\heading{Real binary scale.}
+One can also prescribe limits of both $\log_2 x$ and $\log_2 y$ modulo one. Indeed, with prefix and modulus fixed, the difference of the logarithms is
+\[
+  (\log_2 3-1)r + p\log_2 3-t-d+o(1).
+\]
+Along multiples of the common order used for $r$ this is dense modulo one by irrationality of $\log_2 3$. The required class of $u$ has fixed modulus. Choose $u$ in this class in a sufficiently large dyadic interval so that $\log_2 u+t-p\log_2 3$ has any prescribed phase to a given tolerance. The interval size can be fixed before choosing $r$. This sets the first phase, and the difference sets the second. Taking tolerances tending to zero in the diagonal argument preserves the conclusion even with both phases prescribed.
+
+\heading{Scope of the obstruction.}
+The long rises are genuine finite paths whose initial integers change with $r$. No claim about the frequency of those paths from a fixed start follows. In particular the result does not exclude an irregular V. It says that such a V must have widely separated normalized values even among starts agreeing to arbitrary fixed arithmetic precision.
+
+\newpage
+\section{A conditional test at a single date}
+The next result is optional. The preceding equivalences need no arithmetic inputs beyond those proved above. Here we isolate a much shorter observation and state every additional assumption.
+
+Let $Q$ be a bounded real function of $x\bmod 2^s$ for fixed $s$, with mean $\bar Q$ on a complete period. Suppose $Q(1)+Q(2)=0$ and, with fixed $\eta>0$ and $C_1<\infty$,
+\begin{equation}
+ \sum_{i<n}Q(T^iy)\ge\eta n\ind_{\{y\text{ fails}\}}-C_1(1+\log_2 y)
+                    \qquad(y,n\ge1).                       \label{eq:QS}
+\end{equation}
+For integer $K>0$ let
+\[
+  \gamma=\log_2 3,\quad \nu=1-\gamma/2,\quad H=\lfloor K/\nu\rfloor.
+\]
+Draw $v$ uniformly on $[K,K+\gamma)$ and given $v$ draw $x$ uniformly among the integers $1\le x\le 2^v$. Write $E_K(Q)=\EE\,Q(T^H x)$.
+
+\heading{Input P, progression mixing.}
+Put $m=\lfloor(\log_2 Y)/4\rfloor$ for each integer $Y\ge2$. Assume
+\[
+ \frac1Y\sum_z\left|\sum_{\substack{1\le y\le Y\\T^m y=z}}
+       \bigl(\ind_{\{y\equiv2\bmod3\}}-1/3\bigr)\right|
+              \ll (1+\log Y)^{-3}.
+\]
+Only this single residue test is required. It follows by grouping from the stronger signed estimate retaining the odd count discussed in the campaign's \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-fdcbcf6843}{signed source work}.
+
+\heading{Input D, density.}
+If one failure exists, the failing starts have positive lower density in $[1,Y]$ as $Y\to\infty$. This is the consequence needed from the \predecessors. A failure has a failing odd iterate coprime to three after one odd step and removal of powers of two. Every predecessor of that iterate fails.
+
+\target{C}{Central observation, conditional on P and D}
+For one of the following scores, prove $\liminf_{K\to\infty} E_K(Q)\le\bar Q/2$.
+\[
+\begin{array}{lccc}
+ \toprule
+ Q&\eta&\bar Q&\bar Q/2\\ \midrule
+ F\text{ of this paper}&1/16&-1/8&-1/16\\
+ Z\text{ of Paper 02, zero on even inputs}&1/8&-1/64&-1/128\\
+ \bottomrule
+\end{array}
+\]
+
+\begin{theorem}\label{th:central}
+Under P and D, C for either score is equivalent to the full conjecture. More generally, for any $Q$ as in \eqref{eq:QS}, if all starts converge then $E_K(Q)\to\bar Q/2$. If the lower density of failures exceeds $c>0$ then $\liminf_K E_K(Q)\ge\bar Q/2+\eta c/2$.
+\end{theorem}
+
+\newpage
+\section{Proof of the central observation theorem}
+
+For $F$ use Lemma~\ref{lem:score}. For $Z$ of \articlelink{02-semigroup-multiplication}{Paper 02} use its two-gap bound $Z\ge13-4(g+h)$ at every odd date, allowing overlapping pairs. With $p$ odd dates among $n$ steps, the first $\max(p-2,0)$ pairs are complete and the total of their gaps is at most $2n$. This gives $13p-8n-O(1)$, at least $n/8-O(1+\log_2 y)$ before any small state. Complete the proof of \eqref{eq:QS} by the same bounded remainder argument as for $F$. The table in Paper 02 gives total $-2$ on $128$ residues. Both scores vanish at $1,2$.
+
+\subsection{Replacing a long interval by two shorter clocks}
+Write $A(v,t)$ for the average of $Q(T^t y)$ on $1\le y\le2^v$. For $t\ge1$ and $v$ large,
+\begin{equation}
+ A(v,t)=\tfrac12 A(v-1,t-1)+\tfrac12 A(v+\gamma-1,t-1)
+                +O_Q(v^{-3}).                             \label{eq:walk}
+\end{equation}
+Even inputs halve. Odd ones give a progression $2\bmod3$ in the second interval up to bounded endpoint errors. With $Y=\lfloor2^{v+\gamma-1}\rfloor$ and $m$ as in P, if $t-1\ge m$ then $Q(T^{t-1}y)$ factors through $T^m y$ and P applies. Otherwise the test has period dividing $2^{s+t-1}$, since each shortcut loses at most one binary digit. On each binary residue the centered progression count is bounded by one. This gives error $O_Q(2^m/Y)$, including endpoints.
+
+Take fair independent bits, $J_i$ their sum through $i$ tosses, and $V_i=v-i+\gamma J_i$. Fix a large integer $j$ and let $\sigma$ be the first $i$ with $V_i\le j$, continuing the walk past $H$ if necessary. With $\tau=\min(\sigma,H)$, iteration of \eqref{eq:walk} gives
+\[
+          E_K(Q)=\EE A(V_\tau,H-\tau)+O_Q(j^{-2}).
+\]
+Indeed, after the first visit to a unit strip a return $\ell$ steps later requires an independent displacement in $[-1,1]$. Its probability is exponentially small for large $\ell$ by negative drift and the binomial tail bound. The expected visits per strip are uniformly bounded, so summing the local errors gives the claim.
+
+\subsection{Where the walk first crosses}
+Write $r=j-V_\sigma\in[0,1)$, ignoring null endpoints. Define
+\[
+ b(r)=\PP\{i-\gamma J_i>r\text{ for every }i\ge1\},
+ \qquad w_K(t)=\frac1\gamma\sqrt{\frac2{\pi H}}
+                    \exp\!\left(\frac{-2\nu^2t^2}{\gamma^2 H}\right).
+\]
+For fixed $D,j$ and $|H-m|\le D\sqrt K$ the joint density of $\sigma=m$ and $r$ is
+\begin{equation}
+                  b(r)w_K(H-m)+o_{D,j}(K^{-1/2})             \label{eq:joint}
+\end{equation}
+uniformly in $r$. The next page proves this local estimate.
+
+\newpage
+\subsection{Reversal at the crossing}
+There is exactly one integer $k$ with $j-r+m-\gamma k\in[K,K+\gamma)$. Given $J_m=k$, the right side of $V_m=j-r$ determines $v$ with Jacobian one. The earlier $V_i$ must all exceed $j$. Reverse the $m$ increments, which are exchangeable under this conditioning. The exact density is
+\[
+   \gamma^{-1}\PP(J_m=k)
+       \PP\{i-\gamma J_i>r\ (1\le i\le m)\mid J_m=k\}.
+\]
+Here $k-m/2=\nu(m-H)/\gamma+O_j(1)$. Stirling's formula gives the first factor, including $\gamma^{-1}$, as $w_K(H-m)+o_{D,j}(K^{-1/2})$.
+
+For each fixed prefix length the conditional law of the bits tends uniformly in this range to the fair law, by sampling without replacement. For an event depending on the first $i\le m/2$ bits, conditioning costs at most a constant depending on $D,j$. Indeed the maximal mass of $J_{m-i}$ is $O(m^{-1/2})$ and $\PP(J_m=k)\gg_{D,j}m^{-1/2}$. For $i>m/2$ the cost is at most $O_{D,j}(\sqrt m)$. Since $\PP(i-\gamma J_i\le1)$ is exponentially small in $i$, the tail beyond a fixed prefix can be made uniformly small. This proves \eqref{eq:joint}.
+
+The probability outside that central range is $O(D^{-2})$ in the limit by the maximal inequality for $J_i-i/2$ up to $\lceil H+D\sqrt K\rceil$. Indeed an early or late crossing requires a deviation of order $D\sqrt K$ from the mean path. Since $\sum_{t\in\ZZ} w_K(t)\to1/\nu$, normalization of \eqref{eq:joint} gives $\int_0^1 b(r)\,dr=\nu$. Each half of the time distribution has limiting mass $1/2$.
+
+\subsection{The two contributions}
+On $\sigma>H$ the terminal average is $\bar Q+O_Q(2^{-j})$ by periodicity. On $\sigma\le H$ the contribution at fixed $j$, up to $o(1)$ as $K\to\infty$, is
+\[
+          \int_0^1 b(r)\sum_{t\ge0}w_K(t)A(j-r,t)\,dr .
+\]
+Use \eqref{eq:joint} on the central range and then let $D\to\infty$. The weights decrease on $t\ge0$. Summation by parts with \eqref{eq:QS} gives a lower bound of $\eta c\sum_{t\ge0}w_K(t)-O_Q((1+j)/\sqrt K)$ for the inner sum when D supplies the failure fraction $c$ throughout these large intervals. This gives at least $\eta c/2$ in the limit after integration. If all starts converge, each of the finitely many $y\le2^j$ has bounded prefix sums since the loop mean is zero. The inner sum then tends to zero. Letting $j\to\infty$ removes the transport and rounding errors. This proves Theorem~\ref{th:central}.\hfill$\square$
+
+\sources{The \src{reversal-semigroup}{original digit construction} gives the two slices. The central observation theorem extends the campaign argument in \emph{Counting odd steps through the central time}, \S\S12--14, to nonzero reference means. See \code{paper_cases}{finite checks} for the constants. The signed upper estimates remain open.}
+\end{document}

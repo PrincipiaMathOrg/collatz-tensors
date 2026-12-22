@@ -1,8 +1,24 @@
 # Collatz tensors
 
-Seven ways to measure how much information a Collatz trajectory carries. Each construction comes with a small [executable example](checks/examples.py). Six research notes give the mathematical arguments, assumptions and open questions.
+Seven ways to measure information along a Collatz trajectory. Each has a [standalone LaTeX paper](papers/), a compiled PDF and a small [executable example](checks/examples.py). The six original research notes are linked below.
 
-**Research snapshot, 21 December 2026.** Both the exclusion of divergent orbits and the exclusion of nontrivial cycles remain open. These are working papers with finite checks. The repository contains no Lean certification of these arguments.
+**22 December 2026 · Open problem.** Neither unbounded orbits nor nontrivial cycles have been excluded. The papers separate proved implications, external assumptions, finite evidence and the missing assertions. The arguments have no Lean certification here.
+
+## Three reviews of the seven constructions
+
+Read the [comparative review](papers/00-review.pdf) or go to the [individual scores, LaTeX sources and exact obligations](papers/README.md). Three Astra reviewers independently assessed every construction and then reassessed the extended papers. They all put signed path substitutions first. Its finite graph can produce a lower-weight integer on covered inputs. Transferring failure to that integer is still open.
+
+| Rank | Paper | Promise ↑ | Barriers ↓ | Calculation ↑ | Points | One route to full Collatz |
+|---:|---|---:|---:|---:|---:|---|
+| 1 | [06 · Signed path substitutions](papers/06-signed-substitutions.pdf) | 3.67 | 4.00 | 2.00 | 23 | Force a transfer or compare odd counts with a start of lower weight. |
+| 2 | [05 · First crossings](papers/05-first-crossings.pdf) | 3.33 | 4.00 | 2.00 | 22 | Rule out infinite paths of admissible jumps with the exact numerator. |
+| 3 | [07 · Weighted return incidence](papers/07-return-incidence.pdf) | 3.67 | 4.33 | 1.67 | 21 | Exclude the remaining circular words and force structure on simple paths. |
+| 4 | [03 · Digit addition](papers/03-digit-addition.pdf) | 3.33 | 4.67 | 2.00 | 20 | Build an injection with all auxiliary data charged, or bound a signed score. |
+| 5 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.67 | 4.67 | 1.67 | 17 | Bound the signed average of the rank score on actual odd trajectories. |
+| 6 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 4.67 | 1.33 | 16 | Cover each dyadic interval by meetings with smaller positive starts. |
+| 7 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.67 | 5.00 | 1.67 | 16 | Bound correlations for a growing set of distinct time shifts. |
+
+Each factor is rated from 1 to 5. The columns show means. Points sum promise, 6 minus barrier severity, and the prospect of completion by one calculation across all three reviewers. The reviewers’ individual orders break the 16-point tie by two votes to one. These judgments guide research priorities. **No construction has a known finish by parameter tuning alone.**
 
 ## Start with a crossing
 
@@ -18,7 +34,7 @@ Record two residues of each sum. Modulo 128 and 81, all 64 choices remain distin
 
 This gives a concrete lower bound. With all 64 pairs distinct, the matrix whose rows indicate the observed pairs has orthonormal rows. A rank-16 approximation must incur at least 48 units of squared Frobenius error. To rule out escape by this method we would need to show that an escaping orbit forces a cheaper description of the same observations, counting all auxiliary data. That step remains open.
 
-## Construction guide
+## Original construction notes
 
 The ranks below refer to specific matrices obtained by grouping or fixing tensor indices. The rank of a slice, the range of a path and an arithmetic determinant measure different things.
 
@@ -41,7 +57,7 @@ python -B checks/examples.py
 python -B verify.py
 ```
 
-The first command shows all seven examples. The second also runs the four finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
+The first command shows all seven examples. The second also runs the eight finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
 
 | Program | Coverage |
 |---|---|
@@ -49,6 +65,12 @@ The first command shows all seven examples. The second also runs the four finite
 | [Crossings](checks/crossings.py) | Binary and ternary readouts on finite trajectory segments |
 | [Substitutions](checks/atgd_substitution_tensor.py) | Graph, rational periodic paths and the five-column construction |
 | [Returns](checks/atgd_return_incidence.py) | Rational interval bounds, a finite starting range and 1,024 substitution cases |
+| [Paper calculations](checks/paper_cases.py) | Rank tables, signed scores, predecessor restrictions, jump bounds and the return count estimates |
+| [Signed transfers](checks/signed_transfer.py) | The original 13 affine maps and their identities over the rationals |
+| [Extended transfers](checks/expanded_transfer.py) | The 34-vertex graph, entrance and paired walks, and a restriction on early mergers |
+| [Return paths](checks/return_paths.py) | Exact rational clipping for the 377 cases in the simple-path argument |
+
+To rebuild all eight PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
 ## Sources and scope
 

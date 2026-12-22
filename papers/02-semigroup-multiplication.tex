@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{02}{Semigroup multiplication}{Two quotients of an odd orbit semigroup}
+\abstracttext{Multiplication by one monomial has ranks $r_M$ and $r_L$ in two finite quotients. A carry can disappear before the last date, so forbidding all carries can give the wrong rank. We give a two-step calculation where this distinction reverses the sign of a reference mean. The calculation leads to a sufficient signed estimate on the 64 odd residue classes modulo 128. The estimate concerns their time averages on actual integer orbits and remains open.}
+
+\section{Two slices of one multiplication law}
+For an odd positive integer $x$ put
+\[
+        g(x)=v_2(3x+1),\qquad Ux=(3x+1)/2^{g(x)} .
+\]
+Here $v_2$ counts factors of two. Removing powers of two from any positive input and iterating $U$ reaches $1$ exactly when ordinary Collatz does. Write $x_i=U^ix$, $g_i=g(x_i)$, $q_i=2^{g_i}$. On a word of $p\ge1$ gaps define
+\[
+ P_i=\prod_{j<i}q_j,\qquad M=3^p,\qquad L=P_p,\qquad
+ W_i=P_i3^{p-1-i},\qquad B=\sum_{i=0}^{p-1}W_i.
+\]
+The equations $q_ix_{i+1}=3x_i+1$ give $Lx_p=Mx_0+B$. The construction also makes sense on formal gap words with no specified starting value.
+
+Write $\sigma(d)=\sum_i d_iW_i$ and $S=\sigma(\ZZ_{\ge0}^p)$. Over a field take the algebra with basis $t^u$ for $u\in S$ and multiplication $t^u t^v=t^{u+v}$. The tensor has entries $\ind_{u+v=w}$ on indices in $S$. For $D=M,L$ take its quotient by the ideal $(t^D)$. Use the slice multiplying by $t^B$ in both quotients and denote the matrix rank by $r_D$.
+
+\begin{proposition}[Quotient bases]
+The surviving monomials have exponents
+\[
+  \mathcal T=\sigma(\{0,1,2\}^{p})\quad(D=M),\qquad
+  \mathcal Q=\sigma\left(\prod_{i=0}^{p-1}\{0,\ldots,q_i-1\}\right)\quad(D=L).
+\]
+Their dimensions are respectively $M$ and $L$.
+\end{proposition}
+\begin{proof}
+The relations are $3W_0=M$, $q_iW_i=3W_{i+1}$ for $i<p-1$, and $q_{p-1}W_{p-1}=L$. Carrying threes to the left, or the $q_i$ to the right, writes any element as a box value plus a nonnegative multiple of the corresponding modulus. For the first box the last differing digit detects distinct residues by its order at three. For the second, divide by the product before the first differing digit and reduce modulo its $q_i$. This gives uniqueness, and precisely the zero-quotient elements survive.
+\end{proof}
+
+Each shift is a partial permutation. Its normalized rank is the fraction of all inputs whose output still belongs to the box, counting the killed inputs in the denominator.
+
+\newpage
+\section{A carry matters only if it reaches the boundary}
+
+\begin{proposition}[Exact rank]
+One has $r_M=2^p$. For the other quotient give each input digit $0\le d_i<q_i$ equal weight independently. Then
+\begin{equation}
+ c_0=0,\qquad c_{i+1}=\left\lfloor\frac{3c_i+1+d_i}{q_i}\right\rfloor,
+ \qquad \rho=\frac{r_L}{L}=\PP(c_p=0).                        \label{eq:carry}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the trit box add one at each digit and carry from the right. Once a carry occurs, at least $q_i\ge2$ is added to a digit already at least one after the shift. Thus a carry reaches the boundary. Exactly the strings on $\{0,1\}$ survive. In the other box a carry of one adds three to the next digit. Repeated division gives \eqref{eq:carry}, with $c_p$ precisely the quotient by $L$ in the normal form.
+\end{proof}
+
+If two words are concatenated, asking for zero carry also at their join shows that $\rho$ of the concatenation is at least the product of the two fractions. A positive carry persists through any $q_i\le4$, but it may disappear through a larger divisor. In particular on two gaps $g,h$ with $q=2^g$ and $d=2^h$,
+\begin{equation}
+              \rho(g,h)=\frac{(q-1)(d-1)+(d-4)_+}{qd}.         \label{eq:two}
+\end{equation}
+There is exactly one first input digit giving carry one. On that branch the next digit must be less than $d-4$. The first term alone is the answer obtained by forbidding every carry.
+
+\subsection{Two controls on a direct comparison}
+
+For a word of twos as divisors, $\rho=2^{-p}<(2/3)^p=r_M/M$. Such words occur at $x=2^{p+1}-1$ for the first $p$ odd steps. The direction can reverse even on arbitrarily long finite paths staying above their initial value. In divisor notation take
+\[
+                     W=(2,4)^3(2,2,8)^2 .
+\]
+Each prefix with $i$ letters has total gap at most $19i/12$, and $2^{19}<3^{12}$. Thus on $W^n$ every nonempty prefix has slope greater than one. Every finite word admits arbitrarily large positive odd lifts. Prescribe $1$ followed by $g_i-1$ zeros for each gap and one final odd bit. Lifting one binary digit at a time gives a residue class with those bits.
+
+The two short terminal ranks are $r_L(2,4)=3$ and $r_L(2,2,8)=13$. For the latter the first two steps give carry counts $1,1,2$ at $0,1,2$, followed by $7+4+2$ surviving choices. Hence
+\[
+        r_L(W^n)\ge(3^3\,13^2)^n=4563^n>4096^n=r_M(W^n).
+\]
+Since $L<M$ this also reverses the normalized comparison. The starting integer may change with $n$. This freedom is essential to the control.
+
+\newpage
+\section{A two-step score with an exact reference mean}
+
+Given an actual odd $x$, let $g=g(x)$ and $h=g(Ux)$. Define shortened indices
+\[
+               a=\min(g,4),\qquad b=\min(h,4,\max(1,7-g)).
+\]
+Use the normalized terminal rank \eqref{eq:two} on \emph{these} two indices. Define
+\begin{equation}
+          Z(x)=9-16\rho(a,b)-5\ind_{\{a\ge3\}} .               \label{eq:Z}
+\end{equation}
+The value $9$ centers the score at the true loop pair $(2,2)$. The deduction of five for a large first gap is a choice of parameter. It permits a lower bound by the total clock and a negative reference mean at once.
+
+\begin{lemma}[Sixteen entries]\label{lem:table}
+The score depends only on the odd residue of $x$ modulo $128$, and
+\begin{equation}
+           Z(x)\ge 5-4(a+b-2)\ge 13-4(g+h).                  \label{eq:major}
+\end{equation}
+Its sum over the 64 odd residues is $-2$. Suppressing carry recovery in \eqref{eq:two} makes that sum $+51$.
+\end{lemma}
+\begin{proof}
+If $g\ge6$ the assigned pair is $(4,1)$. Otherwise $3x+1\bmod128$ determines $g$ and $Ux$ modulo $2^{7-g}$, enough to decide $b$. Rows below are indexed by $a$ and columns by $b$, both in increasing order. The first matrix gives the score multiplied by 16. The second counts the odd residues at each pair.
+\[
+ 16Z_{ab}=\begin{pmatrix}
+ 80&48&-32&-72\\
+ 48&0&-56&-84\\
+ -48&-104&-148&-170\\
+ -56&-116&-154&-173
+ \end{pmatrix},
+ \qquad
+ N_{ab}=\begin{pmatrix}
+ 16&8&4&4\\
+ 8&4&2&2\\
+ 4&2&1&1\\
+ 5&2&1&0
+ \end{pmatrix}.
+\]
+For example, on $g=1$ the odd value $Ux$ is uniform over odd residues modulo $64$ when the input is uniform on the corresponding 32 classes. In general a fixed $g<7$ gives all odd residues modulo $2^{7-g}$ once, by invertibility of three. The class with $g\ge7$ contributes one more $(4,1)$.
+
+Subtracting $16(13-4(a+b))$ in each cell of the first matrix gives a nonnegative result. Multiplying corresponding entries of the two matrices and summing gives $-32$. Dropping recovery increases $Z_{ab}$ by $16(2^b-4)_+/2^{a+b}$, whose sum with multiplicities $N_{ab}$ is $53$.
+\end{proof}
+
+The negative mean $-1/32$ belongs to a complete set of residues with equal weights. This distribution need not describe the next residue given an actual history, or the empirical distribution along one orbit. The table supplies no inequality in that direction. In particular the true loop $x=1$ has constant score zero.
+
+\newpage
+\section{An upper bound that would settle both open steps}
+
+For $N\ge1$ and odd positive $x$ define
+\[
+ L_N(x)=\frac1N\sum_{j=0}^{N-1} Z(U^{2j}x),\qquad
+ H_N=\sum_{\substack{1\le x\le N\\ x\ {\rm odd}}}\frac{L_N(x)}{x^2}.
+\]
+The trit and block ranks were computed over the full digit boxes. Here the only averaging left is over actual successive odd states and actual initial values.
+
+\target{S}{Signed upper bound}
+For every $\epsilon>0$ and every $N_0$ there exists $N\ge N_0$ with $H_N<\epsilon$. Equivalently, $\liminf_{N\to\infty}H_N\le0$.
+
+\begin{theorem}\label{th:finish}
+Obligation S is equivalent to the full Collatz conjecture. If any odd start $m$ never reaches $1$, then
+\[
+                        \liminf_N H_N\ \ge\ \frac{1}{5m^2}.
+\]
+\end{theorem}
+\begin{proof}
+All positive starts through $32$ reach $1$ by direct iteration. If an odd $x$ never reaches $1$, all its odd states exceed $32$. Writing $s=\sum_{i<2N}g_i$, the product of the exact step equations gives
+\[
+ 2^s=\frac{x}{x_{2N}}\prod_{i<2N}(3+1/x_i)
+                 \le x(3+1/32)^{2N}<x\,2^{16N/5}.
+\]
+The last inequality follows from $97^5<2^8\,32^5$. Sum \eqref{eq:major} over disjoint pairs. One obtains
+\[
+                   L_N(x)\ge13-4s/N>\frac15-\frac{4\log_2 x}{N}.
+\]
+For each start that reaches $1$, $Z$ is eventually zero, hence $L_N(x)\to0$. Every fixed start therefore has nonnegative lower limit, with at least $1/5$ at a failure. Since $|Z|<11$, the weighted tail beyond any $R$ is at most $11/R$. First pass to the lower limit over a fixed finite set, then let $R$ grow. This proves the displayed lower bound. If all starts reach $1$ the same tail argument gives $H_N\to0$.
+
+Any failure of ordinary Collatz gives an odd failing start by stripping twos. The estimate thus applies both to escape and to eventual entry into another cycle.
+\end{proof}
+
+\heading{What was optimized.}
+Choosing the coefficients of \eqref{eq:Z} made the reference mean strictly negative. A proof of S must still control a signed average under the actual dynamics. Increasing the modulus, tuning the coefficient five, or observing a negative finite sample does not establish the quantifiers in S. The next page gives a different sufficient condition using the full word rank.
+
+\newpage
+\section{An alternative using all carries on a long word}
+
+Here the terminal rank is used without shortening either the gaps or the duration. For the actual $p$-step word from an odd start $x$, put
+\[
+  \Psi_p(x)=\left(\frac{r_M}{L}\right)^{1/2}\rho^{-3/32},
+   \qquad b_*=2^{-3/10}.
+\]
+The first factor compares the trit rank to the dimension of the \emph{other} quotient. The exponent in the second factor penalizes a small fraction of terminal survivors.
+
+\target{M}{A moment alternative to S}
+Prove
+\[
+ \liminf_{p\to\infty}
+ \left(\sum_{\substack{1\le x\le 2^{p/2}\\x\ {\rm odd}}}
+                 x^{-2}\Psi_p(x)\right)^{1/p}<b_* .
+\]
+A least failing positive start $m$ is odd and every iterate is at least $m>32$. Hence $L\le 2^{8p/5}$ as in Theorem~\ref{th:finish}. Since $r_M=2^p$ and $\rho\le1$, one has $\Psi_p(m)\ge b_*^p$. The term at this fixed $m$ contradicts M. This proves sufficiency of M alone.
+
+\subsection{A strict comparison for independent gaps}
+Take independent formal gaps $g$ of law $\PP(g=j)=2^{-j}$ for $j\ge1$. Without recovered carries the one-step mean is
+\[
+ u=\sum_{g\ge1} a_g,\qquad
+ a_g=2^{-g+(1-g)/2}(1-2^{-g})^{-3/32}.
+\]
+In that version the mean on $p$ steps is $u^p$. By concatenation, the actual $\Psi$ is submultiplicative on words. On the pair of divisors $(2,8)$ the rank is $11$ in place of $7$. Using just this recovery and independence of disjoint pairs gives
+\[
+ \EE\Psi_{2n}\le
+ \left[u^2-\frac{(16/7)^{3/32}-(16/11)^{3/32}}{32}\right]^n
+              < b_*^{2n}<u^{2n}\qquad(n\ge1).
+\]
+The factor $1/32$ includes the pair probability $1/16$ and its factor $(r_M/L)^{1/2}=1/2$.
+
+For the strict inequalities let $l=162557/200000$ and $v=l+10^{-5}+2^{-14}$. Summing the first ten $a_g$ rounded down to multiples of $10^{-6}$ gives $l$ by integer 32nd powers. The tail is less than $2^{-14}$ by $a_g<2^{1+(1-3g)/2}$ and a geometric sum. Thus $l\le u<v$. Integer powers also give $(16/7)^{3/32}>1.080$ and $(16/11)^{3/32}<1.036$. Directly $(v^2-44/32000)^5<1/8<l^{10}$.
+
+\status{Both reference signs are exact. Neither proves the upper bound for ordinary starts. S and M are separate routes. Only S has an equivalence proof here.}
+\sources{See the \src{reversal-semigroup}{original semigroup argument}, its \baselinecheck{atgd_reversal_semigroup}{finite checks}, and \code{paper_cases}{the companion checks} for the new tables, ranks and rational inequalities.}
+\end{document}

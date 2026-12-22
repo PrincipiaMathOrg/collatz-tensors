@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{00}{Comparative review}{Seven tensor constructions for Collatz}
+\abstracttext{Three Astra reviewers assessed all seven constructions from arithmetic, dynamical and geometric perspectives. All three now put signed path substitutions first. For certain inputs this method produces a genuine integer of smaller weight. The decisive question is whether failure of the original path transfers to a cheaper one. Both unbounded orbits and additional cycles remain open.}
+
+\section{Where to look first}
+
+The table ranks the revised papers. Each name links to the paper. The three middle columns are means on a scale of 1 to 5. A larger barrier score is worse. All other scores increase with preference.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rclrrrc@{}}
+\toprule
+Rank & ID & Construction & Promise & Barriers & Calculation & Points\\
+\midrule
+1 & 06 & \articlelink{06-signed-substitutions}{Signed path substitutions} & 3.67 & 4.00 & 2.00 & 23\\
+2 & 05 & \articlelink{05-first-crossings}{First crossings} & 3.33 & 4.00 & 2.00 & 22\\
+3 & 07 & \articlelink{07-return-incidence}{Weighted return incidence} & 3.67 & 4.33 & 1.67 & 21\\
+4 & 03 & \articlelink{03-digit-addition}{Digit addition} & 3.33 & 4.67 & 2.00 & 20\\
+5 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.67 & 4.67 & 1.67 & 17\\
+6 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 4.67 & 1.33 & 16\\
+7 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.67 & 5.00 & 1.67 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each reviewer gives three judgments. \textbf{Promise} measures how directly the method could reach both kinds of failure. \textbf{Barriers} rates the severity of the missing inputs, from local to structural. \textbf{Calculation} rates the prospect that a specific computation or choice of parameters will suffice. A 1 indicates little evidence for such a finish. A 5 would require a concrete finite decision problem with a proof that a positive result suffices.
+
+With equal weights across factors and reviewers, the total is
+\[
+       \sum_{\rm reviewers} \big(\text{promise}+6-\text{barriers}
+                                      +\text{calculation}\big).
+\]
+The range is 9 to 45. A tie uses the reviewers' head-to-head preferences. Arithmetic and geometry put 01 ahead of 04. Two reviewers individually place 07 second. The aggregate favors 05 there because it faces lower reported barriers and has a higher calculation score. Giving priority to promise alone ties 07 with 06.
+
+\heading{How to read this.}
+The scores are editorial judgments by three AI agents using the same model. They are correlated and have no probabilistic interpretation. No reviewer gave a calculation score above 2. Several exact calculations already work, but each leaves a universal arithmetic assertion open.
+
+\status{Each paper gives at least one explicit sufficient chain to full Collatz. The series contains paper arguments and reproducible finite checks. It contains no claimed solution or Lean certification.}
+
+\newpage
+\section{Which assertions would finish the proof?}
+
+All papers use the shortcut map $\Tdef$ on positive integers. Every bounded trajectory repeats. Hence excluding unbounded trajectories and cycles disjoint from $1$ proves the conjecture, including for the usual map with its even steps restored. A \emph{failure} is a start whose orbit avoids $1$ forever.
+
+The letters refer to the bookmarked open obligations within each paper. Read \emph{or} as a choice of sufficient arguments. A joint requirement is marked by a plus sign. The statements below are reading directions. The papers specify the domains, inequalities and witnesses.
+
+\heading{\articlelink{06-signed-substitutions}{06. Signed path substitutions}\quad G (p.~8) or D (p.~9).}
+On each remaining input, force a decline in the prescribed weight or transfer to a lower-weight trajectory through affine identities. Alternatively, compare odd counts with one cheaper start. For a proof split by failure type, R on p.~9 can replace the cycle part of G.
+
+\heading{\articlelink{05-first-crossings}{05. First crossings}\quad J (p.~12).}
+Exclude infinite sequences of the specified jumps above 32 that meet the exact integer condition. Other choices are S or P (p.~4), A (p.~9), or the two compression upper bounds E+C (p.~7). A bound on large escapes alone would leave the cycle problem.
+
+\heading{\articlelink{07-return-incidence}{07. Weighted returns}\quad C+E (p.~14).}
+Show that some rotation of each surviving primitive circular word fails the required divisibility test. Also force one of the forbidden block patterns along long simple paths from each fixed start. The cycle reduction uses the real logarithmic estimate and finite calculation on pp.~2--4. The separate large computational base on p.~9 is optional.
+
+\heading{\articlelink{03-digit-addition}{03. Digit addition}\quad I (p.~2), S or V (p.~4).}
+Construct a trit-to-block injection within the stated budget on some prefix, bound a signed average, or build a nonnegative potential. The single-date option C (p.~7) additionally needs P and D from that paper.
+
+\heading{\articlelink{02-semigroup-multiplication}{02. Semigroup multiplication}\quad S (p.~4) or M (p.~5).}
+Bound the signed average of the carry-sensitive score on actual odd trajectories, or prove a strict exponential upper estimate for the rank moment on the indicated weighted interval.
+
+\heading{\articlelink{01-affine-residues}{01. Affine residues}\quad A (p.~2) or B (p.~5).}
+Cover each dyadic interval by certificates of meetings with smaller positive starts. An alternative is a strict exponential upper bound below $2^{5/8}$ for the growth rate of the weighted rank moment.
+
+\heading{\articlelink{04-walsh-parity}{04. Walsh parity probes}\quad T (p.~5).}
+Make an off-diagonal correlation average have nonpositive lower limit. The conditional choice W (p.~3) needs both G and D of that paper. T uses neither.
+
+\heading{Why some targets look as hard as Collatz.}
+An equivalence tells us backwards as well as forwards what an upper bound would cost. For example, a failure at an odd $m$ contributes at least $1/(5m^2)$ in the lower limit of the weighted average in 02. Each other fixed odd start contributes a nonnegative lower limit, and the tail is uniformly summable. The point of S is the precise sign and distribution a proof must control. A negative average on one complete residue system supplies no such control.
+
+\newpage
+\section{What changed the assessments?}
+
+\subsection{Two ways to follow a single failure}
+
+\heading{06. A cheaper point, then a second question.}
+For a candidate $m$ beginning with two odd steps, consider whether a 34-vertex affine graph reads $h=\lfloor\log_2 m\rfloor+52$ bits. When it can do so and the observed orbit stays above 64, a finite comparison either finds a smaller iterate or constructs a genuine integer of lower weight. That integer can exceed $m$. Compatibility for all subsequent dates would transfer the original type of failure. The graph need not read an arbitrary prefix, and finite compatibility alone does not establish this transfer.
+
+One can weaken the aim. For each residual $m$ it suffices to find $y$ with
+\[
+ w(y)<w(m),\qquad \liminf_{n\to\infty}
+             \frac{p_n(m)-p_n(y)}{n}\le\frac18 ,
+\]
+where $p_n$ counts odd departures. A successful $y$ has limiting odd fraction $1/2$, whereas failure forces a lower limit strictly above $5/8$. The criterion therefore contradicts a failure of least weight. The choice of $y$ is the unresolved part.
+
+\heading{05. A forced decomposition with one growing move.}
+On a failing trajectory, take odd dates minimizing a cumulative signed crossing score over the remaining future. There are infinitely many. For the refined score a gap $g=v_2(3x+1)$ earns $3$ if $g=1$ and $-4(g-2)$ otherwise. Between consecutive selected dates only a single gap of one can increase the state. On every admissible jump of $K$ gaps and total length $S$ the true endpoint is
+\[
+             y=\lceil 3^Kx/2^S\rceil,\qquad
+             0<y-3^Kx/2^S<7/8.
+\]
+Even this sharp inequality admits a spurious return from 263 to 71. The demanded numerator is 6451 and the purported word gives 3943. A proof must control the repetition of increases with the actual numerators retained.
+
+\subsection{The strongest cycle-specific evidence}
+
+\heading{07. A restriction on arbitrary pairs of repeated blocks.}
+If a primitive extra integer cycle with minimum $m$ has a circular parsing by $A,B$, each used at least twice, then
+\[
+                         |A|+|B|\le167\log_2m .
+\]
+This result uses neither a computation of the conjecture up to a large base nor a linear form in logarithms. It reaches pairs beyond those reduced by the original determinant argument. The barrier is to rule out the remaining words. A path without repetitions requires its own argument. Two reviewers favor this route over 05, while the arithmetic reviewer places it fifth because of those two separate barriers.
+
+\newpage
+\section{Arithmetic tests that help explain the order}
+
+\heading{03. A regularity obstruction.}
+Genuine long rises can begin in any prescribed residue class and end in any prescribed class prime to three. They can carry a large positive score. Consequently a nonnegative potential for the score cannot even have a finite normalized logarithmic limit at a single profinite point whose ternary coordinate is a unit. The one-date alternative shifts the problem to an upper bound under specified sampling and transport hypotheses.
+
+\heading{02. A calculation that changes a sign.}
+The signed score sums to $-2$ on the 64 odd classes modulo 128. Suppressing recovered carries changes this sum to $+51$. This distinguishes the two ranks on a meaningful test. The remaining problem is an estimate on integer trajectories, where successive residues need not be uniformly distributed.
+
+\heading{01. A calculation that loses information.}
+Rank for the affine observations is invariant under changes of intercept. Order and positivity restore information. For example, a new exact family of meetings uses $m=30+2187u$ and $y=27+2048u$ for positive odd $u$. An initial run of odd branches defeats a uniformly bounded list of clocks.
+
+\heading{04. A bound on the benefit of tuning.}
+For $q$ time shifts the best attainable off-diagonal average lies within $2/q$ of the weighted squared temporal bias. Thus optimizing the shifts alone leaves this bias unresolved. In the conditional formulation, an artificial stopping test at 5 also gives the positive cost.
+
+\section{Individual scores before and after the new arguments}
+\noindent Entries give promise, barrier severity and calculation, in that order. The first three columns of scores assess the \href{\repo/tree/\basecommit}{21 December snapshot}. The last three assess the revised papers. A, D and G denote arithmetic, dynamics and geometry.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}c ccc r ccc r@{}}
+\toprule
+& \multicolumn{4}{c}{Snapshot}&\multicolumn{4}{c}{Revised papers}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+ID&A&D&G&Points&A&D&G&Points\\ \midrule
+01 & 1/5/1 & 1/5/1 & 1/5/1 & 9 & 2/5/1 & 3/5/1 & 3/4/2 & 16\\
+02 & 2/5/1 & 2/5/1 & 1/5/1 & 11 & 3/4/2 & 3/5/2 & 2/5/1 & 17\\
+03 & 3/4/2 & 3/5/2 & 2/5/1 & 17 & 3/4/2 & 4/5/2 & 3/5/2 & 20\\
+04 & 2/5/2 & 4/5/2 & 3/5/2 & 18 & 2/5/2 & 4/5/2 & 2/5/1 & 16\\
+05 & 1/5/1 & 2/5/1 & 2/5/1 & 11 & 3/4/2 & 4/4/2 & 3/4/2 & 22\\
+06 & 2/5/1 & 3/5/1 & 3/4/2 & 16 & 3/4/2 & 4/4/2 & 4/4/2 & 23\\
+07 & 3/5/1 & 4/4/2 & 4/4/2 & 21 & 3/5/1 & 4/4/2 & 4/4/2 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The earlier order was 07, 04, 03, 06, 05, 02, 01. The first-round tie favored 05 by two votes to one. The \href{\repo/tree/main/papers}{paper index} gives both rounds of individual preferences, all sources and reproduction instructions.
+\end{document}

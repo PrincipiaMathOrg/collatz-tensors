@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{01}{Affine residues}{Affine residues and smaller predecessors}
+\abstracttext{On a fixed parity prefix, a list of affine observations has an exact joint rank. The rank ignores the constant terms. A strict decrease to an actual predecessor restores their significance. We give an infinite family of decreases and prove that no fixed pair of bounds on the meeting date and the number of odd steps on the competing path suffices. The remaining problem is a covering theorem with variable clocks. We also give a separate sufficient upper bound on a moment of the original rank.}
+
+\section{What one more observation costs}
+
+Throughout, $x$ is a positive integer and the shortcut map is
+\[
+                 \Tdef .
+\]
+An odd shortcut combines $x\mapsto3x+1$ with a division by two. Thus reaching $1$ for this map is equivalent to reaching $1$ for the ordinary map. Write $p_i(x)$ for the number of odd departures before time $i$. For $t\ge0$ and $u\ge0$ integral,
+\begin{equation}
+ T^i(x+2^t u)=T^i x+2^{t-i}3^{p_i(x)}u,\qquad 0\le i\le t.       \label{eq:lift}
+\end{equation}
+The extra summand is even at each departure before $t$, proving the identity by induction. Neither the length of the later trajectory nor its fate occurs here.
+
+Let $I$ be an interval of $K\ge1$ consecutive nonnegative integers. An observation $j$ reads an integral affine combination of the states in \eqref{eq:lift} modulo $M_j\ge1$. It has the form $R_j(u)=(b_j+c_j u)\bmod M_j$. For any finite indexed list $S$, form
+\[
+ \mathcal E_S=\sum_{u\in I}e_u\otimes\bigotimes_{j\in S}e_{R_j(u)}.
+\]
+Write $r(S)$ for the ordinary matrix rank with input $u$ on one side and the \emph{entire tuple} of outputs on the other. For prior observations $A$ and new ones $Y$ the extra cost in bits is $\log_2 r(A,Y)-\log_2 r(A)$.
+
+\begin{proposition}[Exact joint rank]
+Over any field, with the empty least common multiple equal to one,
+\[
+ r(S)=\min\left(K,\ \lcm_{j\in S}\frac{M_j}{\gcd(M_j,c_j)}\right).
+\]
+\end{proposition}
+\begin{proof}
+Rows are coordinate vectors. Equality of two rows says that their input difference is a multiple of every displayed quotient. Consecutive inputs occupy exactly the stated number of residue classes modulo the least common multiple.
+\end{proof}
+
+For example, on $0\le u<16$, observing $u\bmod4$ gives rank four. Adjoining $3u+1\bmod8$ gives rank eight, a gain of one bit. Three copies of a single binary read cost only one bit together. Adding the three pairwise losses would count one loss twice.
+An affine constant can permute the individual outputs without changing their rank. Thus a second count of the same congruences can never by itself obtain a strict improvement. We next use the actual residues and an order constraint together.
+
+\newpage
+\section{A covering problem that remembers the offsets}
+
+For a binary word $w=(w_0,\ldots,w_{\ell-1})$, put $k=\sum w_s$ and
+\[
+ B_w=\sum_{s:w_s=1}2^s3^{\sum_{d>s} w_d},\qquad
+ T_w(y)=\frac{3^k y+B_w}{2^\ell}.
+\]
+This is formal composition of the indicated branches. For integral $y$, integrality of $T_w(y)$ implies that $w$ is its true parity word. A first incorrect bit produces a denominator two, whose exponent then increases at every subsequent step. This applies to signed starts as well.
+
+Fix $m>1$. A pair $(i,w)$ is a smaller-predecessor certificate if
+\begin{equation}
+  2^\ell T^i m\equiv B_w\pmod{3^k},\qquad
+  0<2^\ell T^i m-B_w<3^k m.                              \label{eq:cert}
+\end{equation}
+Thus $y=(2^\ell T^i m-B_w)/3^k$ is an integer in $[1,m)$ with $T^\ell y=T^i m$. The empty word allows ordinary descent. At a common prefix $m=a+2^t u$, $i\le t$, the congruence cuts out either nothing or one class of $u$ modulo $3^{\max(0,k-p_i(a))}$. The two inequalities cut out an interval, possibly unbounded. This follows by inserting \eqref{eq:lift}. Within an interval on which all inequalities have fixed truth values, two of these trit classes are disjoint or nested. Count the maximal distinct classes on a finite interval to test coverage. For an unbounded interval use one complete joint period.
+
+\begin{example}[A whole progression]
+For every odd positive $u$, put
+\[
+          m=30+2187u,\qquad y=27+2048u .
+\]
+The eleven departures from $27$ have eight ones and end at $91$, as seen from
+\[
+   27,41,62,31,47,71,107,161,242,121,182,91 .
+\]
+Hence $T^{11}y=91+3^8u=3m+1$, and $T^{12}y=T m$ with $0<y<m$. No smaller start reaches $m$ directly. It is divisible by three, so every immediate predecessor is even and repeated reversal only doubles it.
+\end{example}
+
+\target{A}{Adaptive coverage}
+For every integer $t\ge1$ there is a finite list of pairs $(i,w)$, with no fixed bound on the two clocks as $t$ varies, whose sets \eqref{eq:cert} cover every integer $m$ in $[2^t,2^{t+1})$.
+
+\begin{theorem}
+Obligation A implies the full Collatz conjecture.
+\end{theorem}
+\begin{proof}
+Induct on $m$, with $1$ as base. The smaller $y$ reaches $1$, so every state of its forward orbit reaches $1$, including the meeting state. This settles $m$ as well.
+\end{proof}
+
+Conversely, if every start reaches $1$, the empty competitor word at its hitting date works. Thus the covering statement is equivalent to Collatz. Its use is to let one comparison cover many starts and to test explanations of why such covers might exist.
+\newpage
+\section{Why a single bounded list cannot finish the cover}
+
+We can measure how far a competitor has to extend beyond the known word. Write $v_p$ for the exponent of $p$ in a positive integer.
+
+\begin{theorem}[Restriction during a run of odd steps]\label{th:shadow}
+Suppose $0\le i\le v_2(m+1)$ and \eqref{eq:cert} holds. Then $\ell>i$, $k>i$, and for $d=k-i$ one has
+\[
+                         m\bmod 3^d\notin\{0,1\}.
+\]
+In particular the inverse word requires $k>i+v_3(m)$ odd steps.
+\end{theorem}
+\begin{proof}
+The first $i$ steps from $m$ are odd, so $T^i m=(3/2)^i(m+1)-1$. On positive inputs this branch maximizes the result at every step and strictly increases the state. A smaller $y$ cannot match it in $\ell\le i$ steps.
+
+Let $r=\ell-i>0$. Split $w$ into a prefix of length $r$ with $e$ ones and a suffix $v$ of length $i$ with $j$ zeros. Thus $k-i=e-j$. At the split, put
+\[
+                n=T^r y-3^j(m+1).
+\]
+The suffix has slope $3^{i-j}/2^i$. Subtraction gives $T_v(n)=-1$, so $n$ has true signed trajectory ending at $-1$. In reverse, a halving doubles the absolute value, and the odd predecessor $(2x-1)/3$ at negative $x$ never increases it. Hence $-2^j\le n\le-1$.
+
+Take any $0\le a<m$ with $m\equiv a\bmod 3^{\max(e-j,0)}$. Set
+\[
+         A=2^r3^{j-e},\qquad z=y-A(m-a).
+\]
+The change of start is an integer multiple of $2^r$. Thus the first $r$ parities persist, also for signed $z$, and
+\begin{equation}
+              T^r z=3^j(a+1)+n\ge 3^j(a+1)-2^j\ge a.          \label{eq:z}
+\end{equation}
+A negative start stays negative. Equality at zero would require $z=a=j=0$, hence $e=0$ and $y=2^r m$, impossible. Thus $z\ge1$. If $A\ge1$, then $z<a$ since $y<m$. If $A<1$, positivity gives $3^e z/2^r\le T^r z<3^j(a+1)$, so $z<A(a+1)$ and $z\le a$.
+
+This excludes $a=0$ and forces $e>j$. For $a=1$ only $z=1$ and $A<1$ are possible. Then $T^r z\le2$, forcing $j=0$ in \eqref{eq:z}. Thus $n=-1$, $T^r z=1$, $r$ is even and $A=(4/3)^{r/2}>1$, a contradiction.
+\end{proof}
+
+For any fixed $I,K$, the Chinese remainder theorem supplies arbitrarily large $m$ with $m\equiv-1\bmod2^I$ and $m\equiv0\bmod3^K$. All pairs with $i\le I$ and $k\le K$ fail there, even if the number of intervening halvings is unlimited.
+
+\newpage
+\section{The first possible remainder at a multiple of three}
+
+\begin{proposition}\label{pr:30}
+In Theorem~\ref{th:shadow} assume further that $3\mid m$. Then
+\[
+          a=m\bmod 3^{k-i}\ge30,\qquad k\ge i+4 .
+\]
+Equality $a=30$ is possible exactly for the family on page 2 with $1\le i\le v_2(m+1)$. In that case the parameters satisfy
+\[
+     k=i+7,\quad \ell=i+11,\quad
+     m=30+3^7u,\quad y=27+2^{11}u,\qquad u>0\text{ odd}.
+\]
+\end{proposition}
+\begin{proof}
+Use the notation of the proof of Theorem~\ref{th:shadow}. The split must have $j\ge1$, since $j=0$ gives $n=-1$ and $T^r y=m$, impossible for a smaller start when $3\mid m$. Also $n\ne-1$, since $-1$ is fixed on the odd branch and the suffix has a zero. We obtain the necessary conditions
+\[
+      1\le z\le a,\qquad
+      3^j(a+1)-2^j\le T^r z\le3^j(a+1)-2,\qquad j\ge1 .
+\]
+For the possible case $a=m$ the same inequalities hold with $z=y$.
+
+Here is the entire finite test. For each $a=3,6,\ldots,30$ run each $1\le z\le a$ to its first $1$, recording $r$ and the number $e$ of odd steps. At each new state $Y=T^r z$ scan $j$ from $1$ while $3^j(a+1)-2^j\le Y$ and retain $Y\le3^j(a+1)-2$. The lower endpoint increases strictly and exceeds both loop states. The maxima and numbers retained are
+\[
+\begin{array}{r|rrrrrrrrrr}
+ a&3&6&9&12&15&18&21&24&27&30\\ \hline
+ \max Y&8&8&26&26&80&80&80&80&4616&4616\\
+ \text{retained}&0&0&0&0&0&0&0&0&0&1 .
+\end{array}
+\]
+The \code{paper_cases}{integer check} gives the unique row $(z,r,e,j,Y,n)=(27,11,8,1,91,-2)$. Hence $k-i=e-j=7$. The formula for $z$ now forces the displayed $y$. Since $i\ge j\ge1$, the odd $m$ requires odd $u$, which is positive. Conversely the meeting at $i=1$ on page 2 persists under all later common steps. Up to the end of the first run, each additional step adds one to both $k$ and $i$. This proves the classification. The bound on $k$ follows from $3^{k-i}>a\ge30$.
+\end{proof}
+
+\heading{Using the restriction constructively.}
+For fixed $r,i$ one may search the reverse tree of $-1$ to depth $i$ and the ordinary paths of $1\le z\le a$. Suppose $T^i n=-1$ with $j$ even steps, and $T^r z=3^j(a+1)+n$ with $e$ odd steps. For $m>a$ in the stated trit class with $2^i\mid m+1$, set $y=z+2^r3^{j-e}(m-a)$. The first $r$ bits persist, and $T^r y=n+3^j(m+1)$ has the same next $i$ bits as $n$. Hence $T^{r+i}y=T^i m$. If $y<m$, the certificate follows. The example on page 2 takes $a=30$, $z=27$, $n=-2$, $i=j=1$.
+\newpage
+\section{A second sufficient target using the rank itself}
+
+One can instead keep the affine test unchanged and vary the small positive start. This creates an explicit gap between a complete residue system and the interval where an estimate is needed.
+
+For $N\ge1$ and fixed $x$, take $0\le u<3^N$, $t=N$, and observe
+\[
+ A=T^N(x+2^Nu)\bmod3^N,\qquad Y=(x+2^Nu)\bmod3^N.
+\]
+The two ranks are $r(A)=3^{N-p_N(x)}$ and $r(A,Y)=3^N$. Put
+\[
+ G_N(x)=\left(\frac{r(A,Y)}{r(A)}\right)^{\log_3 2}=2^{p_N(x)},\qquad
+ F_N=\sum_{1\le x\le 2^{N/2}}\frac{G_N(x)}{x^2}.
+\]
+The exponent is part of the definition. The $u$-interval is always complete, whereas the $x$-sum is short and gives each fixed positive input persistent weight.
+
+\target{B}{A strict upper bound on the weighted moment}
+For the weighted sum over genuine positive starts, prove
+\begin{equation}
+                    \liminf_{N\to\infty} F_N^{1/N}<2^{5/8}.
+                                                               \label{eq:moment}
+\end{equation}
+
+\begin{theorem}
+Obligation B alone implies full Collatz.
+\end{theorem}
+\begin{proof}
+Suppose $m$ is the least positive start that never reaches $1$. The small check through $32$ gives $m\ge33$. Every iterate is at least $m$. With $p=p_N(m)$, the product of the actual step ratios yields
+\[
+ 1\le\frac{T^N m}{m}
+   =2^{-N}\prod_{\substack{0\le i<N\\T^i m\ {\rm odd}}}
+                   (3+1/T^i m)
+   \le 2^{-N}(3+1/32)^p .
+\]
+Since $(3+1/32)^5<2^8$, $p>5N/8$. For all large $N$ the summand at $m$ alone gives $F_N\ge 2^{5N/8}/m^2$, contrary to \eqref{eq:moment}. This uses both possible kinds of failure, including a path eventually entering an extra cycle.
+\end{proof}
+
+\heading{Control.}
+On a complete interval of $2^N$ consecutive starts each binary parity word occurs once. Indeed each lift from $2^i$ to $2^{i+1}$ changes the next state by an odd integer by \eqref{eq:lift}. Thus the uniform mean of $G_N$ there is $(3/2)^N$, strictly below the threshold since $(3/2)^8<2^5$. The missing transfer concerns the different length and weights in $F_N$. Even the tail of the weighted sum past $2^{N/2}$ is only $O(2^{N/2})$, using $G_N\le2^N$.
+
+\status{The rank formula, the progression and Theorem~\ref{th:shadow} are elementary results. A and B are alternatives. B is sufficient and its converse has not been shown here.}
+\sources{The \src{reversal-residues}{original affine residue note} gives the fixed-list comparison and its manuscript background. The progression, small base and finite checks of the restriction appear in \code{paper_cases}{the companion checks}.}
+\end{document}

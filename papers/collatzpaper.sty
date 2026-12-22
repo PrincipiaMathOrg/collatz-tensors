@@ -1,0 +1,91 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{collatzpaper}[2026/12/22 Collatz tensor papers]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[letterpaper,top=1.04in,bottom=1.03in,left=1.04in,right=1.04in,
+                headheight=23pt,headsep=17pt,footskip=31pt]{geometry}
+\RequirePackage{amsmath,amsthm,amssymb,mathtools}
+\RequirePackage{lmodern}
+
+\RequirePackage{microtype,booktabs,array,xcolor,fancyhdr}
+\RequirePackage{hyperref}
+\definecolor{Ink}{HTML}{162F45}
+\definecolor{Sea}{HTML}{006563}
+\definecolor{Stone}{HTML}{415D6B}
+\definecolor{Rust}{HTML}{903912}
+\definecolor{Rule}{HTML}{A9C3CA}
+\hypersetup{colorlinks=true,urlcolor=Sea,citecolor=Sea,linkcolor=Sea,
+    pdfauthor={Collatz tensors},pdfsubject={Research on the Collatz conjecture},
+    pdfdisplaydoctitle=true,bookmarksopen=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\repo}{https://github.com/PrincipiaMathOrg/collatz-tensors}
+\newcommand{\basecommit}{e1243aa4c16bd7be4cdebb45b9d1bc67a8e45d02}
+\newcommand{\src}[2]{\href{\repo/blob/\basecommit/notes/#1.md}{#2}}
+\newcommand{\baselinecheck}[2]{\href{\repo/blob/\basecommit/checks/#1.py}{#2}}
+\newcommand{\code}[2]{\href{\repo/blob/main/checks/#1.py}{#2}}
+\newcommand{\articlelink}[2]{\href{\repo/blob/main/papers/#1.pdf}{#2}}
+\newcommand{\predecessors}{\href{https://github.com/PrincipiaMathOrg/collatz-low-clocks/blob/2d8cad26beeb2b62f22a27d91456a613001bb32a/Erdos1135/ND/PositiveDensity/GeneralTargetPositiveDensity.lean\#L6-L9}{positive predecessor theorem}}
+\newcommand{\paperno}{}
+\newcommand{\shortname}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{Ink}\sffamily\footnotesize\bfseries COLLATZ TENSORS\enspace
+              \textcolor{Sea}{\paperno}}
+\fancyhead[R]{\color{Stone}\sffamily\footnotesize\shortname}
+\fancyfoot[L]{\sffamily\footnotesize\href{\repo}{PrincipiaMathOrg\,/\,collatz-tensors}}
+\fancyfoot[R]{\color{Stone}\sffamily\footnotesize 22 December 2026\quad
+              \textcolor{Ink}{\bfseries\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\paper}[3]{%
+  \renewcommand{\paperno}{#1}\renewcommand{\shortname}{#2}%
+  \hypersetup{pdftitle={#3}}%
+  \noindent{\fontsize{22}{25}\selectfont\bfseries\color{Ink}\raggedright #3\par}
+  \vspace{6pt}{\color{Sea}\hrule height 1.2pt}\vspace{8pt}}
+\newcommand{\abstracttext}[1]{\begingroup\noindent
+  \textcolor{Sea}{\sffamily\bfseries Abstract.}\enspace #1\par\endgroup}
+\newcommand{\heading}[1]{\par\medskip\noindent{\bfseries\color{Ink}#1}\enspace\ignorespaces}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.2ex plus -.5ex minus -.3ex}%
+  {.9ex plus .1ex}{\normalfont\large\bfseries\color{Ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.0ex plus -.4ex minus -.3ex}%
+  {.8ex plus .1ex}{\normalfont\normalsize\bfseries\color{Ink}}}
+\makeatother
+\newtheoremstyle{statement}{7pt}{5pt}{\normalfont}{}{\bfseries\color{Ink}}{.}{.4em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\target}[2]{\par\medskip\pdfbookmark[2]{Open obligation #1. #2}{target.#1}\noindent{\color{Rust}\sffamily\bfseries
+  Open obligation #1\enspace\textperiodcentered\enspace #2}\par\nobreak\noindent\ignorespaces}
+\newcommand{\status}[1]{\par\medskip\noindent{\color{Sea}\sffamily\bfseries Status.}\enspace #1\par}
+\newcommand{\sources}[1]{\par\medskip{\color{Rule}\hrule}\smallskip
+   \begingroup\small\noindent\textbf{\textcolor{Stone}{Sources and checks.}}\enspace #1\par\endgroup}
+\newcommand{\Tdef}{T(2a)=a,\quad T(2a+1)=3a+2}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\id}{\mathrm{id}}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{2.1pt plus 1pt minus .6pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\jot}{4pt}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\endinput

@@ -1,0 +1,99 @@
+# Seven papers on arithmetic tensors and Collatz
+
+**[Comparative review · PDF](00-review.pdf)** · [LaTeX source](00-review.tex) · [Individual ratings as CSV](ratings.csv) · [Repository overview](../README.md)
+
+The conjecture remains open. These are research papers with explicit mathematical statements and paper proofs of the reductions. The unanswered statements are marked **Open obligation** and have PDF bookmarks. Each paper specifies a set of statements sufficient for the full conjecture. Some are equivalent to it. An equivalent formulation identifies the precise estimate that would be needed without implying it is easier to prove.
+
+We use the shortcut map $T(2a)=a$, $T(2a+1)=3a+2$ on positive integers. A trajectory avoiding 1 is either unbounded or eventually enters an additional cycle. Eliminating both possibilities gives convergence for the ordinary Collatz map by reinserting the omitted even steps.
+
+## Read by proof obligation
+
+Letters are local to a paper. Pick one sufficient option within a row. Joint options require every named part.
+
+| ID | Paper | Source | Sufficient options | Qualifications |
+|---|---|---|---|---|
+| 01 | [Affine residues](01-affine-residues.pdf) | [TeX](01-affine-residues.tex) | A p. 2 **or** B p. 5 | A is an exact coverage problem. B is sufficient. |
+| 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | [TeX](02-semigroup-multiplication.tex) | S p. 4 **or** M p. 5 | S is equivalent. M is sufficient. |
+| 03 | [Digit addition](03-digit-addition.pdf) | [TeX](03-digit-addition.tex) | I p. 2, S p. 4, **or** V p. 4 | C p. 7 also needs P and D. |
+| 04 | [Walsh parity probes](04-walsh-parity.pdf) | [TeX](04-walsh-parity.tex) | T p. 5 | W p. 3 also needs G and D. |
+| 05 | [First crossings](05-first-crossings.pdf) | [TeX](05-first-crossings.tex) | S or P p. 4, A p. 9, **or** J p. 12 | E **and** C p. 7 give another route. |
+| 06 | [Signed path substitutions](06-signed-substitutions.pdf) | [TeX](06-signed-substitutions.tex) | G p. 8 **or** D p. 9 | R p. 9 covers cycles only. Combine with G for escape. |
+| 07 | [Weighted return incidence](07-return-incidence.pdf) | [TeX](07-return-incidence.tex) | C **and** E p. 14 with the singleton inputs | The large computational base on p. 9 is used only for the separate count corollary. |
+
+## Where the strongest estimates stop
+
+- **06, signed substitutions.** On a readable prefix above the cutoff, a 34-vertex graph produces a smaller iterate or a positive integer of lower weight. Infinite affine continuation transfers the same type of failure. For the residual inputs it suffices to find one lower-weight $y$ with $\liminf_n(p_n(m)-p_n(y))/n\le 1/8$, where $p_n$ counts odd departures. Such a comparison is missing. A lower-weight integer can be numerically larger.
+- **05, first crossings.** The signed sums select infinitely many odd dates on each hypothetical failing orbit. Only a single gap of length one can grow between consecutive selected dates. The refined score gives a sharp bound of $7/8$ on the additive correction. Rounding alone admits a false cycle through 71. The remaining problem keeps the exact word numerator and asks for an obstruction to infinitely many jumps.
+- **07, weighted returns.** A determinant excludes every extra cycle whose binary return codings can reach a singleton, using a real logarithmic estimate and an exact finite computation. Independently, every parsing of a primitive extra lap of minimum $m$ by two words used at least twice each satisfies $|A|+|B|\le 167\log_2 m$. Arbitrary surviving circular words still need an integrality obstruction. A simple path also needs a reason to admit the prohibited structure.
+- **03, digit addition.** The two restrictions have an exponential separation on a least failure. Reversing that estimate requires an injection within a strict budget. A signed alternative would also work. Long true rises with prescribed endpoint residues rule out a large class of regular potentials.
+- **02, semigroup multiplication.** Restoring carries changes the sum over 64 odd classes modulo 128 from $+51$ to $-2$. Transferring the desired sign to a weighted average along actual integer trajectories is open. A fixed failing odd start $m$ would force a lower limit of at least $1/(5m^2)$.
+- **01, affine residues.** The original rank ignores changes in the affine offsets. Meeting a smaller positive integer restores the missing order condition. There are true progression certificates, but long initial odd runs obstruct any uniformly bounded menu of clocks.
+- **04, Walsh parity.** The unconditional shift test retains a positive contribution from any failure. Even the optimal set of $q$ shifts gets within $2/q$ of the original squared temporal bias, so tuning the shifts alone cannot remove that bias.
+
+## How the ranking was made
+
+Three Astra agents separately assessed all seven constructions from arithmetic, dynamical and geometric perspectives. They first scored the [21 December snapshot](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/e1243aa4c16bd7be4cdebb45b9d1bc67a8e45d02), then reviewed the additional arguments in the series and scored them again. These are subjective judgments from agents using the same model. The scores are correlated. The assessments measure research priority, with no claim of calibrated probabilities.
+
+Scores in every cell read **promise / barriers / calculation** on scales of 1 to 5.
+
+- **Promise** rates how directly the construction could yield a proof covering both kinds of failure. Higher is better.
+- **Barriers** rates the severity of the missing mathematics or inputs. A 5 signals a major unresolved structural obstacle. Lower is better.
+- **Calculation** rates how plausible it is that one calculation or parameter choice could finish the argument. A 5 would require an identified finite decision problem whose positive answer suffices. No reviewer went above 2.
+
+The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include all 42 assessments and both rounds of individual rankings.
+
+### Revised papers
+
+| Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
+|---:|---:|---|:---:|:---:|:---:|---:|
+| 1 | 06 | [Signed path substitutions](06-signed-substitutions.pdf) | 3/4/2 | 4/4/2 | 4/4/2 | 23 |
+| 2 | 05 | [First crossings](05-first-crossings.pdf) | 3/4/2 | 4/4/2 | 3/4/2 | 22 |
+| 3 | 07 | [Weighted return incidence](07-return-incidence.pdf) | 3/5/1 | 4/4/2 | 4/4/2 | 21 |
+| 4 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 4/5/2 | 3/5/2 | 20 |
+| 5 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 3/5/2 | 2/5/1 | 17 |
+| 6 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/4/2 | 16 |
+| 7 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/2 | 4/5/2 | 2/5/1 | 16 |
+
+| Reviewer | Preference from first to last |
+|---|---|
+| Arithmetic | 06 · 05 · 03 · 02 · 07 · 01 · 04 |
+| Dynamics | 06 · 07 · 05 · 03 · 04 · 01 · 02 |
+| Geometry | 06 · 07 · 05 · 01 · 03 · 04 · 02 |
+
+All three put 06 first. Two prefer 07 to 05. The equal-weight calculation puts 05 second because it has lower aggregate barriers and a better calculation score. Ranking by promise alone ties 06 with 07. Arithmetic and geometry put 01 ahead of 04 in the 16-point tie.
+
+### Original assessments
+
+| Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
+|---:|---:|---|:---:|:---:|:---:|---:|
+| 1 | 07 | [Weighted return incidence](07-return-incidence.pdf) | 3/5/1 | 4/4/2 | 4/4/2 | 21 |
+| 2 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/2 | 4/5/2 | 3/5/2 | 18 |
+| 3 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 3/5/2 | 2/5/1 | 17 |
+| 4 | 06 | [Signed path substitutions](06-signed-substitutions.pdf) | 2/5/1 | 3/5/1 | 3/4/2 | 16 |
+| 5 | 05 | [First crossings](05-first-crossings.pdf) | 1/5/1 | 2/5/1 | 2/5/1 | 11 |
+| 6 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 2/5/1 | 2/5/1 | 1/5/1 | 11 |
+| 7 | 01 | [Affine residues](01-affine-residues.pdf) | 1/5/1 | 1/5/1 | 1/5/1 | 9 |
+
+| Reviewer | Preference from first to last |
+|---|---|
+| Arithmetic | 03 · 07 · 04 · 06 · 02 · 05 · 01 |
+| Dynamics | 07 · 04 · 03 · 06 · 05 · 02 · 01 |
+| Geometry | 07 · 06 · 04 · 03 · 05 · 02 · 01 |
+
+Dynamics and geometry put 05 ahead of 02 in the 11-point tie. The most substantial changes came from the genuine lower-weight comparison in 06 and the exact jump rule in 05. The new unconditional alternative in 04 also limits what optimizing the shifts can accomplish.
+
+## Reproduction
+
+From the repository root with Python 3.10 or later, run
+
+```sh
+python -B verify.py
+python -B papers/build.py --check
+python -B papers/build.py
+```
+
+The first command uses the Python standard library. It replays examples, exact integer and rational calculations and finite controls. The second builds the PDFs twice per document in the ignored `papers/build/` directory. The third also replaces the distributed PDFs. Supply numbers to select papers, for example `python -B papers/build.py --check 5 6 7`.
+
+The [build script](build.py) uses pdfLaTeX with shell escape disabled. Install a TeX distribution with the packages in [collatzpaper.sty](collatzpaper.sty), including Latin Modern, AMS math packages, mathtools, geometry, microtype, booktabs, xcolor, fancyhdr and hyperref. Build from this directory with the shared style file when compiling an individual source by hand.
+
+The checks cannot prove the open estimates, the external inputs, or the complete paper arguments. The series does not claim Lean verification. The campaign references in the papers give background. Some Principia pages may require access. The [original notes](../notes/) and [finite programs](../checks/) are public here.

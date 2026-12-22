@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{05}{First crossings}{The cost of reading a rise in two directions}
+\abstracttext{At successive first crossings, independent auxiliary digits can be recovered from two residues of a sum. We count the cost of all auxiliary values in a rank estimate. We then apply the same measurement to short windows in both directions. The resulting signed cost gives a full Collatz criterion on four residue classes, including bounded orbits. A further estimate allows signed combinations of states from different parts of a trajectory.}
+
+\section{Independent digits on one trajectory}
+
+Use the shortcut $\Tdef$. A positive integer \emph{fails} if it never reaches $1$. A repeated state makes the orbit eventually periodic. Thus each failure either enters another cycle or escapes every finite set. The shortcut and the ordinary Collatz rule have the same failures.
+
+Take $x_1>0$ and integers $D_1,\ldots,D_n\ge2$. For $i<n$ choose $x_{i+1}$ at the first date strictly after $x_i$ when the trajectory reaches at least $D_ix_i$. Assume all the indicated crossings exist. The entering step is odd and its previous state is at most $D_ix_i-1$, so
+\[
+                D_i x_i\le x_{i+1}<\tfrac32D_ix_i .
+\]
+Take independent digits $0\le z_i<D_i$ and form
+\[
+ W(z)=\sum_i z_i x_i,\qquad R=\prod_i D_i,\qquad
+ P=\sum_i(D_i-1)x_i\le D_nx_n-x_1.
+\]
+The last inequality follows by telescoping. The final $D_n$ sets only the last alphabet. These digits are chosen freely after fixing the trajectory.
+
+\begin{lemma}\label{lem:read}
+The $R$ sums are distinct. When $M=2^h3^k>P$, with $h,k$ nonnegative integers, the pair $U=W\bmod2^h$, $V=W\bmod3^k$ determines every digit. The incidence matrix with rows $z$ and columns $(U,V)$ has $R$ orthonormal rows.
+\end{lemma}
+\begin{proof}
+At the largest changed index $j$ the contribution to a difference has magnitude at least $x_j$. The earlier terms contribute at most $x_j-x_1$. The sums lie in $[0,P]$, where the two residues jointly distinguish them by coprimality. The last assertion follows since each row has a single one in its own column.
+\end{proof}
+
+\heading{Example.}
+From $41$ take six binary digits. The successive heights are
+\[
+                  41,\quad107,\quad242,\quad593,\quad1619,\quad3644.
+\]
+Here $P=6246$. The $64$ sums give $64$ residue pairs modulo $128$ and $81$. Using $4$ and $3$ instead gives just $12$ distinct pairs.
+
+\newpage
+\section{The two readings and the price of side information}
+
+At a state $x_i$, let $t_{ij}$ be the zero-based time of the $j$th odd departure in the next $h$ steps. Let $p_{ij}$ be the positive distance back to the $j$th previous odd departure, using $1\le j\le k$. In both lists $j$ begins at one. Omit missing forward dates.
+
+When $k>0$, use states prime to three. A common past can always be extended from such a state $y$. Choose $1\le a\le4$ with $2^ay\equiv4$ or $7\bmod9$. Of the two exponents with $2^a y\equiv1\bmod3$, at most one gives $1\bmod9$. Then $(2^a y-1)/3$ is a positive odd integer prime to three, mapping to $y$ after one odd step and $a-1$ halvings. For $k=0$ there is no condition.
+
+Use the matrix of dates with entries $A^+_{(j,t),i}=\ind_{\{t_{ij}=t\}}$ and $A^-_{(j,p),i}=\ind_{\{p_{ij}=p\}}$, omitting zero rows. Stack these matrices to get $A$ and set $Y=Az$. The tensor is the incidence of the outputs $(Y,U,V)$ against the input digits. Its two residue readings are
+\begin{align}
+ U&=-\sum_{j,t} 2^t 3^{-j}Y^+_{j,t} \pmod{2^h},\nonumber\\
+ V&=\phantom{-}\sum_{j,p}3^{j-1}2^{-p}Y^-_{j,p}\pmod{3^k}.  \label{eq:reads}
+\end{align}
+Expand the forward affine equations through $h$ steps and divide by the odd slope numerator for the first identity. For the second, expand from the $k$th preceding odd departure. The starting term vanishes modulo $3^k$. All indicated denominator factors are units in the corresponding modulus. An empty reading gives the trivial residue.
+
+\begin{proposition}[All slices charged]\label{pr:all}
+Let $M>P$ and disclose any further discrete value $C=C(z)$. On each nonempty fiber $V=v,C=c$ let $F_{vc}$ have rows indexed by its inputs and a single one per row at $U(z)$. For any real matrices $G_{vc}$ of the same shapes,
+\[
+       \sum_{v,c}\bigl(\|F_{vc}-G_{vc}\|_F^2+\rank G_{vc}\bigr)\ \ge\ R .
+\]
+\end{proposition}
+\begin{proof}
+In one fiber the rows of $F$ are orthonormal by Lemma~\ref{lem:read}. Projection onto the row space of $G$ captures at most $\rank G$ of their total squared norm. Sum over all fibers.
+\end{proof}
+
+Giving the ternary reading away leaves this cost over all its values. Similarly, an integer matrix $B$ whose rational row span contains the rows of $A$ must satisfy
+\[
+                R\le\#\{Bz\}\le
+                 \prod_j\left(1+\sum_i |B_{ji}|(D_i-1)\right).
+\]
+Indeed $Bz$ determines $Az$ and hence the digits, while each row takes integer values in an interval of the stated size.
+
+\newpage
+\section{A signed cost on windows of two steps}
+
+An escaping orbit supplies as many first crossings as desired. A cycle has a finite height range. To get a single test for both problems, make short measurements repeatedly and use a sign for the direction of a rise.
+
+On the three actual states $x,Tx,T^2x$ do the following.
+\begin{itemize}
+ \item If $Tx<2x\le T^2x$, read the two binary places $x,T^2x$ with a positive sign.
+ \item If $x=2Tx$ and $Tx=2T^2x$, read the three binary places $T^2x,Tx,x$ with a negative sign.
+ \item Otherwise record zero.
+\end{itemize}
+Take the base-two logarithm of the rank in Lemma~\ref{lem:read} with $M>P$, then apply the indicated sign. The reverse list has consecutive exact doublings, so the same digit proof applies. The readings at its individual states still use the true trajectory directions in \eqref{eq:reads}. Taking $k=0$ is always allowed.
+
+The first case occurs exactly for $x\equiv3\bmod4$, where $T^2x=(9x+5)/4$. The second occurs exactly for $x\equiv0\bmod4$. Thus the signed measurement is
+\[
+        R_2(x)=2\ind_{\{x\equiv3\bmod4\}}-3\ind_{\{x\equiv0\bmod4\}}.
+\]
+The uniform mean is $-1/4$ and the loop $1,2$ gives zero. The signed sum below uses overlapping windows, assigning a separate cost at each date. It makes no independence assumption about readings at successive dates.
+
+\begin{lemma}\label{lem:force}
+For a failure $y$ and every $n\ge1$,
+\[
+          \sum_{i<n}R_2(T^i y)\ge n/8-(25/8)\log_2 y-2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $e_i=T^i y\bmod2$, $p=\sum_{i<n}e_i$ and $N_{ab}$ count adjacent pairs $ab$ beginning at $0,\ldots,n-1$. Then
+\[
+ N_{11}-N_{00}=\sum_{i<n}(e_i+e_{i+1}-1)=2p-n+e_n-e_0 .
+\]
+Using $N_{00}\le n-p$ gives $2N_{11}-3N_{00}\ge5p-3n-2$. The starts through $32$ reach $1$ by direct iteration, so every state of a failure exceeds $32$. The true growth factors give
+\[
+          2^n\le 2^n T^n y\le y(97/32)^p\le y\,2^{8p/5}.
+\]
+Thus $p\ge(5/8)(n-\log_2 y)$, which gives the claim.
+\end{proof}
+
+For arbitrary starts the same sum is bounded below by $-C(1+\log_2 y)$ for an absolute $C$. Stop just before entry into $[1,32]$ and use the bounded remaining cost from that finite set.
+
+\newpage
+\section{Two full criteria on finite data}
+
+\target{S}{Signed upper estimate}
+Prove
+\[
+       \liminf_{n\to\infty}\sum_{y=1}^n\frac{1}{ny^2}
+                   \sum_{i<n}R_2(T^iy)\ \le\ 0 .
+\]
+\target{P}{A finite prefix, as an alternative to S}
+For every positive integer $y$ find $n\ge1$ with
+\[
+             A_n(y):=\sum_{i<n}(16R_2(T^iy)-1)\ \le\ 0 .
+\]
+
+\begin{theorem}\label{th:full}
+Each of S and P is equivalent to the full Collatz conjecture. If a failure exists, along every failed orbit at least a lower fraction $1/31$ of the dates begin states violating P for \emph{all} prefix lengths.
+\end{theorem}
+\begin{proof}
+The weighted expression in S has lower limit at least $1/(8m^2)$ for any one failure $m$, by Lemma~\ref{lem:force} and the summable lower error for all other starts. If all starts converge then the time means vanish individually and the tails are bounded by $\sum_{y>L}3/y^2$, giving S.
+
+If all starts converge then $A_n$ eventually decreases by one per step, giving P. For a failure $y$ put $A_0=0$ and $b_i=\min_{j\ge i}A_j(y)$. The minima exist since $A_j(y)\ge j-C_y$ by Lemma~\ref{lem:force}. Now $b_i\ge i-C_y$ and $0\le b_{i+1}-b_i\le31$, since each step adds at most $31$. At every strict increase $A_i=b_i<b_{i+1}$, so every nonempty prefix from $T^iy$ has strictly positive sum. There are at least $(n-C_y-b_0)/31$ such dates among the first $n$. This contradicts P.
+\end{proof}
+
+\heading{How much descent P asks for.}
+From an odd start let $g=v_2(3x+1)$ be the gap to the next odd state. The contribution to $A$ is $31$ for $g=1$ and $96-49g$ for $g\ge2$. Indeed the latter gap has a $10$, then $g-2$ copies of $00$, then a $01$. Its partial sums decrease, so a first nonpositive prefix can be completed to the next odd state. At $p$ complete gaps of total length $s$, with $b$ gaps of length at least two, we obtain
+\[
+                    A_s=80p-49s+16b.
+\]
+If the departed states exceed $32$ and $A_s\le0$, then
+\[
+          T^s y/y\le 2^{8p/5-s}\le 2^{-8p/245-16b/49}.
+\]
+In particular a universal proof of P must address actual descent. The negative mean over four equally weighted classes does not provide it.
+
+\heading{An obstruction to short deadlines.}
+For $y=2^r-1$ the first $r$ departures are odd. Thus the first $r-1$ increments in $A$ equal $31$ and every later increment is at least $-49$. Even this one family forces the first witness in P to have $n\ge(80/49)(r-1)$.
+
+\newpage
+\section{Combining observations from several windows}
+
+We return to longer arcs. Consider a simple segment $X_0,\ldots,X_L$ of distinct states prime to three, beginning at its minimum $m\ge15$ and ending at its maximum $H$. An escape gives such segments with fixed $m$ and arbitrarily large $H$. Go to a tail after an odd departure, take its global minimum and stop at subsequent record highs. A nontrivial primitive lap gives the arc from minimum to maximum, all its states prime to three. Its minimum is odd, and $Tm$ must be odd since otherwise $T^2m=(3m+1)/4<m$. Thus $H\ge(9m+5)/4$.
+
+Use the successive suffix minima $m=y_1<\cdots<y_n=H$. After $y_i$ take the least state strictly later in the segment. Then $y_{i+1}\le Ty_i\le(23/15)y_i$. Every real $w\in[0,2H)$ can be written
+\[
+               w=\sum_i z_i y_i+r,\qquad z_i\in\{0,1\},\quad 0\le r<m .
+\]
+Work backwards, subtracting $y_i$ once if affordable. The incoming remainder is below $2y_i$ and the outgoing one below $y_i$. Only the upper ratio two is needed. The greedy digits can be dependent.
+
+Choose arbitrary finite signed combinations $L_i=\sum_a c_{ia}X_{s_{ia}}$, $c_{ia}\in\ZZ$, and put
+\[
+            Q=\#\Big\{\sum_i z_iL_i\bmod M:z\in\{0,1\}^n\Big\},
+            \qquad M=2^h3^k .
+\]
+
+\begin{theorem}\label{th:greedy}
+For any nonzero real $\lambda$ one has
+\begin{equation}
+ Q\left(|\lambda|m+\sum_i |L_i-\lambda y_i|\right)
+                         \ge \min(M,2|\lambda|H).              \label{eq:abs}
+\end{equation}
+If $a y_i\le |L_i|\le d y_i$ with $0<a\le d$ and $d/a\le30/23$, then
+\begin{equation}
+                        Q d m\ge \min(M,2aH).                 \label{eq:rel}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The errors $\lambda w-\sum_i z_iL_i$ all lie in a single interval of length at most the parenthesis in \eqref{eq:abs}. Each signed term lies between zero and its endpoint in either order. Projecting to the circle of length $M$, the $Q$ translates must cover the arc swept out by $\lambda w$. This proves \eqref{eq:abs}.
+
+In the second case, $|L_{i+1}|\le2|L_i|$. Greedy subtraction with these magnitudes covers $[0,2|L_n|)$ with residuals in $[0,|L_1|)$. Complementing the digits at negative terms translates the set of sums, preserving its size modulo $M$. Project again to obtain \eqref{eq:rel}.
+\end{proof}
+
+\newpage
+\section{What can be checked from the clocks alone}
+
+Write $y_i=X_{t_i}$ and suppose the dates $s_{ia}$ are between $t_i$ and $L$. The slope $\lambda_{ia}=3^{k_{ia}}/2^{s_{ia}-t_i}$ uses only the time difference and the intervening odd count $k_{ia}$. We bound the effect of all the additive offsets uniformly in the time difference.
+
+\begin{lemma}\label{lem:time}
+For a simple segment staying at least $m\ge15$ one has $\sum_t X_t^{-1}\ll m^{-1/40}$. In particular, for the suffix minima on page 5,
+\[
+                 X_{s_{ia}}= y_i\lambda_{ia}(1+O(y_i^{-1/40})).
+\]
+\end{lemma}
+\begin{proof}
+Count visits to $[2^j,2^{j+1})$, temporarily omitting the last $j$ sites of the segment. If the next $j$ steps include at most $3j/5$ odd departures, the image after $j$ steps is below
+\[
+             2(46/15)^{3j/5}<2\cdot 2^{39j/40},
+\]
+since $46/15<2^{13/8}$. Such images are distinct because the segment is simple. For the other sites, each of the $2^j$ parity words occurs at most once on the octave by binary lifting. Weighting each by $(3/2)^{\#1}$, the number with more than $3j/5$ ones is at most
+\[
+              (5/2)^j(2/3)^{3j/5}\le 2^{39j/40},
+\]
+where $5^{40}<2^{55}3^{24}$. Adding back at most $j$ sites, multiplying by $2^{-j}$ and summing from $j=\lfloor\log_2 m\rfloor$ proves the reciprocal bound. The suffix beginning at $y_i$ stays above or at $y_i$. Its extra growth factor beyond the slope is a product of $1+1/(3X_t)$ over odd departures. Take logarithms and apply the bound.
+\end{proof}
+
+Thin the suffix minima by taking, after each selected one, the first at least $5/4$ as large, appending $H$ if needed. The consecutive ratios are at most $23/12<2$, so the greedy decomposition still holds. Redefine $Q$ on this shorter list. It has $O(1+\log(H/m))$ terms and, for each fixed $\alpha>0$, satisfies $\sum_i y_i^\alpha\ll_\alpha H^\alpha$. If
+\[
+    \sum_a |c_{ia}|\lambda_{ia}\le A_0,\qquad
+          \left|\sum_a c_{ia}\lambda_{ia}-\lambda\right|\le\epsilon
+          \quad\text{for every selected }i,
+\]
+then Lemma~\ref{lem:time} and \eqref{eq:abs} imply, for some absolute $C$,
+\[
+   Q\bigl(|\lambda|m+C\epsilon H+C A_0 H^{39/40}\bigr)
+                         \ge\min(M,2|\lambda|H).
+\]
+\heading{Linear growth with fixed accuracy.}
+Suppose $m$ is fixed, $M\ge H$, $\lambda=1$, $\epsilon\le1/100$ and $A_0$ is bounded. For $y_i\ge Y$, with $Y$ sufficiently large depending only on that bound, the lemma gives $|L_i/y_i-1|\le1/50$. On this suffix consecutive magnitudes have ratio at most $(23/12)(51/49)<2$. Its first $y_i$ is at most $\max(m,23Y/12)$ and its last is $H$. Fix all earlier digits to zero and apply the proof of \eqref{eq:rel} to the suffix. This gives $Q\gg_{m,A_0} H$ as $H\to\infty$.
+
+\newpage
+\section{The missing bounds for a compression argument}
+
+For the signed combinations of page 5, take the columns of the two date matrices at the states $X_{s_{ia}}$ and combine them with coefficients $c_{ia}$. Call the resulting matrix $A_L$. By \eqref{eq:reads}, $A_L z$ determines the two residues of $\sum_i z_i L_i$. In particular any integral matrix $B$ whose rational row span contains the rows of $A_L$ has
+\[
+             Q\le\#\{Bz:z\in\{0,1\}^n\}
+                   \le\prod_j\left(1+\sum_i |B_{ji}|\right).
+\]
+More generally let a code be any function on the digit cube from whose value one can recover the two residues. Its price $J$ is the cardinality of its full image, including all auxiliary values. Then $Q\le J$.
+
+The following pair is an alternative to either criterion on page 4. Its two clauses have different quantifiers because a single bounded lap gives no unbounded sequence of heights.
+
+\target{E}{Unbounded orbits}
+For each escaping orbit, on its simple segments from a fixed tail minimum $m$ to record highs $H$ as on page 5, find a sequence $H\to\infty$ and signed combinations on the thinned lists satisfying the page 6 clock conditions with
+\[
+       M\ge H,\quad \lambda=1,\quad A_0=O(1),\quad
+       \epsilon\le 1/100,\qquad J=o(H).
+\]
+A bounded number of integer measurements with uniformly bounded coefficients and no further disclosures would achieve the last condition, since the lists have logarithmic length.
+
+\target{C}{Additional cycles}
+For each primitive positive lap disjoint from $1$, on its arc from $m$ to $H$ use the full suffix list. Find $h,k$, signed combinations, $a,d$ and a code as on page 5 with
+\[
+      a y_i\le |L_i|\le d y_i,\quad 0<a\le d\le30a/23,
+                         \qquad Jdm<\min(M,2aH).
+\]
+E contradicts the last lower bound on page 6 and C contradicts \eqref{eq:rel}. Together they settle full Collatz. Either alone settles its respective type of failure.
+
+\heading{Where the difficulty lies.}
+Each lower bound holds on its stated finite domain. The rise from $41$ illustrates Lemma~\ref{lem:read}. It drops to $31$ after two steps, so $41$ is not a minimum for the later argument. Finding a cheap description from an exceptional continuation would require a new arithmetic consequence of that continuation. Merely asserting C on hypothetical cycles is logically as hard as excluding them. S and P instead quantify over ordinary finite data at all starts. Neither identifies a known finite stopping rule for the proof.
+
+\newpage
+\section{A structural case where compression works}
+
+The required upper for E can be proved on a restricted family. This is a way to test a proposed source of dependencies among many trajectories. It counts the cost of a joint observation even when individual words have many possible values.
+
+Let $y_1,\ldots,y_n$ be the thinned suffix minima from page 6. Put $h=\lceil\log_2 H\rceil$, $M=2^h$ and $L_i=y_i$. The exact greedy argument already gives $Q\ge H/m$. For each $i$ take the $h$ shortcut bits starting at $y_i$.
+
+\begin{proposition}[Reused choices]\label{pr:choices}
+Suppose these words use a common partition into consecutive blocks. At each block position the length and number of ones are fixed across the $n$ words. Give each anchor $r$ binary variables. At each block position the word is determined by at most $d$ of them, with the indices and rule fixed across anchors. Then
+\[
+   \frac Hm\le Q\le(n+1)^D,\qquad
+          D=\sum_{j=0}^{\min(d,r)}\binom rj .
+\]
+\end{proposition}
+\begin{proof}
+In the binary reading \eqref{eq:reads}, the earlier odd count and the starting date of every block are independent of the anchor. Each block's contribution modulo $2^h$ is thus a function of its selected variables alone. Expand each function on the Boolean cube as a multilinear polynomial, by inclusion and exclusion. Its coefficients can be reduced modulo $2^h$. Summing over blocks shows that
+\[
+      y_i\equiv \sum_{|A|\le d}c_A\prod_{j\in A}\xi_{ij}\pmod{2^h}
+\]
+with coefficients independent of $i$ and binary variables $\xi_{ij}$. Therefore for the aggregate one need only store the $D$ integers
+\[
+                \sum_{i=1}^n z_i\prod_{j\in A}\xi_{ij}\in[0,n].
+\]
+This gives the upper bound. The lower bound follows from the greedy representation with the actual thinned heights and $M\ge H$.
+\end{proof}
+
+For instance if each block consults a single variable then $D=r+1$. Along records of a fixed escaping tail we have $n=O(\log H)$. For every fixed $\delta>0$ it is impossible along an unbounded sequence to have
+\[
+              r\le(1-\delta)\frac{\log_2 H}{\log_2\log_2 H}.
+\]
+Indeed the displayed upper would be $H^{1-\delta+o(1)}=o(H)$. A count of possible individual words alone would allow $2^r$ choices, potentially far more than $n$. The restriction comes from adding the observations before counting their values. There is no proof forcing such a block structure on an arbitrary escape.
+
+\newpage
+\section{Inducing on nonnegative future sums}\label{sec:weak}
+
+We sharpen the dynamical content of page 4 by changing the test at the true loop. Use $\widehat R(x)=R_2(x)-\ind_{\{x=1\}}$. Only at the loop do these two scores differ. For an odd state $x$, take $Ux=(3x+1)/2^g$ with $g=v_2(3x+1)$. Call $x$ \emph{active} if every nonempty future sum of $\widehat R$ from $x$ ending just before an odd state is nonnegative.
+
+\target{A}{A strict drop on an odd boundary}
+For each odd $x>0$ find $p\ge1$ such that the sum of $\widehat R$ up to but excluding $U^p x$ is strictly negative. The sum runs over all intervening shortcut dates, including $x$.
+
+\begin{theorem}\label{th:active}
+A is equivalent to full Collatz. If a failure exists, every failed path contains infinitely many active odd dates. Between consecutive such dates the only possible increase is the single gap $[1]$. Every other jump with $K$ odd gaps has
+\[
+                            y/x<2^{-K/15},
+\]
+where $x,y$ are the successive active states.
+\end{theorem}
+\begin{proof}
+The sum tends to $-\infty$ on success, since the true loop has negative total. On failure it tends to $+\infty$ by Lemma~\ref{lem:force}. In the latter case the sequence of cumulative sums at odd dates attains its minimum on every tail. Each such minimizing date is active. This proves the equivalence and recurrence of active dates on failures.
+
+On a failed path the contribution of a gap is $2$ at $g=1$ and $6-3g$ at $g\ge2$. Thus on any jump with $K$ gaps of total length $S$, with $b$ gaps of length at least two, the sum is
+\[
+                              R=5K-3S+b.
+\]
+An active date must begin with gap one or two. Gap two contributes zero, so the next odd date is active. For a longer jump starting with gap one, every proper nonempty suffix of the jump has strictly negative sum. Otherwise a minimizing cumulative value on the intermediate dates and the endpoint is attained at an intermediate date, which would be active. In particular after removing the initial contribution of two, the remainder is strictly negative. So $R\in\{0,1\}$ and $b\ge1$. This also holds for the single gap two.
+
+Consequently $S\ge5K/3$. Since all states on a failure are above $32$,
+\[
+                    y/x\le(97/32)^K 2^{-S}<2^{-K/15}.
+\]
+The single gap one gives $(3x+1)/2>x$ and is the only case left.
+\end{proof}
+
+\heading{Comparison with the strict test on page 4.}
+For consecutive strict future minima of $A$ on a failure the increasing possibilities are $[1]$ and $[1,2]$. Indeed the first gap is one. If $p>0$ further gaps of total length $s$ follow in the jump, their sum $80p-49s+16b$ is nonpositive, by the definition of consecutive strict minima. Nondecrease gives $1+s<8(1+p)/5$, hence $8p+80b<147$. Thus $b=1$ and $p\le8$. The last gap cannot be one, or its start would be another strict minimum. The whole list is $1^p g$. The inequalities $31p+65\le49g$ and $5g<3p+8$ for $1\le p\le8$ give only $p=1,g=2$. The weak test absorbs this second pattern into two separate jumps.
+
+\newpage
+\section{Near a least failure}
+
+The induced dynamics in Theorem~\ref{th:active} have a further restriction from the inverse arithmetic of odd steps. Let $m$ be the least positive failure, assuming one exists. It is odd and $m>32$.
+
+\begin{proposition}\label{pr:near}
+Every failing odd $x\le2^{6/5}m$ is active. In particular the first three odd states from $m$ are active.
+\end{proposition}
+\begin{proof}
+If $x$ is inactive, stop at the first odd endpoint $y$ at which the cumulative crossing sum is negative. Let $g$ be the last gap. Then $g\ge3$ and, with the notation of Theorem~\ref{th:active},
+\[
+ R=5K-3S+b\le-1,\qquad
+ S-\frac85 K=\frac{K}{15}+\frac{b-R}{3}.
+\]
+Moreover $y<x\,2^{8K/5-S}$ and $y\ge m$.
+
+If $g$ is odd, $2^g y\equiv1\bmod3$ gives $y\equiv2\bmod3$. Its odd predecessor $(2y-1)/3$ is a positive failure and hence at least $m$. Therefore
+\[
+     x> 2^{K/15+2/3}y
+           \ge 2^{11/15}(3m+1)/2 > 2^{6/5}m .
+\]
+The last inequality uses $3^{15}>2^{22}$.
+
+If $g$ is even, $g\ge4$. Then $b-R\ge3$, since either $b\ge2$ or the sole gap of length at least two contributes an even number, forcing the negative sum $R$ to be at most $-2$. For $K\ge3$ this gives $S-8K/5\ge6/5$. For $K=1,2$ use $S\ge K+3$ directly. Again $x>2^{6/5}m$.
+
+Finally $Um\le(3m+1)/2$ and $U^2m\le(9m+5)/4<2^{6/5}m$ for $m\ge33$, by fifth powers. All three states fail and so are active.
+\end{proof}
+
+\heading{The remaining competition.}
+Between active dates a growth step sends $x+1$ to $3(x+1)/2$. A run of $r$ such steps therefore requires $2^r\mid x+1$. Every other jump has the contraction in Theorem~\ref{th:active}. These facts do not yet control the return of high powers of two after a contraction. An estimate forcing a strictly negative prefix as in A would exclude both persistent escape and periodic recurrence.
+
+\newpage
+\section{A refinement with an exact ceiling}
+
+Increase the two nonzero magnitudes by one. Use $R_3=3$ on $11$, $R_3=-4$ on $00$, zero otherwise, with the same additional charge at state $1$ for the active-date test. This changes the price of a nonempty reading in either direction. The reference mean is still $-1/4$. On a failure the two-bit count argument gives $7p-4n-O(1)\ge3n/8-O(1+\log_2 y)$. On a complete odd segment of $K$ gaps with total length $S$ and $b$ gaps exceeding one, the score away from $1$ is
+\[
+           R_3^{\rm sum}=7K-4S+b=(4R_2^{\rm sum}+K-b)/3.
+\]
+Thus every active odd date of Theorem~\ref{th:active} on a failure is active also for this score.
+
+Call a finite word of positive gaps admissible if its total $R_3$ score is nonnegative and every nonempty proper suffix has negative score, with one gap contributing $3$ at $g=1$ and $-4(g-2)$ otherwise. These are precisely the local sum conditions on consecutive active dates. A nonsingle word starts with $1$, ends in $g\ge3$, has $K\ge3$ and total at most two. Hence $S\ge(7K-1)/4\ge5K/3$.
+
+\begin{theorem}\label{th:ceil}
+On every admissible word the formal odd-step composition satisfies
+\[
+               y=3^Kx/2^S+c,\qquad 0<c<7/8.
+\]
+Thus for true integer endpoints $y=\lceil3^K x/2^S\rceil$. The bound is sharp on finite words.
+\end{theorem}
+\begin{proof}
+The singleton cases $1,2$ are immediate. Read a longer word backwards and let $d$ be minus the score already read. Initially $d=0$, and after each nonempty proper suffix $d\ge1$. The next reversed letter $g$ contributes $2^{-g}$ to the intercept and multiplies the remaining contribution by $3/2^g$. For positive $d$ set
+\[
+  P(1)=2,\quad P(2)=13/6,\quad P(3)=5/2,\quad
+  P(d+3)=3P(d)/2,\qquad G(d)=P(d)-1,
+\]
+and put $G(0)=7/8$. We bound the remaining intercept by $G(d)$.
+
+A reversed one reduces $d$ by three. At $d>3$ the recursion is exact since $(1+3G(d-3))/2=G(d)$. At $1\le d\le3$ a one must be terminal and its contribution $1/2$ is strictly below $G(d)$. A letter $g\ge2$ increases $d$ by $4(g-2)$, so we need
+\begin{equation}
+           3P(d+4(g-2))\le 2^gG(d)+2,                       \label{eq:bellman}
+\end{equation}
+with $g\ge3$ on the initial step. The next page verifies these inequalities.
+
+\newpage
+\subsection{The finite start of the recursion}
+The entries below are the right side of \eqref{eq:bellman} minus the left, obtained by direct substitution.
+\[
+\begin{array}{r|rrrr}
+ d\backslash g&2&3&4&5\\ \hline
+ 0&\text{--}&0&11/8&75/16\\
+ 1&0&1/4&9/8&29/8\\
+ 2&1/6&1/12&5/12&617/96\\
+ 3&1/2&1/2&65/16&385/32
+\end{array}
+\]
+For $d\ge1$, increasing $d$ by three multiplies
+$2^g P(d)-3P(d+4(g-2))$ by $3/2$, preserving its lower bound $2^g-2$. For $g\ge3$, increasing $g$ by three multiplies the left side of \eqref{eq:bellman} by $q=(3/2)^4$. The comparison is preserved because
+\[
+            (8-q)2^gG(d)-2(q-1)\ge (8-q)8(7/8)-2(q-1)=199/16>0 .
+\]
+All continuations have positive multipliers, so the strict terminal inequality propagates back to $d=0$. The words $1,2,\ldots,2,1,3$ with $j\ge0$ copies of $2$ have all proper suffix scores negative and total two. Their intercepts are $7/8-(9/32)(3/4)^j$ by composition. This proves sharpness.
+\end{proof}
+
+\subsection{An exact test and a false cycle}
+For an admissible word $g_0,\ldots,g_{K-1}$ define $s_i=\sum_{j<i}g_j$ and $B=\sum_{i<K}2^{s_i}3^{K-1-i}$. At an odd positive input $x$, set $y=\lceil3^K x/2^S\rceil$. Keep the jump only if $y$ is odd and
+\begin{equation}
+                        2^S y-3^K x=B.                        \label{eq:match}
+\end{equation}
+Then all its gaps are true. The formal shortcut word is the concatenation of a one and $g_i-1$ zeros at each gap. A first wrong branch would create a dyadic denominator increasing at every remaining step, contrary to \eqref{eq:match}. The final odd state closes the last gap.
+
+\target{J}{The rounded jump problem}
+Show there is no infinite concatenation of these retained jumps at odd endpoints above $32$. Any failure supplies one by successive $R_3$-active dates. Conversely any such concatenation prevents a visit to $1$ since all successors of $1$ stay in the ordinary loop. Thus J suffices for both parts.
+
+The ceiling alone admits a false lap. The true single gaps from $71$ give
+\[
+ 71,107,161,121,91,137,103,155,233,175,263 .
+\]
+The admissible list $(1,2,2,1,1,1,5)$ would round $263$ back to $71$ with $K=7$, $S=13$ and correction $6451/8192<7/8$. But $B=3943$, so \eqref{eq:match} fails. This is why J retains the full numerator.
+
+\status{The signed price, its induced dynamics and the lower bounds are paper results. S, P, A and J are separate open criteria. The two compression hypotheses E and C are jointly sufficient.}
+\sources{See the \src{crossings}{original argument} and \baselinecheck{crossings}{crossing checker}. The reciprocal estimate follows the campaign calculation in \emph{Two sides}, \S3. See \code{paper_cases}{checks of the new bounds}. The central theorem of \articlelink{03-digit-addition}{Paper 03} applies to $R_2$ with $\eta=1/8$ and conditional threshold $-1/8$.}
+\end{document}

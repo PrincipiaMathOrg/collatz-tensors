@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\newcommand{\lgx}{\log_2}
+\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\paper{07}{Weighted return incidence}{Weighted returns and repeated blocks}
+\abstracttext{A weighted incidence matrix has two vanishing sums on an integer cycle. Tracking their joint determinant rules out every extra cycle whose successive binary return codings can reach a singleton. We give two further restrictions on arbitrary two-word parsings, including a length bound when both blocks repeat. On a nonrepeating path a separate argument bounds the scale of iterated return blocks. We state the missing structural assertions for cycles and escape separately.}
+
+\section{The two rows forced by a cycle}
+
+Use $\Tdef$ on positive integers. A primitive lap is one least period. Write $S$ for its length, $X_t$ for its states, $m$ for its minimum and $e_t=X_t\bmod2$. Set $J_0=0$, $J_{t+1}=J_t+e_t$ and $K=J_S$. On a cycle other than $1,2$, called an extra cycle, there are both bits. Multiplying the step ratios gives
+\[
+    3^K<2^S=\prod_{0\le t<S:\,e_t=1}(3+1/X_t)<4^K.
+\]
+Write $\gamma=\lgx 3$, $D=2^S-3^K$ and $\delta=D/2^S$. In arithmetic modulo $D$ both two and three are units. Define periodic weights
+\[
+                w_t=2^t3^{-J_t}\pmod D .
+\]
+A change of origin multiplies every aligned weight by the same unit. At an odd step $w_{t+1}=(2/3)w_t$, and at an even step $w_{t+1}=2w_t$. Thus
+\[
+ w_{t+1}X_{t+1}-w_t X_t=e_t w_t/3,\qquad
+ w_{t+1}-w_t=(1-e_t)w_t-e_tw_t/3 .
+\]
+Summing gives two simultaneous conditions
+\begin{equation}
+          \sum_{e_t=1}w_t=0,\qquad \sum_{e_t=0}w_t=0\pmod D.    \label{eq:rows}
+\end{equation}
+
+For any circular parsing into physical bit words $A,B$, the incidence tensor records each block occurrence, the position inside it and the bit there. Weighting a position by $2^i3^{-j}$, with $i$ its offset and $j$ the number of earlier ones in the block, gives two column vectors, one per block. Multiplying this matrix by the sums of the start weights of $A,B$ gives the two rows in \eqref{eq:rows}. Retaining both rows will let us use an integer determinant while keeping the two readings on the same path.
+
+\newpage
+\section{Return coding and a determinant}
+
+Start with the two letters $0,1$. If one current letter occurs just once, stop at a singleton. Otherwise choose either letter $A$ and write $B$ for the other. Count the numbers of $B$'s strictly between successive $A$'s around the circle, including zero. If there are exactly two values $a<b$, make the replacement
+\[
+                     C=AB^a,\qquad F=AB^b
+\]
+and continue on the shorter circular word of these two types. A single value would make the physical word a proper power. Indeed a bit period less than $S$ would make the states periodic with that shorter period by uniqueness of the affine periodic solution. Hence it is impossible in a primitive lap when $A$ occurs at least twice.
+
+\begin{theorem}[Singleton exclusion]\label{th:singleton}
+No primitive extra positive cycle admits any sequence of successful choices reaching a singleton. Consequently every maximal sequence on such a lap ends at a coding in which both letters have at least three distinct return lengths.
+\end{theorem}
+
+The proof through Section~\ref{sec:cut} uses an external lower bound for a real logarithmic form and an exact finite calculation. Later results on arbitrary pairs of words do not use that input.
+
+\subsection{What a single coding step costs}
+For a physical block $U$ let $s_U$ be its length, $k_U$ its number of ones, $r_U=2^{s_U}3^{-k_U}$, and $V_U$ the sum of its start weights in the current parsing. Write $[a]_r=\sum_{j=0}^{a-1}r^j$, including $[0]_r=0$. Counting the starts of the old letters in the new ones gives
+\[
+  \binom{V_A}{V_B}=
+   \begin{pmatrix}
+      1&1\\ r_A[a]_{r_B}&r_A[b]_{r_B}
+   \end{pmatrix}\binom{V_C}{V_F}\pmod D .
+\]
+The determinant is $r_A r_B^a[b-a]_{r_B}$. Up to units at two and three its value is the integer
+\[
+          G(B,d)=\sum_{j=0}^{d-1}2^{j s_B}3^{(d-1-j)k_B},
+                     \qquad d=b-a .
+\]
+At a singleton one terminal coordinate is a unit. Apply the adjugate of the product of the matrices to the two zero sums in \eqref{eq:rows}, including any swaps of rows. This forces
+\begin{equation}
+                         D\mid\prod_i G(B_i,d_i).               \label{eq:div}
+\end{equation}
+This counts each determinant once and respects all prime multiplicities in $D$. In particular consecutive return lengths cost no factor, since $G(B,1)=1$. A finite orbit segment lacks the vanishing boundary terms needed in \eqref{eq:rows}.
+
+\newpage
+\section{Paying for the factors with the same blocks}
+
+Set
+\[
+ H(U)=\max(s_U,\gamma k_U),\quad
+ L(U)=\min((\gamma-1)k_U,s_U-k_U),
+\]\[
+ F_0(U)=H(U)+L(U)=s_U+(\gamma-1)k_U.
+\]
+Here $F_0$ is additive and dominates $H$. The positive sum in $G$ gives
+\[
+                   \lgx G(B,d)\le(d-1)H(B)+\lgx d .
+\]
+The unweighted incidence matrix for the same coding step has columns $(1,a)$ and $(1,b)$, so determinant $d$. The product of the $d$'s is the absolute determinant of the final pair of physical letter-count columns. Each count is at most $S$ since both final types occur. Thus the logarithmic terms cost at most $2\lgx S$ in total.
+
+If some $d_i\ge2$, let $j$ be the last such step. Just before it both letters occur at least twice. Let $W$ be the longer letter there, choosing either if the pair is still the original bits. Then $H(W)\le S/2$, since two disjoint copies use at most $S$ places and $K$ ones. Moreover
+\begin{equation}
+               \sum_{i<j}(d_i-1)H(B_i)\le H(W)+L(W).         \label{eq:old}
+\end{equation}
+Indeed each step raises the maximum $F_0$ of the pair by at least $(d-1)F_0(B)$, since the new maximum is $F_0(A)+bF_0(B)$. After a step the longer block also has larger $F_0$. Telescoping gives \eqref{eq:old}, including the empty sum.
+
+\subsection{The last repetition}
+The last charged step contains a real power $B^d$ in the lap, where $B=B_j$, $d=d_j$. For its boundary states $Z_0,\ldots,Z_d$ the identical affine maps imply
+\[
+    2^{(d-1)s_B}(Z_d-Z_{d-1})=3^{(d-1)k_B}(Z_1-Z_0).
+\]
+Both differences are nonzero by primitivity, and their magnitudes are below $X_{\max}=\max_t X_t$. Coprimality gives
+\begin{equation}
+                         (d-1)H(B)<\lgx X_{\max}.             \label{eq:last}
+\end{equation}
+
+Follow the arc of departures from $m$ to $X_{\max}$. Relative to $(\gamma-1)K$, its homogeneous log gain loses one per included zero and $\gamma-1$ per omitted one. Two copies of $W$ guarantee loss at least $L(W)$. A wholly included or omitted copy suffices. Otherwise the arc takes a prefix of one and a suffix of the other. If these cover the prototype, at least one copy's zeros are included. If they do not, the two pieces are disjoint on the prototype and at least one copy's ones are omitted.
+
+\newpage
+\section{A cutoff for the singleton argument}\label{sec:cut}
+
+The additive correction along the arc is at most the full-lap sum $\sum_{e_t=1}\lgx(1+1/(3X_t))=S-\gamma K$. Thus $\lgx X_{\max}\le\lgx m+S-K-L(W)$. Inserting this in \eqref{eq:last} cancels the $L(W)$ in \eqref{eq:old}. By \eqref{eq:div},
+\[
+      S+\lgx\delta\le 2\lgx S+S/2+\lgx m+S-K.
+\]
+When there is no $d_i\ge2$ this also holds, since $D=1$. Now $\delta=1-\prod_{e_t=1}(1-1/(3X_t+1))\le K/(3m)$, so a necessary inequality is
+\begin{equation}
+                K-S/2\le3\lgx S-2\lgx\delta.                   \label{eq:linear}
+\end{equation}
+Since starts through six reach $1$, we have $m\ge7$. Hence $2^S\le(22/7)^K<2^{5K/3}$ by cubing. In particular $K-S/2>S/10$.
+
+\heading{External input.}
+Apply the real case of Matveev's estimate in \href{https://arxiv.org/pdf/math/0403046\#page=16}{Bugeaud, Mignotte and Siksek, Theorem 9.4}. Use the field $\QQ$, bases $2,3$, exponents $-S,K$, modified heights $\ln 2,\ln 3$ and maximum exponent $S$. The product minus one is $-\delta\ne0$. Dividing by $\ln2$ gives
+\[
+   -\lgx\delta <1.4\cdot30^5\,2^{4.5}(\ln3)(1+\ln S)
+                       <2\cdot10^9(1+\lgx S).
+\]
+For $S\ge2^{50}$ the right side of \eqref{eq:linear} is below $5\cdot10^9(1+\lgx S)<S/10$, by evaluation at $2^{50}$ and monotonicity of $(1+\lgx S)/S$.
+
+\heading{Exact calculations below the cutoff.}
+The \baselinecheck{atgd_return_incidence}{integer verifier} checks
+\[
+ \frac cd=\frac{766512153894657}{483615324366283}
+ <\gamma<\frac ab-2^{-110},\qquad
+ \frac ab=\frac{9115015689657667}{5750934602875680}.
+\]
+It bounds $\ln t$ at $t=2,3$ by $2\sum_{i=0}^{99}u^{2i+1}/(2i+1)$ with error at most $2u^{201}/(201(1-u^2))$, $u=(t-1)/(t+1)$. Since $ad-bc=1$ and $b+d>2^{50}$, no $S/K$ here is strictly between the two neighbors, by $K=b(dS-cK)+d(aK-bS)$. Therefore $S/K\ge a/b$ and $\delta=1-2^{-(S-\gamma K)}>2^{-112}$ by concavity on $[0,1]$ and monotonicity. Now \eqref{eq:linear} gives $S/10<374$.
+
+For $1\le K\le4096$ set $s=\lfloor\lgx 3^K\rfloor+1\le S$ and $D_0=2^s-3^K$. Since $2K-S>K/3$ and $\delta\ge D_0/2^s$, \eqref{eq:linear} requires
+\[
+       2^{\lfloor K/3\rfloor}D_0^4\le (2K)^6 2^{4s},
+             \qquad m\le\left\lfloor K2^s/(3D_0)\right\rfloor.
+\]
+The verifier retains 179 values. The largest bound on $m$ is $27{,}155$, at $K=253$. Every odd start through this bound reaches $1$. The minimum must be odd. This completes Theorem~\ref{th:singleton} with the stated external input and finite check.\hfill$\square$
+
+\newpage
+\section{Independent digits in an arbitrary pair}
+
+Now let $A,B$ be \emph{any} two nonempty words giving a circular parsing of a primitive extra lap, both used. Write $H=s_A+s_B$, $K_*=k_A+k_B$. Define $C_U$ by formal composition of the prescribed branches,
+\[
+     T_U(x)=\frac{3^{k_U}x+C_U}{2^{s_U}},\qquad
+     C_{UV}=3^{k_V}C_U+2^{s_U}C_V.
+\]
+Set $c=\gcd(D,C_{AB}-C_{BA})$. No logarithmic form estimate is used below.
+
+\begin{theorem}[Two digit budgets]\label{th:digits}
+For this parsing,
+\begin{equation}
+          2^H\le1+c(2m+1),\qquad 3^{K_*}\le1+2cm.             \label{eq:digits}
+\end{equation}
+\end{theorem}
+\begin{proof}
+A column of the weighted matrix of Section 1, in row order $1,0$, is
+\[
+              3^{-k_U}\binom{3C_U}{2^{s_U}-3^{k_U}+C_U}.
+\]
+The first entry follows by affine composition, the second by telescoping the weights within $U$. The determinant is $3^{1-K_*}(C_{BA}-C_{AB})$. Applying the adjugate in \eqref{eq:rows} shows that both start sums vanish modulo $D/c$. So does the weight sum on each class of dates defined by a block type and a position within it. Indeed every start weight of that type is multiplied by the same internal prefix weight. There are $H$ nonempty disjoint classes, each with a fixed bit.
+
+Assign a nonnegative integer signal $f_i$ constant on each class and solve periodically
+\[
+                        2Y_{i+1}=3^{e_i}Y_i+f_i.
+\]
+At any cut, with indices reset there, $DY_0=\sum_{i<S}2^i3^{K-J_{i+1}}f_i$. Within each class the coefficient is $w_i$ times the common factor $3^{K-e_i}$. Thus $cY_t$ is integral at every cut. The solutions are monotone in the signals.
+
+Give each class an independent bit. The all-ones solution is $2X_t+1$, so at the minimum the integers $cY_t$ lie in $[0,c(2m+1)]$. One such integer determines $f_t$ by the recurrence modulo two because $c$ is odd. Advancing one step at a time recovers all $H$ bits.
+
+Instead set $f=0$ on even departures and give the $K_*$ odd classes independent trits. The largest solution is $2X_t$. Now read backwards, using reduction modulo three at odd departures since $3\nmid c$. A state at the minimum recovers every trit. Counting the available integers yields both inequalities.
+\end{proof}
+
+\newpage
+\section{Stripping the common ends of two orders}
+
+Suppose
+\[
+                AB=R W Z,\qquad BA=R W' Z
+\]
+with disjoint common ends, either possibly empty. Let $W,W'$ each have $z$ zeros and $k$ ones.
+
+\begin{proposition}\label{pr:ends}
+The common divisor in Theorem~\ref{th:digits} satisfies
+\[
+                  1\le c\le (2^z-1)(3^k-2^k).
+\]
+Consequently if the common ends have total length at least $H/2$, then $H\le5\lgx(2m+2)$.
+\end{proposition}
+\begin{proof}
+First $AB\ne BA$. Otherwise the two words are powers of a common word, by cancelling the shorter prefix and inducting on total length. The physical lap would be a proper power. At fixed length and odd count the numerator $C$ determines the word. Its parity recovers the initial bit and subtracting the contribution of that bit, then dividing by two, recovers the remaining numerator. Thus $C_{AB}\ne C_{BA}$.
+
+The composition law gives
+\[
+          C_{AB}-C_{BA}=2^{|R|}3^{k_Z}(C_W-C_{W'}).
+\]
+The displayed powers are units modulo $D$. At fixed counts, moving each one to its earliest or latest possible position shows that the minimum numerator is $3^k-2^k$ and the maximum is $2^z(3^k-2^k)$. This gives the bound on $c$.
+
+In the indicated case $c<3^{z+k}\le3^{H/2}<2^{4H/5}$. Apply \eqref{eq:digits} in the form $2^H\le c(2m+2)$ and take logarithms.
+\end{proof}
+
+For instance, for $A=P0$, $B=P1$ the common prefix has length $H/2-1$, so the same calculation gives $H\le5\lgx(2m+2)+8$. The argument allows both return rules to fail on the original bits. It requires only the indicated two-word parsing.
+
+\heading{Why integrality matters.}
+The circular word $11101100$ has $S=8$, $K=5$ and $D=13$. The numbers between successive occurrences are $\{0,1,2\}$ for ones and $\{0,2,3\}$ for zeros. Neither choice works in Section 2. It has a positive rational periodic point $251/13$ at this cut. A denominator $q$ in lowest terms divides $D$, and multiplying the first telescope by $q$ gives cancellation only modulo $D/q$ in general. Here that modulus is one. This word obstructs a purely combinatorial argument that every primitive coding reduces to a singleton. It supplies no positive integer counterexample.
+
+\newpage
+\section{A length bound without a return hypothesis}
+
+We prove a restriction that needs neither a small commutator nor common ends. Both physical words must occur at least twice. The constants below are chosen for transparent inequalities.
+
+\begin{theorem}[Two repeated words]\label{th:pair}
+Suppose a primitive extra positive cycle of minimum $m$ admits a circular parsing by two nonempty physical words, each occurring at least twice. Then
+\[
+                     s_A+s_B\le167\lgx m .
+\]
+\end{theorem}
+
+\begin{proof}
+We give the argument in stages. All starts through $32$ reach $1$ by direct iteration. A departure on the lap gains at most $p=3/5$ in log height, since $3+1/32<2^{8/5}$. A step loses at most one bit. Write $M=\lgx m$.
+
+At two distinct dates starting the same $\ell$ bits, the positive states differ by a nonzero multiple of $2^\ell$. This follows by subtracting the affine formulas and using primitivity. Thus the larger of their log heights exceeds $\ell$.
+
+Let $z$ be the least state among block boundaries, $Y=\lgx z$. Call the block leaving it $A$ and the other $B$, and use $A,B$ also for their affine maps. Put $a=s_A$, $b=s_B$. The block entering $z$ must be $B$, because $A$ is strictly increasing as a function and $A(z)>z$. Consequently $B(z)<z$. Its intercept is nonnegative, so $B$ decreases every boundary state. At the greatest boundary state the incoming block must therefore be $A$. Hence $A$ takes that greatest state strictly above itself. By affinity $A$ raises each boundary state between the extremes.
+
+\heading{The cut at the physical minimum.}
+If $m$ lies at offset $t$ in a block of length $s$, the initial boundary has log height at most $M+t$ and the final one at most $M+p(s-t)$. Hence
+\begin{equation}
+              Y\le M+\min(t,p(s-t))\le M+3s/8.             \label{eq:minimum}
+\end{equation}
+There is another $A$-start after $z$ in the same lap. The next such start is at most $A(z)$, because only $B$'s can intervene. The two equal $A$ words force
+\begin{equation}
+               a\le Y+pa,\qquad a\le5Y/2.                    \label{eq:a}
+\end{equation}
+If the minimum lies in an $A$, equations \eqref{eq:minimum} and \eqref{eq:a} give $Y\le16M$.
+
+\heading{The first run from the least boundary.}
+Denote by $B_0$ the copy ending at $z$, and by $B_1$ the first copy reached after leaving $z$ along $A^r$, $r\ge1$. Write $Z_0,Z_1$ for their respective starts. The two copies are distinct, and $Z_0$ is the least $B$-start since $B$ is strictly increasing as a function. Thus
+\begin{equation}
+                       b\le \lgx Z_1\le Y+pra.                \label{eq:b}
+\end{equation}
+
+\newpage
+\subsection{Resolving the possible run lengths}
+
+If $r=1$, \eqref{eq:a} and \eqref{eq:b} give $b\le5Y/2$. For $r\ge3$, compare $A^{r-1}$ at $z$ and $A(z)$. We have $(r-1-p)a\le Y$, so
+\[
+                b\le \left(1+\frac{pr}{r-1-p}\right)Y
+                        \le16Y/7<5Y/2.
+\]
+In particular $b\le4Y$ always, using \eqref{eq:b} also for $r=2$. Whenever $b\le5Y/2$, even if $m$ lies inside a $B$, \eqref{eq:minimum} gives $Y\le16M$.
+
+Suppose $r=2$. The following comparisons cover every arrangement except a single four-block lap.
+\begin{itemize}
+ \item If an $A$ precedes $B_0$, compare the two occurrences of $AB$ ending with $B_0,B_1$. The larger start is $A(z)$ since $Z_1>Z_0$. Thus $a+b\le Y+pa$.
+ \item If an $A$ follows $B_1$, compare $BA$ at $B_0,B_1$. Then $a+b\le Y+2pa$, giving $b\le3Y/2$.
+ \item Otherwise $B_0$ is preceded by a $B$ and $B_1$ is followed by a $B$. If these two occurrences of $BB$ start at distinct dates, the one ending at $z$ starts lower by monotonicity of $B^2$. Thus $2b\le\lgx Z_1\le4Y$.
+\end{itemize}
+
+\heading{The exceptional arrangement $AABB$.}
+Coincident starts in the last case mean the lap is exactly $AABB$. It remains to treat a minimum in $B$. Every prefix of $B$ acts by a strictly increasing function, so the minimum inside $B$ occurs in $B_0$. Write $q=\lgx Z_0-Y\ge0$. Its offset $t$ satisfies $t\ge Y+q-M$ and $b-t\ge(Y-M)/p$, giving
+\[
+                           b\ge(8/3)(Y-M)+q .
+\]
+The log increments on the two copies of $B$ are $\gamma k_B-b+e_i$, where $e_i$ sums $\lgx(1+1/(3X))$ over its odd inputs. Since $Z_0<Z_1$ and $(97/96)^{64}<2$, one has $0\le e_1\le e_0\le b/64$. Subtracting the two increments gives
+\[
+             b\le\lgx Z_1=Y+2q+e_0-e_1\le Y+2pa.
+\]
+In particular $q\le pa\le3Y/2$. Since $b\le4Y$, combining the lower bound with $b\le Y+2q+Y/16$ gives $5Y/48\le8M/3$. In all cases $Y\le128M/5$, and $a+b\le(13/2)Y\le167M$.
+\end{proof}
+
+The hypothesis on multiplicity is essential to the argument. Without it one word could contain nearly an entire lap and have no second occurrence to compare.
+
+\newpage
+\section{A quantitative restriction on terminal words}
+
+The length theorem applies even when neither letter admits another return step. The following corollary uses two external inputs. Its numerical size is useful for distinguishing the number of occurrences in a coding from the lengths of its physical blocks.
+
+\begin{corollary}\label{cor:millions}
+Assume the real logarithmic estimate in Section~\ref{sec:cut} and the computational base that every positive start below $2^{68}$ reaches $1$. Then any two-word circular parsing as in Theorem~\ref{th:pair} has more than eighteen million block occurrences in one primitive lap.
+\end{corollary}
+\begin{proof}
+Write $n$ for the number of occurrences. Since every block length is at most $167\lgx m$, we have $S\le167n\lgx m$. The product formula on page 1 and $\ln2>2/3$ give
+\[
+          0<S/K-\gamma\le\lgx(1+1/(3m))<1/(2m).
+\]
+Use the following two pairs of rational neighbors. Each pair has $ad-bc=1$ and $c/d<\gamma<a/b-2^{-t}$. The \code{paper_cases}{rational check} uses the same logarithm intervals as on page 4.
+\[
+ \begin{array}{rcc}
+ \toprule
+ t& a/b & c/d\\ \midrule
+ 69&\dfrac{10439860591}{6586818670}
+          &\dfrac{103768467013}{65470613321}\\[6pt]
+ 150&\dfrac{325919355854421968365}{205632218873398596256}
+          &\dfrac{1832377042509405162924}{1156101195880454988133}\\
+ \bottomrule
+ \end{array}
+\]
+By the computational base $m\ge2^{68}$. The first row traps $S/K$ strictly between the neighbors, so $K\ge b+d=72057431991$ by the denominator identity on page 4. If $S<2^{70}$, the second row has $b+d>2^{70}$. Thus $S/K\ge a/b$ in that row, forcing $m<2^{149}$. Now
+\[
+              n>\frac{(3/2)\,72057431991}{167\cdot149}>4000000 .
+\]
+For $S\ge2^{70}$, $\delta\le K/(3m)$ and the logarithmic form estimate give
+\[
+       n\ge\frac{S}{167\bigl(\lgx S+2\cdot10^9(1+\lgx S)\bigr)}>4000000.
+\]
+The last fraction increases in this range and the endpoint is checked by integer arithmetic. In particular the exceptional four-block arrangement on page 8 cannot occur. In every other case we proved $a,b\le5Y/2$ and $Y\le16\lgx m$. Thus $S\le40n\lgx m$. Replacing $167$ by $40$ in the two displayed lower bounds gives $n>18000000$ in both ranges.
+\end{proof}
+
+\heading{Scope of the external check.}
+The computational input is weaker than the verification up to $2^{71}$ reported in \href{https://link.springer.com/article/10.1007/s11227-025-07337-0}{Barina, \emph{Improved verification limit for the convergence of the Collatz conjecture}}. Our checker does not repeat that computation. Theorem~\ref{th:pair} itself needs only the small base through $32$, elementary inequalities and the actual integer states.
+
+\newpage
+\section{What survives on a path without a repeated state}
+
+An unbounded trajectory has no repeated state, so every finite prefix meets the distinctness condition below. The two modular zero sums of a lap no longer hold. Identical pieces of its actual parity word still give divisibility at two.
+
+On a segment starting at $n$ with distinct positive departing states put $M=\lgx n+13$ and $p=3/5$. At date $j$ one has $\lgx X_j\le M+pj$. Indeed above $31$ each step gains at most $p$, and there are at most $31$ smaller departures gaining at most one each. Two identical pieces of $L$ bits starting at $i<j$ therefore force
+\begin{equation}
+                    L\le M+pj,                                \label{eq:path}
+\end{equation}
+because the states differ by a nonzero multiple of $2^L$. In particular a stretch of $g$ bits with period $v$ beginning at $t$ has
+\begin{equation}
+                    g\le M+pt+(1+p)v .                        \label{eq:period}
+\end{equation}
+For $g>v$ compare copies of length $g-v$. Otherwise this is immediate.
+
+\begin{proposition}[A prescribed part of a tile]\label{pr:template}
+Suppose the path starts at an arbitrary cut in a succession of tiles, each consisting of a fixed word $P$ of length $s-d>0$ and any $d\ge0$ free bits. If the observed prefix contains the initial remainder and two further whole tiles, then
+\[
+                         s\le40(M+d).
+\]
+The same bound holds on a primitive extra lap tiled in this way with $s<S$, taking $n=m$ and reading around the circle.
+\end{proposition}
+\begin{proof}
+Let $r$ be the visible suffix length of the first $P$ if the cut is in $P$, and zero otherwise. Comparing that suffix with its copy one tile later gives $r\le M+ps$. The next $P$ starts at $t\le r+d$. Comparing it with the following one gives $s-d\le M+p(t+s)$. Thus $(1-p-p^2)s\le(1+p)(M+d)$. In a primitive lap all states exceed $32$ and comparison starts a distance $s<S$ apart are distinct, which suffices for the same inequalities.
+\end{proof}
+
+\begin{theorem}[Iterated returns on a path]\label{th:path}
+Start with any two nonempty binary words of maximum length $y_0$. Apply a positive number of steps $(A,B)\mapsto(AB^a,AB^b)$, $0\le a<b$, in any successive orientations. Let $y$ be the final longer length. If the observed segment is a contiguous piece of a concatenation of the final pair and contains a complete aligned longer block, then
+\[
+            y\le G(M+y_0),\qquad G=240(1+40\cdot10001\cdot71^{17}\cdot201).
+\]
+\end{theorem}
+Only the existence of such a parsing is required. The next three sections prove this estimate using a finite rational calculation.
+
+\newpage
+\section{A finite repetition lemma}
+
+\begin{lemma}\label{lem:poly}
+Suppose the observed word is tiled up to the end cuts by $U$ and $UZ$, with $U,Z$ nonempty and $Z$ having period at most $|U|$. Assume a whole aligned $UZ$ is visible and the segment length is at least $12y$, $y=|U|+|Z|$. Then $y\le200M$.
+\end{lemma}
+\begin{proof}
+Assume $y>200M$, normalize lengths and dates by $y$, and put $\eta=1/200$, $x=|U|/y$. Split the tiles into tokens $U,Z$, now of lengths $x,1-x$. There is no $ZZ$. The first token may be partial, with visible length $r$. By \eqref{eq:path} and \eqref{eq:period} we require
+\[
+    L-pj\le\eta\quad\text{on any repetition},\qquad
+    g\le\eta+pt+(1+p)x\quad\text{on each visible }Z\text{ at }t .
+\]
+These quantities are all in normalized units.
+
+First $x\ge1/6$. We have $r\le\eta+(1+p)x$ for either first token. Let $t$ be the start of the first whole $Z$ after that token, available since a complete $UZ$ is visible. The intervening run of $U$'s has period $x$, so $t-r\le\eta+pr+(1+p)x$. Thus $t\le4.16x+2.6\eta$. Applying the second inequality to the full $Z$ gives $1\le5.096x+2.56\eta$, impossible for $x<1/6$.
+
+Read the first twelve tokens through the end of the twelfth, possible by the length assumption. For a token string $E_0,\ldots,E_{11}$ without $ZZ$ let $s_i$ be the length of its $i$th token. Define
+\[
+ T_0=r-s_0,\quad T_1=r,\quad T_{i+1}=T_i+s_i,\quad
+                P_0=0,\quad P_i=T_i\ (i>0).
+\]
+On the rectangle $1/6\le x\le1$, $0\le r\le1$ impose $r\le s_0$ and these half-plane constraints.
+\begin{itemize}
+ \item At every $Z$, impose $T_{i+1}-P_i\le\eta+pP_i+(1+p)x$.
+ \item For each $i<j$ with $E_i=E_j$, let $h$ be the longest common token prefix within the twelve tokens. Impose
+ \[
+                  T_{i+h}-P_i\le\eta+p(T_j+P_i-T_i).
+ \]
+ The second copy is advanced by the portion clipped from the first. Thus even at $i=0$ both pieces compared lie inside the observed word.
+\end{itemize}
+The \code{return_paths}{rational polygon checker} enumerates all 377 token strings, clipping by each closed half-plane and keeping boundary points and degenerate segments. All 377 polygons are empty. This finite calculation proves the lemma.
+\end{proof}
+
+\newpage
+\section{Reaching a large tile through successive codings}
+
+Write $y_i$ for the longer length at level $i$. The lengths strictly increase. A whole long tile at the final level ensures a complete long tile at every earlier level, since each new longer type contains both previous types.
+
+\subsection{One change of scale}
+We first show
+\begin{equation}
+                      y_i\le20(M+y_{i-1}).                    \label{eq:onestep}
+\end{equation}
+Put $w=y_{i-1}$, $C=AB^a$, $F=AB^b$ and $x=|C|$. Before the start $t$ of the first complete $C$ or $F$ there is at most a partial $A$ of length at most $w$ and a stretch of period $|B|\le w$. Thus $t\le M+4w$ by \eqref{eq:period}. The next complete block begins with $C$, and before the first complete $F$ at $f$ there is a power of $C$. Using \eqref{eq:period} three times gives
+\begin{align*}
+          x&\le w+M+p(t+w)+(1+p)w,\\
+          f&\le t+M+pt+(1+p)x,\\
+        y_i&\le w+M+p(f+w)+(1+p)w .
+\end{align*}
+Substitution with $p=3/5$ proves \eqref{eq:onestep}.
+
+\subsection{What remains when the finite lemma fails to apply}
+First assume the observed length is at least $12y$. Set $H=M+y_0$ and let $l$ be the last level with $y_l\le200H$, including level zero. If $l$ is final we are done. At each later step $U=C$, $Z=B^{b-a}$, so Lemma~\ref{lem:poly} forces $|B|>|C|$. Thus $a=0$ and the strictly shorter old word $A$ persists. After possibly relabeling at level $l$, the pairs are
+\[
+                 (A,B_i),\qquad B_{i+1}=A B_i^{d_i},\qquad d_i\ge1.
+\]
+Here $d_i$ refers to the step from $i$ to $i+1$. Write $x=|A|$, $s_i=|B_i|=y_i$, $J=M+y_l$. If the initial cut lies in a $B_i$ tile, let $r_i$ be its visible suffix length, otherwise set $r_i=0$. At a boundary take the tile to its right. Then $r_i$ is nondecreasing since each $B_i$ belongs to a $B_{i+1}$ ending no earlier.
+
+We claim that
+\begin{equation}
+                s_i\le40(J+r_i),\qquad r_{i+1}\le70(J+r_i).  \label{eq:scales}
+\end{equation}
+The first complete $B_i$ starts at $t_i\le3(J+r_i)$ by \eqref{eq:period} on the intervening $A$-run, allowing an initial partial $A$. It may also start at zero. Write $B_i=A^g B_l$ or $B_i=A^g B_k^d$ with $d\ge2$, using the last exponent at least two if present. Its initial power has $gx\le3J+t_i$.
+
+\newpage
+\section{Bounding changes at the initial cut}
+
+In the case $d\ge2$, \eqref{eq:period} gives
+\[
+ d s_k\le M+p(t_i+gx)+(1+p)s_k
+              \le M+p(t_i+gx)+(4/5)d s_k,
+\]
+so $d s_k\le14J+6t_i$. This proves the first inequality in \eqref{eq:scales}. An initial suffix of $A B_i^{d_i}$ has at most $x$ sites in $A$ followed by a piece of period $s_i$. Its length is at most $M+(1+p)(x+s_i)$, giving the second.
+
+Call a step an extension when $r_{i+1}>r_i$ and large when also $r_i\ge10000J$. At a large extension put $r=r_i$, $s=s_i$. The suffix of $B_i$ is followed within its parent by a whole $B_i$. Matching the suffix one copy later gives $r\le M+ps$. If two whole copies followed we would have $s\le M+p(r+s)$, impossible since $p+p^2<1$ and $s\ge10000J$. Hence
+\[
+                  r_{i+1}=r+s,\qquad d_i\ge2 .
+\]
+Every $B_i$ begins with an $A$-power of length $h_i=(i-l)x$. Using \eqref{eq:period} at the next copy yields
+\[
+ h_i\le M+pr+(1+p)x,\qquad 0\le h_i/r\le0.6003,\qquad r/s\le0.6001.
+\]
+
+For consecutive large extensions $i<j$, no extension intervenes, hence $r_j=r+s$. The initial word begins with the suffix of length $r$, then $B_i$, then $B_j$. The latter begins with $A^{j-i}B_i^{d_i}$. Put $u=(j-i)x$. The $B_i$ copies at $r$ and $r+s+u$ agree for at least $s+h_i$ bits, since both continuations begin with at least $h_i$ bits of the same $A$-power. Thus $s+h_i\le M+p(r+s+u)$ and $h_j=h_i+u$. Write $R=r/s$, $q=h_i/r$. Then
+\[
+ (1+R)(h_j/r_j-h_i/r_i)=u/s-q
+  \ge 1/p-1-p+(p-R)(1-q/p)-M/(ps).
+\]
+Here $1/p-1-p=1/15$, the product is at least $-0.0003$, and $M/(ps)\le1/6000$. Division by $1+R\le1.6001$ gives a gain greater than $1/25$. Seventeen large extensions would exceed the entire available range.
+
+There is at most one crossing of $10000J$ from below, since $r_l\le J$ and $r_i$ is nondecreasing. Equation \eqref{eq:scales} gives the final bound $J+r_i\le10001\cdot71^{17}J$. Thus $y\le40\cdot10001\cdot71^{17}\cdot201H$ in the long case.
+
+For any observed length $L\ge12y_0$ take the last level $j$ with $12y_j\le L$. The long bound applies there, or $y_j=y_0$. If there is a next level, $y\le L<12y_{j+1}$ and \eqref{eq:onestep} finishes the proof. For $L<12y_0$ it is immediate. This proves Theorem~\ref{th:path}.\hfill$\square$
+
+\newpage
+\section{The precise remaining statements}
+
+Both directions admit statements on finite words. None of the preceding bounds forces the structural alternatives below. In particular a theorem about the length of a return block cannot supply its existence.
+
+\target{C}{The remaining circular words}
+For every primitive circular word of length $S$ with $K$ ones and $3^K<2^S<4^K$, let $D=2^S-3^K$ and $m$ be the minimum of $C_U/D$ over its rotations $U$. Test the following conditions.
+\begin{enumerate}
+ \item $m>32$. No sequence of the return choices in Section 2 reaches a singleton.
+ \item For every circular parsing into two nonempty words $A,B$ both used, \eqref{eq:digits} holds with $c=\gcd(D,C_{AB}-C_{BA})$. If each occurs twice or more, $s_A+s_B\le167\lgx m$.
+ \item Every tiling of the form in Proposition~\ref{pr:template} with $s<S$ satisfies $s\le40(\lgx m+13+d)$.
+\end{enumerate}
+Prove that every word passing all three tests has
+\[
+                         D\nmid C_U
+\]
+for at least one rotation $U$. Equivalently, it suffices to show that a word of integral minimum cannot pass all three tests.
+
+\target{E}{Structure in long simple paths}
+For every positive integer $n$ there exists an integer $L\ge1$ such that if the first $L$ departing states from $n$ are distinct, their parity word satisfies at least one of the following two conditions.
+\begin{enumerate}
+ \item An initial segment has the prescribed part and free part of Proposition~\ref{pr:template}, including two further complete tiles, with $s>40(\lgx n+13+d)$.
+ \item An initial segment has a parsing as in Theorem~\ref{th:path}, including a full aligned longer block, with $y>G(\lgx n+13+y_0)$.
+\end{enumerate}
+
+\begin{theorem}
+C and E jointly imply the full Collatz conjecture, using the inputs to Theorem~\ref{th:singleton}. The computational base in Corollary~\ref{cor:millions} is unnecessary.
+\end{theorem}
+\begin{proof}
+An extra primitive positive lap passes all the tests by the preceding results. At every rotation its actual state equals $C_U/D$, contradicting C. Also, if one value is integral then the recurrence and the odd denominator $D$ make every rotation integral. An unbounded positive path never repeats and would have to satisfy one of the two impossible alternatives of E. Finally a bounded path repeats, hence reaches the only remaining cycle. Inserting omitted even steps preserves convergence.
+\end{proof}
+
+\newpage
+\section{A second restriction for larger alphabets}
+
+A pair of similar windows gives a restriction for any number of blocks.
+
+\begin{proposition}\label{pr:rise}
+Partition a primitive extra lap into any number of nonempty blocks. Mark a boundary as rising when the next boundary is higher. Assume there are at least two rising boundaries. Write $z$ for the least boundary state and $z'$ for the next rising boundary state after $z$. Let $a$ be the length of the block from $z$, and $\ell$ the length of the block containing the physical minimum $m$. If $z,z'$ share $h$ future bits and the same $u$ preceding bits with $k$ ones, then
+\[
+                  h+\gamma k\le\lgx m+3\ell/8+3a/5.
+\]
+\end{proposition}
+\begin{proof}
+All intervening boundaries after the first step in the partition are decreasing. Therefore $z<z'\le T^a z\le2^{3a/5}z$. The future agreement makes $2^h$ divide $z'-z$. The common affine formula for the previous $u$ steps gives $2^u(z'-z)=3^k(X'-X)$ for the two earlier states $X,X'$. Hence $3^k$ divides the same difference. Use coprimality and \eqref{eq:minimum} with $s=\ell$.
+\end{proof}
+
+For example, if all blocks have length at most $L$ and all rising blocks start with the same $\lceil99L/100\rceil$ bits, then
+\[
+               L\le (200/3)\lgx m.
+\]
+The decreasing blocks can be arbitrary.
+
+\heading{More than two rising boundaries.}
+Inspect the first $r+1$ rising boundaries starting at $z$, without revisiting one. Let $G$ be the product of the actual end-to-start ratios on the first $r$ rising blocks. Every one of these boundary states is at most $Gz$. If their windows of $u$ past and $h$ future bits take at most $r$ values and each past has at least $k$ ones, two windows agree. The same argument gives
+\[
+                h+\gamma k\le\lgx m+3\ell/8+\lgx G .
+\]
+For example, if $\ell\le L$, $G\le2^{L/4}$ and at most $r$ forward words of length $\lceil3L/4\rceil$ occur at these $r+1$ boundaries, then $L\le8\lgx m$. One can bound $\lgx G$ by summing the homogeneous gains $\gamma k_i-s_i$ and adding the full-lap correction $S-\gamma K$ once.
+
+Alternatively group those $r+1$ starts by the binary and ternary readings of \articlelink{05-first-crossings}{Paper 05} at depths $h,k$. If there are $R$ such pairs, the largest class contains at least $\lceil(r+1)/R\rceil$ distinct integers in $[z,Gz]$ spaced by multiples of $2^h3^k$. Thus
+\[
+       (\lceil(r+1)/R\rceil-1)2^h3^k\le m\,2^{3\ell/8}(G-1).
+\]
+This version allows different pasts with the same ternary reading.
+
+\heading{What remains open.}
+C leaves a divisibility problem on the surviving circular words. Parity lifting realizes every finite word on large positive starts. The alternatives in E contradict the proved bounds, so proving E requires control of continued simple paths at one fixed start. This has the logical strength of excluding escape.
+
+\sources{The \src{return-incidence}{weighted incidence note} and its \baselinecheck{atgd_return_incidence}{exact cutoff checker} give the singleton result. The digit and path arguments develop the campaign notes \emph{Independent digits inside a pair of return blocks} and \emph{A finite restriction on escaping words under iterated binary returns}. See the \code{return_paths}{377 polygon certificate} and \code{paper_cases}{additional exact checks}. All results here are paper arguments. Both C and E remain open.}
+\end{document}

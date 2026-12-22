@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\begin{document}
+\paper{04}{Walsh parity probes}{Parity information in pairs of trajectories}
+\abstracttext{We give two sufficient upper bounds on explicit, finite parity averages. In the first, failure would force a nonzero first-order term in the parity bias among pairs with different outcomes. This uses a conditional limit law. In the second, a square of the time average forces a positive contribution from even one failure. This alternative uses only the integer dynamics. Neither upper bound has been proved.}
+
+\section{A finite array and an exact square}
+
+Use $\Tdef$ and $\chi(x)=2(x\bmod2)-1$. The shortcut never skips an odd integer. A positive start \emph{fails} if it never reaches $1$, equivalently if it escapes every finite set or enters a cycle disjoint from $\{1,2\}$. Indeed, a repeated state forces periodicity.
+
+For integers $\ell\ge2$ put $K=2\ell$, $X=2^K$, $B=2^\ell$. Choose $v$ among multiples of $B$ in $[X,2X)$ with probabilities proportional to $1/v$. Conditional on $v$, let $x,x'$ be independent uniform integers in $[v,v+B)$. Use the actual deadline
+\[
+    Y(x)=\ind_{\{T^{5K}x\notin\{1,2\}\}},\qquad
+    D=\ind_{\{Y(x)\ne Y(x')\}}.
+\]
+The tensor is $H(v,i,e)=\ind_{\{Y(v+i)=e\}}$ for $0\le i<B$, $e=0,1$. We contract its columns against parity signs and take inner products over the rows $v$ with the specified weights. Put
+\[
+ q(x)=\chi(x)\chi(Tx),\quad p_v=\EE[Y\mid v],\quad
+ c_v=\EE[qY\mid v],\quad d_v=\EE[\chi Y\mid v].
+\]
+One has $q=+1$ on $0,3\bmod4$ and $-1$ elsewhere.
+
+\begin{proposition}\label{pr:square}
+For every bin the following three identities hold exactly.
+\begin{align*}
+    \EE[D\mid v]&=2p_v(1-p_v),\\
+    \EE[q(x)D\mid v]&=(1-2p_v)c_v,\\
+    -\EE[\chi(x)\chi(x')D\mid v]&=2d_v^2 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Write $D=Y(x)+Y(x')-2Y(x)Y(x')$. Conditional independence and the zero means of $\chi$ and $q$ in each bin give all three equalities.
+\end{proof}
+
+The last quantity is always nonnegative. In particular, cancellation between bins cannot lower this cost. The signed statistic in the middle has no such protection.
+
+\newpage
+\section{The conditional calculation}
+
+For a finite set of dates $A$, let $w_A(x)=\prod_{i\in A}\chi(T^ix)$. These Walsh functions are orthonormal on each bin for $A\subseteq\{0,\ldots,\ell-1\}$. A prescribed parity prefix fixes a single binary residue of the same length. Lifting that residue by one binary digit changes the next iterate by an odd factor, so induction gives the bijection.
+
+We isolate the precise input from the \src{walsh}{conditional parity calculation}, equations (3)--(5) there. Let $d=2-\log_2 3$, $n=2\ell/d$ and $\rho$ be the natural density of failed starts, assumed to exist. Define $P=\rho(1-\rho)$ and
+\[
+   C_A(v)=n^{|A|/2}\EE[w_A(x)(Y(x)-\rho)\mid v].
+\]
+The factor $n^{|A|/2}$ is part of the statistic. For nonempty $A$ the centering term vanishes exactly once $\ell>\max A$.
+
+\heading{Input G.}
+For every two fixed finite date sets $A,B'$ with degrees $r,s$, assume
+\begin{equation}
+ \lim_{\ell\to\infty}\EE_v C_A C_{B'} =
+ P\,\EE\left[H_r(Z)H_s(Z')\,2\Phi(-|Z-Z'|/\sqrt2)\right],     \label{eq:gram}
+\end{equation}
+and $\EE_v C_A\to0$ for each fixed $A$, including the empty set. Here $Z,Z'$ are independent standard normals, $\Phi$ is their distribution function and $H_r$ are the probabilists' Hermite polynomials with generating function $\exp(tz-t^2/2)$. Only degrees zero through two are needed for the scalar test.
+
+\heading{Where G comes from.}
+The cited conditional argument first transports the early parity word while retaining the deadline. In the comparison walk, ignore stops before $N=\lfloor n-K^{2/3}\rfloor$, charging the probability of an early stop as error. Given their sum $S_N$, the first $N$ signs in this model are exchangeable. The product on $r$ dates becomes an average over all $r$-subsets. Its squared norm is $\binom Nr^{-1}$. Multiplication by $n^{r/2}$ gives the Hermite limit by taking the coefficient of $t^r$ in
+\[
+ (1+t/\sqrt N)^{(N+S_N)/2}(1-t/\sqrt N)^{(N-S_N)/2}.
+\]
+The remaining kernel uses a two-start correlation law at the common landing scale. This is where dependence on the same starting bin enters.
+
+The manuscript inputs include clock-preserving comparison for fixed ternary progressions, the one-point arrival law, adjacent-label synchronization and a fixed-label pair law. The latter is discussed in \href{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=n-94f0448673}{\emph{Two starting values and their arrival times}}. We take G explicitly as a hypothesis, including passage from the fixed failure label to the deadline. Orthonormality on the input side alone gives none of these limit statements.
+
+\newpage
+\section{A threshold independent of the failure density}
+
+\begin{proposition}\label{pr:limits}
+Under G,
+\[
+ \EE D\longrightarrow P,\qquad n\EE[q(x)D]\longrightarrow P/\pi,\qquad
+             -n\EE[\chi(x)\chi(x')D]\longrightarrow P/\pi .
+\]
+\end{proposition}
+\begin{proof}
+Set $G_0=(Z-Z')/\sqrt2$ and $k=2\Phi(-|G_0|)$. Then $\EE k=1/2$, since for another independent standard normal $U$ the event $|U|\ge|G_0|$ has probability $1/2$. With $\phi$ the normal density, integration by parts gives
+\[
+ \EE[(G_0^2-1)(1-k)]
+       =4\int_0^\infty z\phi(z)^2\,dz=1/\pi.
+\]
+Conditionally on $G_0$, the means of $H_2(Z)$ and $ZZ'$ are $(G_0^2-1)/2$ and $(1-G_0^2)/2$. Thus \eqref{eq:gram} gives
+\[
+  \EE_v(p_v-\rho)^2\to P/2,\quad
+  n\EE_v[(p_v-\rho)c_v]\to-P/(2\pi),\quad
+  n\EE_v d_v^2\to P/(2\pi).
+\]
+Use $\EE_v(p_v-\rho)\to0$, $n\EE_v c_v\to0$ and Proposition~\ref{pr:square}.
+\end{proof}
+
+\heading{Input D.}
+Assume that if a failure exists then $0<\rho<1$. Given density existence, this follows from the \predecessors. Take an odd step from a failing odd state and strip powers of two. The resulting odd target is prime to three. All its predecessors fail, whereas all predecessors of $1$ succeed. Each set has positive lower density.
+
+\target{W}{A strict upper bound, conditional on G and D}
+Set the ratio to zero if its denominator vanishes. Prove
+\[
+   \liminf_{\ell\to\infty}\ell\,
+                   \frac{\EE[q(x)D]}{\EE D}<\frac{2-\log_2 3}{2\pi}.
+\]
+Equivalently for purposes of sufficiency, the numerator can be replaced by $2\EE_v d_v^2$. An alternative without any ratio is
+\[
+                   \liminf_{\ell\to\infty}\ell\,\EE_v d_v^2=0.
+\]
+
+\begin{theorem}
+Under G and D, each of these three estimates implies full Collatz. The last one is also necessary under G.
+\end{theorem}
+\begin{proof}
+A failure gives $P>0$. By Proposition~\ref{pr:limits} both scaled ratios tend to $d/(2\pi)$ and $\ell\EE_v d_v^2\to dP/(4\pi)>0$. If all starts converge, $P=0$ and the last limit vanishes. The ratio at a vanishing denominator requires separate control.
+\end{proof}
+
+\newpage
+\section{How many independent directions survive?}
+
+Input orthogonality can overstate the amount of information that reaches the output. For instance if $|A|=|B'|$ then \eqref{eq:gram} gives
+\[
+                       \EE_v|C_A-C_{B'}|^2\to0.
+\]
+For each fixed degree it is enough to take one representative. Different degrees behave differently.
+
+\begin{proposition}[Conditional rank bound]
+Assume G and $P>0$. Fix $m\ge1$ and one set of each degree $1,\ldots,m$. Let $C$ be the matrix of their columns $C_A$. There is $\delta_m>0$, independent of $P$, such that
+\[
+ \liminf_{\ell\to\infty}\;
+ \inf_{\rank R<m}\sum_v\PP(v)\sum_{r=1}^m|C(v,r)-R(v,r)|^2
+                 \ \ge\ P\delta_m .
+\]
+\end{proposition}
+\begin{proof}
+The limiting Gram matrix divided by $P$ is positive definite. For $u>0$, $k(u)=2\Phi(-u/\sqrt2)$ has $k''(u)>0$ and
+\[
+                  k(|z|)=\int_0^\infty (u-|z|)_+k''(u)\,du.
+\]
+Each tent is the autocorrelation of the indicator of $[0,u]$. For a nonzero linear combination $h$ of the selected Hermite polynomials and $f=h\phi$, its contribution to the quadratic form is
+\[
+                \int_{\RR}\left|\int_t^{t+u}f(z)\,dz\right|^2 dt>0.
+\]
+Indeed vanishing would make every interval integral zero by continuity, forcing $f(t+u)=f(t)$ for every $t$. Decay would then give $f=0$. This proves positivity. Take $\delta_m$ to be the least eigenvalue after dividing by $P$. A unit vector in the nullspace of $R$ bounds the displayed error below by the least eigenvalue of the weighted Gram matrix of $C$. Entrywise convergence in fixed dimension proves the result.
+\end{proof}
+
+Consequently under G and D it would suffice to find one fixed $m$ and a subsequence with a rank below $m$ and the displayed error tending to zero. This prices shared \emph{linear} information. Arbitrary nonlinear reconstructions require a different lower bound.
+
+\heading{Planted boundary.}
+Label a start by whether it hits $5$ before $1$, assigning zero if it never hits either. This label is invariant on edges leaving states above $5$. It contains the predecessors of $5$ on one side and the predecessors of $85$ on the other, since $85$ goes to $128$ and then halves to $1$. Both sides have positive lower density under the same predecessor input. The fixed-cutoff version of G in the \src{walsh}{underlying note} therefore forces the same positive cost. Any strict improvement must distinguish the true boundary from this artificial one.
+
+\newpage
+\section{An alternative with no transport or density input}
+
+For $N\ge2$ use the true parity word through $2N$ dates and then put the array of $N$ pairs on a circle. Thus indexing wraps only after the actual orbit has been evaluated. For $0\le j<N$ put
+\[
+ a_j(x)=\tfrac12(\chi(T^{2j}x)+\chi(T^{2j+1}x)),\qquad
+ C_N(h)=\sum_{x=1}^N\frac1{x^2N}\sum_{j<N} a_j(x)a_{j+h\bmod N}(x).
+\]
+For $h\ne0\bmod N$ each product averages four genuine degree-two probes. Let $R_N$ be a set of $1\le q_N\le N$ distinct shifts modulo $N$ with $q_N\to\infty$, and set
+\[
+ L_N=\frac1{q_N^2}\sum_{\substack{r,s\in R_N\\r\ne s}} C_N(r-s),
+ \qquad E_N=\sum_{x=1}^N\frac1{x^2}\left(\frac1N\sum_{j<N}a_j(x)\right)^2 .
+\]
+
+\target{T}{Sparse time shifts}
+Prove that some sequence of sets $R_N$ as above has $\liminf_N L_N\le0$.
+
+\begin{theorem}
+T is equivalent to full Collatz, independently of G and D. A failure at $m$ forces $\liminf_N L_N\ge1/(16m^2)$ for every choice of shifts.
+\end{theorem}
+\begin{proof}
+For each $x$, the mean square in $j$ of $q_N^{-1}\sum_{r\in R_N}a_{j+r}(x)$ dominates the square of its mean. Removing the diagonals gives
+\[
+             L_N\ge E_N-C_N(0)/q_N\ge E_N-2/q_N.
+\]
+All starts through $32$ converge by finite iteration. If $m$ fails and $J$ counts odd departures in its first $2N$ steps, then $2^{2N}\le m(97/32)^J<m\,2^{8J/5}$ when $J>0$. Thus the mean of the $a_j$ is $J/N-1\ge1/4-5\log_2 m/(8N)$, also valid if $J=0$. The fixed term at $m$ proves the lower bound.
+
+If all starts converge, each $a_j(x)$ eventually vanishes on the alternating loop. Dominated convergence with weights $x^{-2}$ gives $C_N(0)\to0$. Cauchy--Schwarz bounds $|L_N|$ by $C_N(0)$.
+\end{proof}
+
+\heading{What choosing shifts can achieve.}
+For fixed $q_N$ a uniform random subset gives
+\[
+       \EE_R L_N=(1-1/q_N)\frac{N E_N-C_N(0)}{N-1}\le E_N,
+\]
+since a distinct ordered pair has uniform nonzero difference and $\sum_h C_N(h)=NE_N$. Thus even the optimal choice lies within $2/q_N$ of $E_N$. If the initial measure is uniform on $1,\ldots,2^{2N}$, every off-diagonal mean is zero. Transferring that cancellation to the indicated weights is the unresolved step.
+
+\sources{See the \src{walsh}{Walsh manuscript} for G and its inputs. The \code{paper_cases}{companion checks} verify finite identities for the deadline and the time-shift alternative. Neither supplies an asymptotic upper bound.}
+\end{document}
