@@ -95,3 +95,6 @@ universal,geometry,07,4,4,2,2
 universal,geometry,08,3,5,1,6
 universal,geometry,09,4,4,2,1
 universal,geometry,10,3,5,2,4
+basin,arithmetic,11,2,5,1,8
+basin,dynamics,11,3,5,1,6
+basin,geometry,11,2,5,1,10

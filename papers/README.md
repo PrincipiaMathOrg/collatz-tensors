@@ -1,4 +1,4 @@
-# Ten papers on arithmetic tensors and Collatz
+# Eleven papers on arithmetic tensors and Collatz
 
 **[Comparative review · PDF](00-review.pdf)** · [LaTeX source](00-review.tex) · [Individual ratings as CSV](ratings.csv) · [Repository overview](../README.md)
 
@@ -30,6 +30,7 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | [TeX](08-growing-repetitions.tex) | W p. 21 | The lift bound is equivalent to Collatz. The tests on p. 20 eliminate classes before computing the lift. |
 | 09 | [Inverse histories](09-inverse-histories.pdf) | [TeX](09-inverse-histories.tex) | C p. 5, L p. 12 **or** J p. 18, together with E p. 6 | Each cycle test covers every possible period. E is equivalent to boundedness. The discounted version on p. 13 also suffices with E. |
 | 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), R p. 14, H p. 17 **or** U p. 20 | Closed-path P suffices for cycles. Unrestricted P is equivalent to a uniform logarithmic time bound. Only B uses (ST) on p. 6. H and U require no specified rate. |
+| 11 | [Basin heights and cyclic addition](11-basin-tensors.pdf) | [TeX](11-basin-tensors.tex) | D p. 10 plus any of C p. 10, P p. 16, F p. 18 or T p. 20 | C uses the stated ATG results. P, F and T are independent of them. The denominator-five example on p. 17 defeats an extension to rational inputs. |
 
 ## Where the strongest estimates stop
 
@@ -45,6 +46,8 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 - **01, affine residues.** The original rank ignores changes in the affine offsets. Meeting a smaller positive integer restores the missing order condition. There are true progression certificates, but long initial odd runs obstruct any uniformly bounded menu of clocks.
 - **04, Walsh parity.** The unconditional shift test retains a positive contribution from any failure. Even the optimal set of $q$ shifts gets within $2/q$ of the original squared temporal bias, so tuning the shifts alone cannot remove that bias.
 
+- **11, basin heights.** The two-error estimate for finite abelian codes on pp. 4–10 uses complementary constraints in the ATG boundary argument. The optimized parity test does not distinguish a cycle from the ordinary loop. On pp. 14–16 the pressure of legal inverse histories agrees to all algebraic orders near zero with the prediction from a complete residue system. A cycle forces a strict excess at exponent $3/2$. The missing upper there would also imply logarithmic arrival times at each target on simple paths. Pages 18–21 give two alternatives. One asks for a single empty level per target. The other is equivalent to absence of extra cycles and allows arbitrarily slow simple paths. Pages 22–23 calculate the exact distribution at the transition of the tensor. The [finite checks](../checks/basin_tensors.py) include the derivative identities.
+
 ## How the ranking was made
 
 Three Astra agents each assessed the whole collection from an arithmetic, dynamical or geometric perspective. Their first three rounds cover the [21 December snapshot](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/e1243aa4c16bd7be4cdebb45b9d1bc67a8e45d02), the [first seven papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers), and the [eight-paper collection](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers). The third round includes the extensions to 06 and 07 and the new determinant in 08. The fourth round assesses [all ten papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) for the universal cycle question. The additional collision estimate in the review itself was written after the votes. The agents submitted their scores separately. They use the same model and helped develop or check the mathematics. These correlated judgments measure research priority and carry no probabilistic interpretation.
@@ -55,9 +58,9 @@ Scores in every cell read **promise / barriers / calculation** on scales of 1 to
 - **Barriers** rates the severity of the missing mathematics or inputs. A 5 signals a major unresolved structural obstacle. Lower is better.
 - **Calculation** rates how plausible it is that one calculation or parameter choice could finish the argument. A 5 would require an identified finite decision problem whose positive answer suffices. No reviewer went above 2.
 
-The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include all 96 assessments and all four rounds of individual rankings.
+The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include 96 assessments in four rounds and three follow-up assessments. Each `basin` row gives the rank at which the reviewer inserted 11 in their `universal` order. Every earlier pair retains its relative order. The basin scores were given for the geometric construction before the independent pressure estimate was added.
 
-### Universal cycle assessments of all ten papers
+### Universal cycle assessments of all eleven papers
 
 | Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
 |---:|---:|---|:---:|:---:|:---:|---:|
@@ -70,17 +73,18 @@ The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over th
 | 7 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
 | 8 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
 | 9 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
-| 10 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 10 | 11 | [Basin heights](11-basin-tensors.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 11 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
 
 | Reviewer | Preference from first to last |
 |---|---|
-| Arithmetic | 09 · 10 · 06 · 05 · 07 · 03 · 02 · 08 · 01 · 04 |
-| Dynamics | 09 · 07 · 10 · 05 · 06 · 08 · 03 · 04 · 01 · 02 |
-| Geometry | 09 · 07 · 06 · 10 · 05 · 08 · 01 · 03 · 04 · 02 |
+| Arithmetic | 09 · 10 · 06 · 05 · 07 · 03 · 02 · 11 · 08 · 01 · 04 |
+| Dynamics | 09 · 07 · 10 · 05 · 06 · 11 · 08 · 03 · 04 · 01 · 02 |
+| Geometry | 09 · 07 · 06 · 10 · 05 · 08 · 01 · 03 · 04 · 11 · 02 |
 
-Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and all three put 08 above 01, resolving both ties.
+Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and two put 11 above 04. All three put 08 above 01. These preferences resolve the three ties.
 
-The direct majority order is **09 · 07 · 10 · 06 · 05 · 08 · 03 · 01 · 04 · 02**. Every earlier item beats each later item. These preferences measure research priorities separately from the three numerical scores. With any strictly positive weights on those three means, only 05 can overtake 09. It does so when the barrier weight is more than twice the promise weight.
+For the first ten papers the direct majority order is **09 · 07 · 10 · 06 · 05 · 08 · 03 · 01 · 04 · 02**. Every earlier item beats each later item in that list. After including 11, a majority prefers 11 to 08, 08 to 03 and 03 to 11. These preferences measure research priorities separately from the three numerical scores. With any strictly positive weights on those three means, only 05 can overtake 09. It does so when the barrier weight is more than twice the promise weight.
 
 ### Earlier assessments of all eight papers
 

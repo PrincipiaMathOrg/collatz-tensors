@@ -1,0 +1,892 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+% Spectral estimates below are conditional on the identified ATG inputs.
+\newcommand{\ATG}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}
+\newcommand{\atg}[3]{\href{\ATG\#L#1-L#2}{#3}}
+\newcommand{\spec}{\mathcal P}
+\newcommand{\ent}{\mathsf h}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Gg}{\mathcal G}
+% The symbol D in the lattice condition is the radix.
+\newcommand{\bits}{\log_2}
+
+\begin{document}
+\paper{11}{Cyclic addition and the height of a basin}{Cyclic addition at low precision and the height of a Collatz basin}
+
+\abstracttext{Two clocks on a cycle basin give a weight that isolates a single integer. We calculate the transition to a tensor of cyclic addition, including its limiting distribution. Complementary constraints extend an argument in \emph{Arithmetic tensor geometry} to finite abelian codes with two errors. One bit of modular precision suffices for integral approximants. Independently, the growth rate of inverse histories to each fixed unit agrees with its averaged prediction to all algebraic orders near zero. An upper bound at $3/2$ would exclude every extra cycle. An equivalent cycle test uses one trit of a weighted finite sum.}
+
+\section{Why use two clocks?}
+
+We use the shortcut map $T$ on positive integers, $\Tdef$. Suppose a positive cycle has period $S$ and $K$ odd departures. Choose a point on it as a reference. From any point of its basin count the time $t$ to the reference and the number $r$ of odd departures on this path. An extra turn around the cycle changes both counters. It leaves $Kt-Sr$ unchanged.
+
+Think of a reading that doubles when a halving step is undone. The reading must also return to its starting value on the cycle. Those requirements determine a multiplier $\theta=2^{S/K}$ for the operation $n\mapsto 3n+1$ at odd $n$. As $\theta>3$, normalizing the reading by the size of its argument gives a penalty close to $q=3/\theta<1$ for each odd step taken on the way to the cycle. A long string of halvings costs nothing.
+
+At an integer $2^jm$ all of the first $j$ steps are halvings. Small changes in the input introduce odd steps. If we raise the normalized reading to a power $P$, the number of ways to choose those steps competes with their penalty. In squared norm, the heuristic sum is $(1+q^{2P})^j-1$. A key issue is whether there are \emph{enough actual returns to the same basin} to see this threshold in the other direction. We construct them.
+
+\heading{The intended contradiction.}
+Use three indices $i,k,l$ in $[0,2^j)$ and perturb $2^jm$ by $i-((k+l)\bmod 2^j)$. The high entries now occupy the graph of addition. Any cheap simultaneous description of the readings would approximate this same graph. In the plane, a triangle of side one charges $3j/2$ for the graph. We prove that even a description with unrestricted multiples of two as corrections must pay essentially this price. A saving for every nonordinary multiplier would therefore exclude all extra cycles.
+
+\status{The penalty, return count and lower bound are proved below, with the geometric estimate conditional on the cited ATG inputs. The cheaper arithmetic description is open. The lower bound holds for the ordinary cycle as well. No restriction on a word's shape, number of runs or period enters the argument.}
+
+\section{The scale fixed by a positive cycle}\label{sec:scale}
+
+Every cycle contains at least one odd departure. Multiplying the step ratios gives
+\[
+  2^S=\prod_{x\ {\rm odd\ on\ the\ lap}}(3+1/x)>3^K .
+\]
+Use any fixed reference on the cycle. On its basin put
+\[
+ h(n)=Kt-Sr,\qquad A(n)=2^{h(n)/K},\qquad R(n)=\frac{A(n)}n,
+ \qquad \theta=2^{S/K},\quad q=\frac3\theta .
+\]
+Put $A=R=0$ off the basin. The definition of $h$ agrees for all visits to the reference. The edge relations, including on the zero set, give
+\begin{align}
+ A(2n)&=2A(n), &A(3n+1)&=\theta A(n) \quad(n\text{ odd}),\label{eq:edge}\\
+ R(2n)&=R(n), & R(n)&=q\left(1+\frac1{3n}\right) R(Tn)
+                   \quad(n\text{ odd}). \label{eq:penalty}
+\end{align}
+The second identity of \eqref{eq:edge} also uses $A(2Tn)=2A(Tn)$. A positive integer coprime to three will be called a unit. Units map to units. Every odd step lands on a unit, so every cycle consists of units.
+
+\begin{lemma}\label{lem:mx}
+The function $R$ is bounded and attains a positive maximum on units. We can choose a maximizing unit $m>1$ so large that
+\[
+                     q\left(1+\frac{1}{6(m-1)}\right)<1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix a cutoff above the reference and above $1/(\theta-3)$. For every supported input, follow its orbit to the first state below this cutoff. All earlier factors in \eqref{eq:penalty} are at most one. This bounds $R$ by a maximum on a finite set and preserves the unit condition for inputs that are units. Multiply a maximizing unit by any power of two.
+\end{proof}
+
+\heading{A distinction needed later.}
+For the ordinary cycle $1,2$ one has $\theta=4$. For any extra cycle its smallest point $a$ is odd, $a>1$, and $\theta\le 3+1/a$. In particular the distinction $\theta<4$ is universal. One can impose a much narrower range by verifying a finite base. We need no such verification for the lower estimate.
+
+\section{A sharp concentration threshold}\label{sec:threshold}
+
+Take $m$ as in Lemma~\ref{lem:mx}. Write $d=2^j$, $N=md$ and
+\[
+                    u_j(t)=\frac{R(N+t)}{R(m)}\qquad (|t|<d).
+\]
+In particular $u_j(0)=1$. All sums below are over integers.
+
+\begin{theorem}\label{thm:peak}
+For any sequence $L_j>0$ and any fixed $0<\eta\le 1$, the following are equivalent as $j\to\infty$:
+\[
+ \sum_{0<|t|<d} u_j(t)^{L_j}=o(1),
+ \qquad \sum_{0<t<\eta d} u_j(t)^{L_j}=o(1),
+ \qquad j q^{L_j}\longrightarrow0 .
+\]
+\end{theorem}
+\begin{proof}
+Write $L=L_j$. A word of $j$ prescribed parities with odd dates
+$0\le s_1<\cdots<s_b<j$ is realized by exactly one residue class modulo $2^j$. In fact put
+\begin{equation}\label{eq:word}
+ B=\sum_{a=1}^b 2^{s_a}3^{b-a},\qquad
+                  2^jT^j n=3^b n+B .
+\end{equation}
+The congruence $3^b n+B\equiv0\bmod 2^j$ has one class. Reduction modulo two forces the first parity. Undoing the first step in the formula then gives the congruence for the remaining word. This proves both existence and necessity.
+
+For $t\ne0$ the word of $N+t$ contains an odd step since the only multiple of $d$ here is $N$. Its endpoint is a unit. Each word occurs at most twice in the interval. At time $i\le j$ the state is at least $2^{j-i}(m-1)$, by the bound $Tn\ge n/2$. Using \eqref{eq:penalty} with $c=1/(3(m-1))$ gives
+\begin{equation}\label{eq:prod}
+ \sum_{0<|t|<d} u_j(t)^L
+ \le 2\left(\prod_{v=1}^j
+       \big[1+\{q(1+c2^{-v})\}^L\big]-1\right).
+\end{equation}
+For $L\ge1$ the chord on $0\le z\le1/2$ gives
+$(1+cz)^L\le1+2z((1+c/2)^L-1)$. The natural logarithm of the product in \eqref{eq:prod} is at most
+\[
+                   jq^L+2[q(1+c/2)]^L.
+\]
+Thus $jq^L\to0$, which forces $L\to\infty$, suffices.
+
+For necessity choose fixed positive integers $b,f$ with
+\[
+                 \eta/4 < m(2^f/3^b-1)<\eta/2.
+\]
+They exist by the irrationality of $\log_2 3$ and density of the corresponding rotation modulo one. Put $v=(2^f-3^b)m$, a unit. For each $j$ we construct at least $c_0 j^b$ words, for some $c_0>0$ and all large $j$, with
+\[
+          s_b\le 3j/4,\qquad B\equiv 2^j v\pmod{3^b}.
+\]
+Choose the first $b-1$ dates below $j/2$. After subtracting their contributions, the residue required of $2^{s_b}$ is a unit. The order of two modulo $3^b$ is $2\cdot3^{b-1}$, since $v_3(4^{3^a}-1)=a+1$ by successive cubing. Hence a full residue class of possible last dates works in $[j/2,3j/4]$. This proves the count, also when $b=1$.
+
+Set $t=(2^j v-B)/3^b$. Since $b$ is fixed and $B=O_b(2^{3j/4})$, for large $j$ we have $\eta d/8<t<\eta d/2$. Now
+\[
+                       3^b(N+t)+B=2^j\,2^f m .
+\]
+By \eqref{eq:word} this enforces the word and gives distinct starts. Its endpoint has $R(2^f m)=R(m)$, so \eqref{eq:penalty} yields $u_j(t)\ge q^b$. The shorter sum is at least $c_0(jq^L)^b$. This proves necessity.
+\end{proof}
+
+\begin{corollary}\label{cor:tables}
+With $P=P_j>0$ define, for $0\le i,k,l<d$,
+\begin{align*}
+ M_j(i,k)&=u_j(i-k)^P,\\
+ V_j(i,k,l)&=u_j(i-((k+l)\bmod d))^P,\qquad
+ C_d(i,k,l)=\ind_{i\equiv k+l\bmod d}.
+\end{align*}
+Then
+\begin{align*}
+  \frac{\norm{V_j-C_d}_{\Frob}}{d}
+   = \frac{\norm{M_j-I_d}_{\Frob}}{\sqrt d}
+       &\longrightarrow0\quad\Longleftrightarrow\quad j q^{2P_j}\longrightarrow0,\\
+     \norm{M_j-I_d}_{\rm op}&\longrightarrow0\quad\Longleftrightarrow\quad
+           j q^{P_j}\longrightarrow0 .
+\end{align*}
+\end{corollary}
+\begin{proof}
+A difference $t$ occurs $d-|t|$ times in the matrix, and each matrix column is repeated $d$ times in the tensor. In the lower bound just proved the differences each occur at least $d/2$ times in the matrix. For the operator norm use the row and column sums for the upper bound and test both sides on the constant unit vector for the lower bound. The off-diagonal entries are nonnegative.
+\end{proof}
+
+For a fixed cycle one can choose $P_j$ a multiple of $K$ of order $\log(j+1)$ satisfying either condition. Then the entries are rational. Rationality does not by itself give any prescribed denominator bound.
+
+
+\section{What a correction by large multiples costs}\label{sec:code}
+
+We give a general estimate first. The only special case needed for the basin is the subgroup $i-k-l=0$ in $(\ZZ/d\ZZ)^3$. In the boundary construction of \atg{2000}{2369}{ATG, Section 8}, a tile copies one letter to several sites. A check adds the incident letters and constrains their sum to zero. To test addition, interchange their roles. The tile now uses any two letters to compute the third, and a check copies one letter to the two other ports. This works in the original integer bases even when $d$ is a large power of two.
+
+There is a second choice in the proof. When some norm error is affordable, one can keep exact tiles alongside the proposed approximants. A block of several tiles makes the error small at the price of demanding only one approximation in that block. This lets the norm error approach the full norm of the target.
+
+\subsection{Notation and statement}
+
+Place sites $x_a$ in a Euclidean space $\RR^k$, $k\ge1$, with finite nonempty set of distinct locations $S_0$. Group factors at the same point. Write $\Delta=\Delta(S_0)$ for normalized mean width,
+\[
+ \Delta(U)=\sqrt{2\pi}\,\EE_g \max_{x\in U}g\cdot x,
+                     \qquad g\sim N(0,I_k).
+\]
+Thus $\Delta$ for a pair is its distance, and for a triangle it is half the perimeter. Fix the scalar field $\RR$ or $\mathbb C$. Write $\spec$ for the supremum of ordinary ATG spectral values on the whole $k$-flat at the given locations. We use bits. Products add values for a given functional, local linear maps cannot increase them, and the sum of $M$ tensors costs at most the largest value plus $\Delta\bits M$ on this flat.
+
+Let $\Gg=\prod_a A_a$ with $A_a$ finite abelian groups. Take a subgroup $C\le\Gg$, or a coset of one, and write
+\[
+             Y=\sum_{c\in C}\bigotimes_a e_{c_a},\qquad w=\spec(Y).
+\]
+Here $e_v$ is the standard coordinate vector with index $v$. Write $J_t(g)=\{a:g\cdot x_a>t\}$ and $\pi_J$ for coordinate projection. By \atg{6991}{7048}{ATG, Theorem A.1}, every ordinary flat functional on $Y$ gives the same value
+\begin{equation}\label{eq:cut}
+ w=\frac{\sqrt{2\pi}}{2}\,\EE_g\int_\RR
+      \bits\frac{|\pi_{J_t(g)} C|\,|\pi_{J_t(g)^c}C|}{|C|}\,dt .
+\end{equation}
+For cyclic addition every nontrivial cut on three sites has rank $d$. Its value on the unit equilateral triangle is $3\bits(d)/2$.
+
+Suppose that for an even integer $D\ge2$ and integers $B\ge0$, $Q\ge1$ we have, entrywise for the lattice conditions,
+\begin{equation}\label{eq:decomp}
+ Y=Z+G+E,\quad D^B Z\ \text{integral},\quad
+ G\in D^Q\ZZ,\quad \epsilon=\norm{E}_{\Frob}/\norm{Y}_{\Frob}<1 .
+\end{equation}
+Define
+\begin{align*}
+ \beta&=\frac{B}{B+Q},&
+ K_G&=\max\{0,\spec(G)-w\},\qquad K_0=0,\\
+ \chi&=\min_{o\in\RR^k}\sum_a \norm{x_a-o}\bits|A_a|-w .
+\end{align*}
+Gathering every index at $o$ gives $0\le K_G\le\chi$. Let $\ent$ be base-two Shannon entropy, with $0\log 0=0$, and put $h_2(v)=\ent(v,1-v)$. Define $L(\epsilon)$ by
+\[
+ L(0)=0,\qquad L(\epsilon)=2 h_2(1/(2a))\,a,
+ \qquad a=\left\lceil\frac{\ln 8}{-\ln\epsilon}\right\rceil
+                 \quad (0<\epsilon<1).
+\]
+
+\begin{theorem}[Two errors on a finite abelian code]\label{thm:mix}
+Subject to the ATG inputs stated below, \eqref{eq:decomp} implies
+\begin{equation}\label{eq:mainmix}
+ \boxed{\displaystyle
+   (1-\beta)\bigl(w-\spec(Z)\bigr)
+       \ \le\ \beta K_G+
+               \Delta\bigl(h_2(\beta)+L(\epsilon)\bigr).}
+\end{equation}
+In particular $L(\epsilon)\le\bits(2 e a)$ for $0<\epsilon<1$, where $e$ denotes the base of the natural logarithm. Thus the loss due to the real error is at most logarithmic in $1/(1-\epsilon)$. There is no height bound on the divisible correction.
+\end{theorem}
+
+\begin{corollary}\label{cor:add}
+For the cyclic addition table on a unit equilateral triangle with $d=2^j$,
+\[
+ \spec(Z)\ge \frac{3j}{2}
+ -\frac{(\sqrt3-3/2)\beta j+
+             (3/2)(h_2(\beta)+L(\epsilon))}{1-\beta} .
+\]
+In particular $\spec(Z)\ge 3j/2-o(j)$ if $B/Q\to0$ and $\log(1/(1-\epsilon))=o(j)$. This includes $B=0$, $Q=1$.
+\end{corollary}
+\begin{proof}
+Use the centroid in the gathering bound and $-\ln\epsilon\ge 1-\epsilon$.
+\end{proof}
+
+\heading{Comparison with a Fourier trace.}
+The \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/research/cyclic-transfer.md}{earlier trace construction} moves several copies to a common diagonal at the expense of modular precision proportional to $j$ per copy. In \eqref{eq:mainmix} the labels stay in their original bases. The inputs from ATG include the boundary lemma that is used to prove its shared-label estimate. Its shared-label estimate alone is not our premise.
+
+\section{A boundary test for a code}\label{sec:flux}
+
+Here are the ATG inputs beyond \eqref{eq:cut} and the ordinary spectral rules. We state the parts used so that the scope of the argument is explicit.
+
+\begin{enumerate}
+\item \atg{1279}{1284}{Theorem 5.8} supplies a modular spectral flat in every positive integer dimension. A uniform bound is a bound at every nonexpansive image of the sites in a complete ordinary spectral space. Such bounds add under contraction of a network on Euclidean points, and a rescaling of all distances by $\lambda>0$ permits a rescaling of the bound by $\lambda$. See \atg{1712}{1729}{the setup to Section 7}.
+\item By \atg{2074}{2109}{Lemma 8.2}, for any finite list of nonzero tensors $U$ and any $\delta>0$, one can attach common auxiliary binary wires $P$ so that $U\otimes P$ has uniform bound $\spec(U)+w(P)+\delta$. Here $w(P)$ is their total Euclidean length.
+\item Use the spherical measure $\sigma$ with $\int\max_{x\in U}g\cdot x\,d\sigma(g)=\Delta(U)$. In \atg{1741}{1758}{Lemma 7.1}, terminals belong to a fixed finite set and have $O(N_0)$ bits in all, with a leg of dimension $d_i$ counted as $r_i=\bits d_i$ bits. Suppose a nonzero tensor of entries $0,\pm1$ has support projecting bijectively onto the words on certain incoming legs $I(g)$ for every generic direction $g$. The sets are constant in the chambers of a fixed finite central hyperplane arrangement. Its boundary flux is
+\[
+                  \int\sum_{i\in I(g)}r_i x_i\cdot g\,d\sigma(g).
+\]
+Any approximant to this tensor has uniform bound at least that flux minus $o(N_0)$ if its two errors are divisible by $D^{\omega(N_0)}$ and bounded entrywise by $D^{-\omega(N_0)}$, respectively. In this notation the exponents divided by $N_0$ tend to $+\infty$. The small error must be cleared by $D^h$ with $\bits(2+h)=o(N_0)$. These are the \atg{1483}{1505}{Theorem 6.1} error hypotheses used here.
+\end{enumerate}
+
+\subsection{Complementary readings}
+
+Translate the code to a subgroup by local permutations. Decompose every group into cyclic prime-power factors. For a cyclic factor $\ZZ/p^a\ZZ$, expose its base-$p$ digits from low to high. Each digit is now a separate port $i$ at the same site, with alphabet size $p_i$ and $r_i=\bits p_i$. Omit trivial alphabets. If all locations coincide or no digits remain the theorem is immediate.
+
+Fix a direction $g$ separating distinct sites. Read the ports in descending order of $g\cdot x_i$, breaking ties by a fixed order that respects low to high within each factor. The restriction that a prefix have all digits zero defines a subgroup $K_t\le\Gg$ for the first $t$ digits, with $K_0=\Gg$ here. Given any possible prefix, the next digit of a word in $C$ is either forced or completely free. Indeed the fiber is a coset of $C\cap K_t$, and the next digit on $K_t$ is a homomorphism onto a prime alphabet. This status is independent of the prefix. Denote the free ports by $I$. Every assignment on $I$ has a unique completion, and every forced digit depends only on earlier free digits. The sum of $r_i$ on $I$ is $\bits|C|$.
+
+Pair each cyclic factor with its character group using the character $\exp(2\pi\mathrm i uv/p^a)$. The dual code $C^\perp$ is its annihilator in the product of the character groups. These characters are used only to describe a finite set. Every check tensor will have integral entries. Pair a primal digit of place $l$ with the dual digit of place $a-1-l$ in the same factor, numbering places from zero. Thus reading the paired ports in reverse order again exposes low digits first.
+
+\begin{lemma}\label{lem:dual}
+For the reverse reading of $C^\perp$, the free ports are exactly $I^c$.
+\end{lemma}
+\begin{proof}
+Let $r$ be the number of ports. The kernel of the first $r-t$ dual digits in reverse order is $K_t^\perp$. On a cyclic factor with $b$ digits exposed on the primal side, the primal kernel is $p^b\ZZ/p^a\ZZ$ and its annihilator consists of multiples of $p^{a-b}$. Also
+\[
+ |C^\perp\cap K_t^\perp|
+       =\frac{|\Gg|}{|C+K_t|}
+       =\frac{|\Gg|\ |C\cap K_t|}{|C|\ |K_t|}.
+\]
+The primal choice count at port $t$ is $m_t=|C\cap K_{t-1}|/|C\cap K_t|$. The displayed formula gives the dual choice count at this port as $p_t/m_t$ by taking the ratio for $t$ and $t-1$. One count is $p_t$ and the other is one.
+\end{proof}
+
+\subsection{A lattice with one coordinate per digit}
+
+Products with auxiliary binary wires are again abelian codes. For now include any such wires in the code, denote its value by $w_*$ and keep the notation $C,I,r$ for the enlarged code, its free ports and the total number of ports, respectively. In $\ZZ^r$ take basis vectors $e_i$ and let $\pi(e_i)=x_i$ by linear extension. Use one tile $C$ at each center $o\in[1,R]^r\cap\ZZ^r$. Its port $i$ lies at $\pi(o+e_i)$. At every $y=o+e_i$ so reached put one colocated check $C^\perp$ with all $r$ ports. Connect port $i$ to the tile $y-e_i$ if present, leaving an external leg otherwise. Divide all positions by $R$. Different lattice centers can have the same physical location.
+
+\begin{lemma}\label{lem:sweep}
+Allow independent signed permutations of the alphabet on every digit at each end of every connection and on all external legs. For each generic direction, every assignment of the external legs in $I^c$ extends uniquely to a word of the entire network. The remaining external legs are its outputs. Each supported external word has coefficient $1$ or $-1$.
+\end{lemma}
+\begin{proof}
+Choose an auxiliary linear form $f$ on $\RR^r$ so that $f(e_i)$ strictly decreases in the chosen digit order, including at ties. Process tile centers in decreasing order of $f(o)$. A tile needs only its free inputs $i\in I$. At $y=o+e_i$ the check's digit $i$ is forced. Its dependence is solely on free check inputs $l\in I^c$ later in the primal order. Each such input either is external or comes from a tile at $o+e_i-e_l$ with strictly larger $f$. Therefore this output of the check can already be computed. The tile now has every input and determines every output. At the end read all remaining check outputs. Computing different digits of a check at different times is legitimate because each uses a function only of the indicated free inputs. This also explains why a tie between colocated digits cannot create a circular dependency. The permutations are bijections on individual digits. The signs multiply along the unique assignment.
+\end{proof}
+
+Take $t$ parallel copies, $N_0=tR^{r-1}$ and $n=tR^r=R N_0$. If $M$ is the number of checks in one box, there are $O(N_0)$ external bits since $M-R^r=O(R^{r-1})$. The incoming bit count is
+\[
+        A_0=t(M-R^r)\bits |C^\perp|,
+\]
+independent of direction. Indeed every check takes $\bits |C^\perp|$ input bits and each tile supplies that many. The ideal boundary tensor has squared Frobenius norm $2^{A_0}$.
+
+\begin{lemma}\label{lem:flux}
+Before moving to a fixed terminal mesh the boundary flux is $N_0w_*$.
+\end{lemma}
+\begin{proof}
+Sum over all incoming check ports, then subtract those supplied by interior tiles. Each check has a fixed total of incoming bits at one location. Its full contribution is linear in $g$ and integrates to zero. For each tile the center term vanishes for the same reason. Up to an integral of a linear form, subtracting the supplied ports gives
+\[
+  -\frac{1}{R}\sum_{i\notin I}r_i\,g\cdot x_i
+     =\frac{1}{R}\sum_{i\in I}r_i\,g\cdot x_i
+          -\frac{1}{R}\sum_i r_i\,g\cdot x_i.
+\]
+For any real threshold away from the projected positions the free bits above it sum to $\bits|\pi_{J_t(g)} C|$ by the prefix count. Pair $g$ with $-g$ and sum the lengths of the gaps between consecutive projected positions. The two free-bit sums weighted by projections then add to
+\[
+       \int_\RR \left(\bits|\pi_{J_t(g)} C|+
+          \bits|\pi_{J_t(g)^c} C|-\bits |C|\right)\,dt .
+\]
+Threshold cuts never split a site. The normalization of $\sigma$ and \eqref{eq:cut} give $w_*/R$ per tile. Multiply by $n$.
+\end{proof}
+
+
+\section{Keeping exact copies in the expansion}\label{sec:expansion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mix}]
+Write $X=Z+G=Y-E$. The tensor $Z$ cannot vanish since the distance from one to any multiple of $D^Q$ is at least one. Suppose the estimate fails and set $\delta_0=w-\spec(Z)>0$. Choose $\beta<u<1$, close enough to $\beta$ that
+\begin{equation}\label{eq:choice}
+         (1-u)\delta_0>u K_G+\Delta(h_2(u)+L(\epsilon)).
+\end{equation}
+Apply the wire test to $Y,Z,G$ (omitting zero terms) with slack $\delta>0$, to be chosen small. Call the probes $P$. Test the binary common label on $S_0$ separately with probes $P_0$ and slack $\delta$. Append $P\otimes P_0^{\otimes2}$ unchanged to every tile in the preceding box. Then $w_*=w+w(P)+2w(P_0)$.
+
+For $0<\epsilon<1$ take $a$ from the theorem and $t=aR^3$. If $\epsilon=0$, put $a=1$ and $t=R^3$. The order is important. All data including $a$, $u$ and the probes are fixed before $R$ grows.
+
+\heading{A norm identity for the contraction.}
+Choose independent uniform signed permutations on the digit ports as in Lemma~\ref{lem:sweep}, using the same random maps in all summands. For any fixed tensors $U_v$ at the vertices and dimensions $d_e$ on the internal edges, write $\mathcal N$ for the contracted tensor after these maps. Then
+\begin{equation}\label{eq:gram}
+            \EE\norm{\mathcal N}_{\Frob}^2
+       =\frac{\prod_v\norm{U_v}_{\Frob}^2}{\prod_{e\ {\rm internal}}d_e}.
+\end{equation}
+In the expansion of the squared norm the two copies share each external index. A mismatch on any internal edge is killed by averaging the signs on one end. Once all indices match, independent permutations give the mean square of an entry at each vertex. Summing over all indices cancels every external dimension and one of the two factors of each internal dimension. This argument also applies when several vertices are grouped into a single tensor, keeping separate permutations on their separate ports. It does not require an order for executing whole checks.
+
+\heading{Throwing away terms with too few approximations.}
+At each center group its $t$ tiles into groups of $a$ copies, retaining the probes. For $0<\epsilon<1$ write
+\[
+     Y^{\otimes a}=E^{\otimes a}+U,\qquad
+                 U=Y^{\otimes a}-E^{\otimes a}.
+\]
+There are $b=n/a$ groups in total. Put $v=\epsilon^a\le1/8$. The two terms have norms at most $v$ and $1+v$ times the ideal group norm, respectively. By \eqref{eq:gram} and the ideal boundary norm, the root mean square Frobenius norm of the sum with fewer than $b/2$ occurrences of $U$ is at most
+\[
+ 2^{A_0/2}\sum_{s<b/2}\binom bs (1+v)^s v^{b-s}
+ \le 2^{A_0/2}\big(2\sqrt{v(1+v)}\big)^b
+ \le 2^{A_0/2}(3/4)^b .
+\]
+Here the triangle inequality is in the space of square integrable arrays. Fix permutations attaining at most this bound for the discarded sum. It is $D^{-\omega(N_0)}$ in maximum norm because $A_0=O(N_0)$ and $b/N_0=R/a$. Its denominator divides $D^{Bn}$ since $E=Y-Z-G$ and every check and probe is integral.
+
+Now expand every remaining $E$ as $Y-X$. In $U=Y^{\otimes a}-(Y-X)^{\otimes a}$ the all-$Y$ term cancels. Thus every term left has $s\ge n/(2a)$ copies of $X$, the others being ideal $Y$. In case $\epsilon=0$ use $Y=X$ throughout, with $s=n$ and zero discarded error. Write $\rho=1/(2a)$ in the first case and $\rho=1$ in the second.
+
+\heading{Testing divisibility on the active copies.}
+Expand the $s$ copies of $X$ into $Z+G$. Discard all terms with $g>us$ occurrences of $G$. Each such term has $D$-exponent at least
+\[
+          gQ-(s-g)B>s\big(uQ-(1-u)B\big)=\Omega(n)
+\]
+since $s\ge\rho n$ and $u>\beta$. Ideal copies have no denominator. All multiplicities are integers. This gives a divisible error of the strength required in the boundary test. The small error was fixed earlier and $\bits(2+Bn)=o(N_0)$. The expansion has never required a real norm estimate for $G$.
+
+\heading{Charging the retained sum.}
+After collecting equal assignments, every summand is specified by a coloring of all tiles as $Y,Z,G$ and an integer coefficient. For fixed counts $s,g$ this coefficient is the same for all placements of the $G$'s among the $s$ active tiles, but it can depend on the positions of the $s$ tiles. We explain how to ensure that the sum for given counts factors over centers.
+
+First record the number of $U$ groups at each center in the retained expansion, then the counts of $Y,Z,G$ there. All the global cutoffs are now fixed. Within each center one sums independently over choices of groups and over all expansions there. Combine identical local colorings, placing each scalar coefficient on one local leg. The number of distinct colorings at that center is at most the multinomial bound $2^{t\ent(p)}$ for its fraction vector $p=(p_Y,p_Z,p_G)$. Thus the number of $U$ groups is an extra count, with no extra local selector. For the case $\epsilon=0$ omit this count.
+
+Use the common-label selector on $S_0$ for the local sum. Its cost at a nonexpansive image is the value of the binary selector times the logarithm of the number of colors being selected, here meaning the number of distinct colorings. The $2t$ copies of $P_0$ factor out. As $\ent(p)\le\bits 3<2$, the selector and these copies together cost at most
+\[
+                 t\big(2w(P_0)+\ent(p)\Delta+2\delta\big).
+\]
+Indeed charge the paired selector test for the required fraction of the $2t$ probe copies and the bare wire bound for the rest. This is an inequality of values, allowing real multiples. The common probes $P$ give the other three tests with slack $t\delta$. Signed permutations on individual legs are invertible and preserve the values. This is the selector argument of \atg{2263}{2328}{ATG, Section 8}.
+
+Sum over centers before rescaling. By concavity of entropy, the bound per tile, now with global fractions $p$, is
+\[
+                w_*-p_Z\delta_0+p_GK_G+\Delta\ent(p)+3\delta .
+\]
+Put $z=s/n$ and $v'=g/s$. Then $z\ge\rho$, $0\le v'\le u$ and
+\[
+       p_Z=z(1-v'),\qquad p_G=zv',\qquad
+              \ent(p)=h_2(z)+z h_2(v').
+\]
+The function $h_2(z)/z$ decreases on $(0,1]$ and is at most $L(\epsilon)$ here. Also
+\[
+    \frac{v'K_G+\Delta\big(L(\epsilon)+h_2(v')\big)}{1-v'}
+\]
+is nondecreasing on $[0,1)$, since $(1-v')h_2'(v')+h_2(v')=-\bits v'$. By \eqref{eq:choice} and $z(1-v')\ge\rho(1-u)>0$, there is a strict uniform saving for $\delta$ small enough. Dividing positions by $R$ gives a uniform bound $N_0(w_*-\xi)$ for some $\xi>0$ on each retained count vector.
+
+\heading{Returning to fixed terminals.}
+The boundary has $O(N_0)$ bits in a bounded region. Move all legs to a fixed sufficiently fine mesh, paying at most $\xi N_0/4$ in wire length and changing flux by at most $\xi N_0/4$, using finiteness of $\sigma$. Keep the same incoming sets from the unrounded chambers. Transport preserves coordinates and both errors. There are at most $(t+1)^{4 R^r}$ count vectors. A fixed spanning tree on the mesh implements a shared selector at bounded cost per bit in every nonexpansive image. Hence summing over all counts costs $O(R^r\log(t+1))=o(N_0)$. This violates the boundary test by Lemma~\ref{lem:flux}. The inequality follows. Finally $h_2(\rho)\le \rho\bits(e/\rho)$ gives the asserted elementary estimate on $L$.
+\end{proof}
+
+
+\begin{corollary}[Vanishing loss for integral approximants]\label{cor:vanish}
+When $\alpha=\bits(1+3\epsilon)<1$, the term $L(\epsilon)$ in \eqref{eq:mainmix} may be replaced by $h_2(\alpha)/(1-\alpha)$. In particular if $B=0$ and $\epsilon\to0$, the shortfall from $w$ is $o(1)$ at fixed locations, even if the alphabets grow.
+\end{corollary}
+\begin{proof}
+Use single copies, and expand $Y=X+E$. For $\alpha<l<1$ the root mean square contribution of terms with more than $ln$ copies of $E$ is at most
+\[
+   2^{A_0/2}\sum_{j>ln}\binom nj\epsilon^j(1+\epsilon)^{n-j}
+   \le 2^{A_0/2}[(1+3\epsilon)2^{-l}]^n
+\]
+by inserting $2^{j-ln}$. This is the norm cutoff of \atg{2210}{2265}{ATG, Section 8}. In the retained sum substitute $E=Y-X$. This leaves at least $(1-l)n$ copies of $X$. The proof above applies with $\rho=1-l$, keeping track of the number of original $E$'s per center. Take $l\downarrow\alpha$.
+\end{proof}
+
+\section{The outstanding arithmetic estimate}\label{sec:open}
+
+Use the equilateral triangle. Given any positive cycle and maximizing unit $m$ as above, choose
+\[
+       P_j=K\left\lceil\frac{\ln(j+1)}{-K\ln q}\right\rceil .
+\]
+By Corollary~\ref{cor:tables}, $\norm{V_j-C_d}_{\Frob}=o(d)$. If
+\[
+       V_j=Z_j+G_j+E_j,\quad Z_j\text{ integral},\quad
+        G_j\in 2\ZZ,\quad \norm{E_j}_{\Frob}=o(d)
+\]
+with the lattice conditions entrywise, then Corollary~\ref{cor:vanish}, applied after adding $C_d-V_j$ to the error, gives
+\begin{equation}\label{eq:lapbound}
+                        \spec(Z_j)\ge \tfrac32j-o(1).
+\end{equation}
+In particular, a fixed additive reduction would suffice. For a fixed relative error strictly below one, an unbounded additive reduction suffices by Corollary~\ref{cor:add}.
+
+\target{C}{A saving at a nonordinary cycle}
+For every positive shortcut cycle with $3<\theta<4$, show that for some reference and maximizing unit as in Lemma~\ref{lem:mx}, some $\delta>0$ and an unbounded sequence of indices $j$, the above $V_j$ admits
+\[
+ \begin{gathered}
+ V_j=Z_j+G_j+E_j,\qquad Z_j\ \text{integral},\qquad
+        G_j\in 2\ZZ\ \text{entrywise},\\
+       \norm{E_j}_{\Frob}/d\longrightarrow0,\qquad
+                    \spec(Z_j)\le\tfrac32j-\delta .
+ \end{gathered}
+\]
+One possible certificate is a sum of $M_j$ local images of products of wires with each product of total bit-weighted length at most $3j/2-\delta-(3/2)\bits M_j$.
+
+\target{D}{An independent condition on simple paths}
+Write $p_n(x)$ for the number of odd departures in the first $n$ shortcut steps from $x$. For every positive $x$ whose iterates are pairwise distinct, prove
+\[
+         \liminf_{n\to\infty} p_n(x)/n < 1/\bits 3 .
+\]
+
+\begin{proposition}
+C excludes all additional positive cycles. D excludes every unbounded orbit. Together they imply the full Collatz conjecture.
+\end{proposition}
+\begin{proof}
+Every additional cycle has $3<\theta<4$ and would violate \eqref{eq:lapbound} along the sequence in C. If an orbit is unbounded all its iterates are distinct. On such a path
+\[
+    \ln(T^n x/x)=p_n(x)\ln 3-n\ln2+
+               \sum_{\substack{0\le i<n\\T^i x\ {\rm odd}}}
+                     \ln\!\left(1+\frac{1}{3T^i x}\right).
+\]
+Distinctness bounds the sum by $(1+\ln n)/3$. The left side is at least $-\ln x$. This contradicts D. A bounded positive orbit repeats, and reinserting the omitted even steps gives the conclusion for the original map.
+\end{proof}
+
+\heading{What would have to change.}
+C and D are conditional on the existence of the objects they rule out. In view of the lower bounds they are equivalent to the two exclusions, taken separately. The estimates narrow what an argument using this tensor has to achieve. They do not provide independent evidence for the missing upper bounds. In particular a hand-placed peak, or the ordinary cycle at $\theta=4$, already forces \eqref{eq:lapbound}. Counting high readings without using the nonordinary multiplier cannot suffice.
+
+
+
+\section{Why a change of the height alone loses information}\label{sec:parity}
+The geometric estimate has a useful diagnostic. At the precision in C, the optimally corrected error of an integral tensor cannot see the cycle.
+
+\begin{proposition}\label{prop:parity}
+For integral $Z$ of format $d^3$ let
+\[
+ p_d(Z)=d^{-2}\#\{(i,k,l):Z(i,k,l)\not\equiv C_d(i,k,l)\bmod 2\}.
+\]
+For the powers in Section~\ref{sec:open},
+\[
+ \left|\min_{G\in (2\ZZ)^{d^3}}d^{-1}\norm{V_j-Z-G}_{\Frob}
+           -\sqrt{p_d(Z)}\right|\le d^{-1}\norm{V_j-C_d}_{\Frob}=o(1)
+\]
+uniformly over $Z$.
+\end{proposition}
+\begin{proof}
+For $C_d$ the minimization is entrywise, with residual zero or one in absolute value. Distance to a fixed subset of a normed space is $1$-Lipschitz.
+\end{proof}
+
+Thus the very same sequence of $Z$'s in C would work for the ordinary cycle. This is a reason to retain the height data \emph{before} passing to the limiting graph. Even the exact real map from the addition graph to the weighted readings is well conditioned at the power used in C.
+
+\begin{proposition}\label{prop:inv}
+Choose the maximizing unit $m\ge4$. At the power in Section~\ref{sec:open}, the matrices $M_j$ have uniformly bounded operator norms and inverse operator norms for all sufficiently large $j$. In particular $\spec(V_j)=3j/2$ exactly.
+\end{proposition}
+\begin{proof}
+In any one row or column the $d$ differences form a complete residue system modulo $d$. With $c$ from \eqref{eq:prod}, set
+\[
+        \lambda_j=\sum_{v=1}^j [q(1+c2^{-v})]^{P_j}\le 1+o(1).
+\]
+The chord estimate proves the inequality since $jq^{P_j}\le j/(j+1)$. If precisely one odd step occurs, at date $s$, then its endpoint is the integer
+\[
+               y=3m+3t/d+2^{s-j}\in(2m,4m).
+\]
+None of the unit endpoints in this fixed finite set can satisfy $R(y)=R(m)$. Otherwise $y/m=2^{(h(y)-h(m))/K}$, a rational number which by prime factorization must be a power of two with integer exponent. There is no such power in $(2,4)$. Hence these ratios $R(y)/R(m)$ are at most some $\kappa<1$. The contribution with one odd step to any absolute row or column sum of $M_j-I_d$ is at most $\kappa^{P_j}\lambda_j$. For $b\ge2$ odd steps use the elementary symmetric sum of the weights, at most $\lambda_j^b/b!$. Thus the operator norm of the difference is at most $e-2+o(1)<1$. This proves the bounds by the geometric series. Applying $M_j$ on the first leg of $C_d$ produces $V_j$, so both tensors have the same value by local invertibility.
+\end{proof}
+
+\heading{An integral control.}
+Increasing $m$ by further doublings permits
+\[
+          (1+1/m)q(1+1/(6(m-1)))<1.
+\]
+For $0<|t|<d$, at least one odd step and \eqref{eq:penalty} imply $A(N+t)<A(N)$. In the matrix $M_j$ replace the entry at $t=i-k$ by $z^{h(N)-h(N+t)}$ on the basin, zero elsewhere. The result is a polynomial matrix with constant coefficient $I_d$. At $z=2$ it is an integral lift of the identity modulo two. It is invertible over the reals by its odd determinant. Applying it to the first leg again has the full cost. At every finite place with $|z|<1$ the matrix and its inverse are both integral. Consequently this particular reading cannot incur a decrease even for a functional monotone under local integral maps at that place.
+
+\section{Exact rank of finite affine readings}\label{sec:affine}
+
+An alternative is to use many affine arguments before amplifying. We determine all constant linear relations among any fixed list of these readings. In particular, one can remove powers of two from the slopes and then merge equal formulas. No further rank reduction is possible on long late intervals of fixed relative width.
+
+\begin{lemma}\label{lem:kill}
+Extend $T$ to rationals of odd denominator by parity of the reduced numerator. Let $u>0$ and $v$ be rationals of odd denominator. On any unbounded sequence of positive integers $n=2^j u+v$ with $j\to\infty$, either
+\begin{enumerate}
+\item $T^t v=0$ after $p$ odd steps among the first $t$ steps. Then $3^p u$ is an integer and $2^{-j}A(n)=\theta^{-p}A(3^p u)$ for $j\ge t$.
+\item $T^t v$ is never zero. Then $2^{-j} A(n)\to0$.
+\end{enumerate}
+If $v\ne0$ in the first case then $v_3(v)=-p$ and for $p=1$ necessarily $v=-2^s/3$ with $s\ge0$.
+\end{lemma}
+\begin{proof}
+The first $j$ parities of $n$ equal those of $v$. In case one $T^t n=2^{j-t}3^p u$ is integral. Its odd denominator can only have been cleared by $3^p$. The exact reading now follows from \eqref{eq:edge}. The last assertion follows from \eqref{eq:word}, since $-3^p v=B$ and the final term of $B$ is the only one prime to three.
+
+For case two let $b$ clear the denominator of $v$. The numbers $bT^i v$ are nonzero integers. In an odd step $|3bT^i v+b|\le(3+b)|bT^i v|$. Thus, writing $p$ for the odd count through $j$ steps, $1\le (3+b)^p b|v|/2^j$, so $p\to\infty$. For all sufficiently large $j$, $T^i n\ge2^{j-i-1}u$ for $0\le i\le j$. The product of the factors $1+1/(3T^i n)$ over odd steps is bounded independently of $j$ by summing the geometric series of reciprocals. Therefore \eqref{eq:penalty} gives $R(n)=O(q^p)$, which suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:net}
+In every class modulo every positive odd integer $D$, the supported positive integers $y$ have $\bits y$ dense modulo every positive integer $P$.
+\end{lemma}
+\begin{proof}
+Write $D=3^u b$ with $\gcd(b,6)=1$. Choose a unit $w$ on the cycle and a positive even multiple $t$ of $P$ satisfying $2^t\equiv1\bmod b$. Put $d=v_3(2^t-1)$. The numbers $2^{tj}w$ have one fixed residue modulo $b$. At every higher trit precision $3^{d+k}$ they fill the class of $w\bmod3^d$, repeatedly, since the order of $2^t$ there is $3^k$ by successive cubing.
+
+Apply a fixed inverse word with exactly $d$ odd inverses, obtained by following the cycle backwards from $w$. Its two operations are $D_0(y)=2y$ and $D_1(y)=(2y-1)/3$ wherever integral. The word applies at every $2^{tj}w$ since the intermediate denominators divide $3^d$. The outputs are positive for large $j$. The final slope $2^a/3^d$ for a word of length $a$ gives every residue at every trit precision, still in a single class modulo $b$.
+
+Any fixed further inverse word retains this property on its admissible subsequence. For an odd inverse with specified result modulo $3^l$, a single input class modulo $3^{l+1}$ suffices. On residues modulo $b$ the two maps are permutations. They generate a transitive semigroup, since $D_1D_0$ and $D_0D_1$ differ by the translation $1/3$ and inverses of permutations are positive powers. Choose an extension reaching the desired class modulo $b$.
+
+Finally repeat $D_1$ in blocks of its order $l_0$ as a permutation modulo $b$ (use $l_0=1$ if $b=1$). For each fixed number $l$ of blocks, arbitrarily large $j$ meet the remaining requirement modulo $3^u$. The resulting $y$ have
+\[
+            \bits y=tj+c_0+l l_0(1-\bits 3)+o_{j\to\infty}(1)
+\]
+for a constant $c_0$ independent of $l$. Irrational rotation gives the conclusion.
+\end{proof}
+
+\begin{theorem}\label{thm:aff}
+For any fixed finite list of distinct pairs $(a_i,b_i)$ with $a_i$ positive odd and $b_i\in\ZZ$, the columns $A(a_i n+b_i)$ are independent over $\mathbb C$ on every sufficiently late interval $X\le n\le (1+\eta)X$ for each fixed $\eta>0$. After division by $X$, a square submatrix has inverse norm bounded in terms of the list, the cycle and $\eta$.
+\end{theorem}
+\begin{proof}
+Order the pairs by increasing $v_3(a_i)$. For a sufficiently large fixed integer $s$, use the test rows
+\[
+ n_i=\frac{2^{j_i}y_i-2^s-3b_i}{3a_i},\qquad
+ y_i\equiv 2^s+3b_i\pmod{3a_i},
+\]
+with $y_i$ supported and $j_i$ a multiple of the order of two modulo $3a_i$. Lemma~\ref{lem:net} gives a finite list of $y_i$'s whose logarithms modulo this order form an arbitrarily fine net. For all sufficiently large $X$ choose $2^{j_i}y_i/(3a_i)$ strictly inside the interval with a fixed proportional margin. Thus $n_i$ lies in the interval, $j_i\to\infty$ and $2^{j_i}/X$ is bounded above and below by positive constants.
+
+The diagonal entry after division by $2^{j_i}$ is $A(y_i)/\theta$ by Lemma~\ref{lem:kill} at shift $-2^s/3$. In another column $k$ the shift equals
+\[
+                  b_k-\frac{(2^s+3b_i)a_k}{3a_i}.
+\]
+If $v_3(a_k)>v_3(a_i)$, this is nonzero for large $s$ and has nonnegative trit valuation. Thus it cannot reach zero. At equal valuations a shift reaching zero would have valuation $-1$ and would require
+\[
+                 (2^s+3b_i)a_k-3a_i b_k=2^v a_i,\qquad v\ge0 .
+\]
+If this persisted for unbounded $s$, division by $2^sa_i$ would make $2^{v-s}$ converge to $a_k/a_i>0$. A positive limit of powers of two with integral exponents must be one of those powers, forcing equality of the odd slopes. Eventually $v=s$ and then $b_k=b_i$, excluded. Choose $s$ once, excluding these possibilities for the whole list. All entries strictly above the diagonal tend to zero after normalization, uniformly over the finite choices. All others are bounded and the diagonal stays bounded below. Expand the determinant and use the adjugate.
+\end{proof}
+
+For a general positive slope $2^r a$ with $a$ odd, take $z=T^r b$ on the signed offset and let $p$ count the odd steps. On the positive tail
+\[
+              A(2^r an+b)=2^r\theta^{-p} A(3^p an+z).
+\]
+Theorem~\ref{thm:aff} proves that the rank is exactly the number of distinct reduced pairs. The conclusion holds for any fixed positive power of $A$ with the corresponding normalization and scalar powers. No bound uniform in the list size is claimed. This uses the same reduction of the low binary positions as the \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/atg/aligned-network.md}{aligned digit network}.
+
+
+\section{An inverse count that keeps the cycle multiplier}\label{sec:ptrit}
+
+We return to the individual inverse histories used in the concentration proof. Keep their lengths and let their number of odd departures grow. This produces an alternative to C that makes no reference to the existence of a counterexample.
+
+\heading{Heuristic.}
+When long gaps cost very little, many different powers of two lift a prescribed residue. Multiplication by two runs through every unit class modulo a power of three. A deviation from uniformity at one precision must be supplied by a deviation at the next. Repeating this observation yields an estimate to every algebraic order at small positive exponents. For the exponent needed in a cycle argument, the cost of long gaps is substantial. One repeated lap would then give more than the complete-residue average.
+
+\subsection{Individual and averaged growth rates}
+
+Fix a positive odd unit $y$. An inverse step with gap $d\ge1$ sends $Y$ to $(2^dY-1)/3$ when integral. Every such preimage is odd and positive, and the forward odd map $U(x)=(3x+1)/2^{v_2(3x+1)}$ recovers $Y$ and the gap. For an inverse history of $r$ steps, let $D_i=d_1+\cdots+d_i$. It is legal precisely when
+\[
+              y\equiv\sum_{i=1}^r 3^{i-1}2^{-D_i}\pmod{3^r}.
+\]
+Indeed reducing successively modulo three forces the successive inverse steps. Allow a multiple of three at the last preimage. For $\tau>0$, define
+\begin{equation}\label{eq:pressure}
+ Z_r(y,\tau)=\sum_{\text{legal histories}}\left(\frac{3^r}{2^{D_r}}\right)^\tau ,
+ \qquad P_y(\tau)=\limsup_{r\to\infty}\frac{\ln Z_r(y,\tau)}r .
+\end{equation}
+Here $Z_0=1$, and logs defining growth rates are natural. Interpreting legality by the congruence defines $Z_r$ on all residues including multiples of three. Averaging gives
+\begin{equation}\label{eq:average}
+  3^{-r}\sum_{y\bmod 3^r} Z_r(y,\tau)=e^{r p(\tau)},\qquad
+  p(\tau)=\ln\frac{3^{\tau-1}}{2^\tau-1},
+\end{equation}
+because each word is admissible in just one class. These are the same trit tests as in the \href{https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/inverse/adaptive-upper.md}{inverse transfer}, here with no extra state multipliers.
+
+\begin{theorem}\label{thm:pressure}
+Uniformly in the positive odd unit $y$, as $\tau\downarrow0$,
+\begin{equation}\label{eq:flat}
+ |P_y(\tau)-p(\tau)|\le
+ \exp\left(-\frac{\ln^2(1/\tau)}{2\ln 3}+O(\ln(1/\tau))\right).
+\end{equation}
+In particular the difference is $o(\tau^A)$ for every fixed $A>0$.
+The function $P_y$ is finite and convex on $(0,\infty)$ and $P_y(\tau)\le0$ for $\tau\ge1$. If $y$ belongs to a cycle with multiplier $\theta$, it also satisfies $P_y(\tau)\ge\tau\ln(3/\theta)$ at every $\tau>0$.
+\end{theorem}
+
+\begin{proof}
+Write $a=2^{-\tau}$. A unit admits two gaps in each block of six consecutive positive integers giving unit predecessors. Indeed $2^dY$ runs through the units modulo nine, and the residues $4,7$ work. This gives the lower bound in
+\begin{equation}\label{eq:squeeze}
+ \ln\frac{2\cdot3^\tau a^6}{1-a^6}\le P_y(\tau)
+          \le \ln\frac{3^\tau a}{1-a},
+\end{equation}
+while retaining all gaps gives the upper bound. Convexity follows from H\"older's inequality on the sums and taking upper limits. For any inverse word ending at $x$ one has $3^r2^{-D_r}\le y/x$. At a fixed $r$ all these $x$ are distinct by deterministic forward iteration. For $\tau>1$ this gives $Z_r(y,\tau)\le y^\tau\sum_{x\ge1} x^{-\tau}$ and the endpoint $\tau=1$ follows by continuity of finite convex functions. Repeating a lap in reverse for $r$ a multiple of $K$ proves the cycle lower bound.
+
+\heading{A measure at the exponential growth rate.}
+Fix $y,\tau$ and write $z_0=\exp(-P_y(\tau))$. Choose a positive sequence $L(r)=e^{o(r)}$ with $L(r+1)/L(r)\to1$ such that
+\[
+                   \sum_{r\ge0} L(r)z_0^r Z_r(y,\tau)=\infty.
+\]
+To construct it, start at $\ln L(0)=0$ and increase $\ln L$ linearly with successive slopes $1/j$, $j=1,2,\ldots$, on intervals with integer endpoints and length at least one. Extend each interval until the sum on its new indices is at least one. Each fixed positive exponential tilt of the critical series diverges by the definition of the upper limit. This proves that each interval can be completed. The slopes tend to zero as required.
+
+For $0<z<z_0$ assign every legal history ending at $x$ the mass
+\[
+               z^r L(r)(3^r2^{-D_r})^\tau a^h
+\]
+at the trit integer $2^h x$, for every $h\ge0$. We count histories with their multiplicities. These additional doublings are the consecutive even inverse steps following the last odd inverse step. The total mass is finite, and diverges as $z\uparrow z_0$. Normalize to mass one and take a subsequential limit $\mu$ on every residue cylinder of the trit integers $\ZZ_3$. There are only countably many cylinders and the finite laws are consistent. We need only the probabilities of such sets.
+
+For every cylinder or finite union $B$,
+\begin{equation}\label{eq:mu}
+ \mu(B)=a\mu(B/2)+b\mu((3B+1)/2),\qquad b=a3^\tau z_0 .
+\end{equation}
+Here both sets on the right are affine images in $\ZZ_3$. A positive $h$ gives the first term by removing one doubling. For $h=0$ and $r>0$, remove the last odd inverse edge. Its parent, including $d_r-1$ trailing doublings, is at $(3x+1)/2$. Conversely every such parent in $(3B+1)/2$ permits this extension to $B$. The mass ratio is $a3^\tau z L(r)/L(r-1)$. The bounded-$r$ contributions disappear on normalization, proving \eqref{eq:mu}. In particular, with $\mu_2=\mu(2\bmod 3)$, one has
+\begin{equation}\label{eq:mu2}
+        1-a=b\mu_2,\qquad P_y(\tau)-p(\tau)=\ln(3\mu_2).
+\end{equation}
+By \eqref{eq:squeeze} we have $b\asymp 1-a\asymp\tau$ at small $\tau$ with absolute constants.
+
+\heading{The cancellation between precisions.}
+Write $e(t)=\exp(2\pi\mathrm i t)$, and for $3\nmid j$ put
+\[
+ f_k(j)=\int e(jx/3^k)\,d\mu(x),\qquad
+ D'_k=\max_{3\nmid j,\ 3\nmid j'} |f_k(j)-f_k(j')|\qquad(k\ge1),
+\]
+where the maximum is over pairs of units. In \eqref{eq:mu} the second inverse uses the restriction $2x\equiv1\bmod3$. Expanding that indicator gives
+\begin{equation}\label{eq:fourier}
+ f_k(j)-a f_k(2j)=\frac b3\sum_{l=0}^2
+    e\!\left(-\frac{j+l3^k}{3^{k+1}}\right) f_{k+1}(2(j+l3^k)).
+\end{equation}
+Every argument on the right is a unit, and the three phases sum to zero. Subtracting one common value from the $f_{k+1}$ terms shows that the absolute value is at most $bD'_{k+1}$. Taking the maximum on the left via $|f_k(j)|\le a\max|f_k|+bD'_{k+1}$ gives
+\[
+        \max |f_k|\le bD'_{k+1}/(1-a),\qquad
+        |f_k(j)-f_k(2j)|\le 2bD'_{k+1}.
+\]
+All units form one doubling orbit, so
+\[
+          D'_k\le 2b(2\cdot3^{k-1}-1)D'_{k+1},\qquad D'_k\le2 .
+\]
+Iterate for $2\le k\le H=\lfloor\ln(1/b)/\ln 3\rfloor$. The resulting upper bound on $D'_2$ has natural logarithm at most
+\[
+         \ln 2+(H-1)\ln(4b)+\tfrac12 H(H-1)\ln3
+          =-\frac{\ln^2(1/b)}{2\ln3}+O(\ln(1/b)).
+\]
+Apply the estimate on $\max|f_1|$ and Fourier inversion modulo three to bound $|\mu_2-1/3|$. Equation \eqref{eq:mu2} now proves \eqref{eq:flat}.
+\end{proof}
+
+\subsection{What would suffice at the other end}
+
+\target{P}{An individual inverse history estimate}
+For every odd integer $y>1$ coprime to three, prove
+\[
+                 P_y(3/2)\le \ln\frac{\sqrt3}{2\sqrt2-1}.
+\]
+In fact any upper bound strictly below $(3/2)\ln(33/34)$ suffices.
+
+\begin{proposition}
+P and D together imply the full Collatz conjecture.
+\end{proposition}
+\begin{proof}
+An additional cycle has odd minimum $m\ge11$. For the small base, $3$ reaches $5$ then $8$ and $7,9$ follow the chain $9,14,7,11,17,26,13,20,10,5$. The remaining starts at most ten reduce by halving or already occur here. Thus $\theta\le 3+1/m\le34/11$. By Theorem~\ref{thm:pressure},
+\[
+    P_m(3/2)\ge (3/2)\ln(33/34)>\ln\frac{\sqrt3}{2\sqrt2-1}.
+\]
+The strict numerical comparison follows from $(34/11)^3<30<81-36\sqrt2$. This contradicts P. Apply D as before.
+\end{proof}
+
+\heading{Strength and limitation.}
+The test is stringent. If $P_y(3/2)\le-c<0$, a single history ending at $x$ after $r$ inverse steps obeys
+$3^r2^{-D_r}\le e^{-c r/3}$ for all sufficiently large $r$. On a simple history the same quantity is
+\[
+       \frac yx\prod_{i=0}^{r-1}
+                         \left(1+\frac1{3U^i x}\right)^{-1}
+        \ge \frac yx\exp(-(1+\ln r)/3).
+\]
+Thus a simple path from $x$ to the fixed target $y$ has $O_y(1+\ln x)$ odd steps. P asks for more than exclusion of a single return. Estimate \eqref{eq:flat} holds near zero, on the opposite side of one. Even agreement to every algebraic order and convexity would permit the function $\max\{p(\tau),\tau\ln q\}$, which has the forbidden large value at $3/2$ when $q\ge33/34$. No analytic continuation is assumed.
+
+
+\section{A rational target tests the whole argument}
+
+It is possible for the individual growth rate to have the contact \eqref{eq:flat}, satisfy the bound $P_y(\tau)\le0$ for all $\tau\ge1$, and still violate P. The example retains the entire trit recursion, including histories that leave the cycle.
+
+\begin{proposition}
+Set $y_*=347/5$ and apply the trit test in \eqref{eq:pressure} by inverting five. The conclusions of Theorem~\ref{thm:pressure} hold for $y_*$. Yet
+\[
+ P_{y_*}(3/2)\ \ge\ c_*=\tfrac32\ln(3/2^{27/17})
+                     >\tfrac32\ln(33/34).
+\]
+\end{proposition}
+\begin{proof}
+Use the full rational basin on page 19 of \articlelink{10-paired-bases}{Paper 10}. On numerators the two rules are $x/2$ for even $x$ and $(3x+5)/2$ for odd $x$. The cycle through $347$ has 17 odd departures in 27 steps. Every positive numerator leading to that cycle is at least $171$. This ensures all integral inverse choices $(2^d x-5)/3$ stay positive. Dividing by five recovers precisely our operations and trit criterion. Distinct histories of one length have distinct positive endpoints on the mesh of denominator five. Thus the summability estimate in Theorem~\ref{thm:pressure} acquires at most a factor $5^\tau$, which leaves its exponential rate unchanged. The proof using trit cylinders is identical. Repeating the specified lap gives the lower bound. The strict comparison follows from $2^{27}11^{17}<34^{17}$.
+\end{proof}
+
+\heading{A limitation even for integer tests.}
+For every $r$ divisible by 17, take an odd $1<y_r\le2\cdot3^r+1$ congruent to $y_*$ modulo $3^r$. Such an integer exists by choosing the odd representative and, if it is one, adding $2\cdot3^r$. All history weights at this depth are unchanged. Thus $Z_r(y_r,3/2)\ge e^{r c_*}$. Any proposed bound
+\[
+        Z_r(y,3/2)\le y^\alpha \exp\{r p(3/2)+o(r)\},
+        \qquad \alpha\ge0,
+\]
+uniform over odd integer units $y>1$, needs $\alpha\ge(c_*-p(3/2))/\ln3>0$. The proof of P would have to control a \emph{fixed} positive integer at arbitrarily deep precisions, or else respect this growth in the range of targets.
+
+\heading{A stronger obstruction when the target can move.}
+Take $y_r=2\cdot3^r-1$. All $r$ inverse gaps may equal 1. Indeed the state after $i$ inverse steps is $2^{i+1}3^{r-i}-1$, a positive unit for $i<r$. The final input need only be positive and odd. Thus $Z_r(y_r,3/2)\ge(3/2)^{3r/2}$. This gives the stronger necessary condition
+\[
+          \alpha\ge \frac{(3/2)\ln(3/2)-p(3/2)}{\ln 3}.
+\]
+Here the large contribution comes from a monotone segment. The rational example above keeps the trit address fixed and realizes a genuine return.
+
+\newpage
+\section{A finite test at one cut of any lap}\label{sec:finite}
+
+P controls every large depth. To exclude a cycle one can test just one depth at the right phase. Put
+\[
+ b_i=3i+7+\ind_{\{i\ {\rm odd}\}},\qquad
+ J_k=\prod_{i=1}^k\left(1+\frac1{3b_i}\right),\qquad
+ k(y)=1+\lfloor\log_5 y\rfloor .
+\]
+Here $b_i$ lists the odd units starting at $11$, and $J_k^{1/k}$ decreases. By integration
+$\ln J_k\le\sum_{i=1}^k1/(9i+21)\le\ln(1+3k/7)/9$.
+
+\begin{lemma}\label{lem:budget}
+Every extra cycle has an odd phase $y\ge11$ such that following the cycle backward from $y$ satisfies
+\begin{equation}\label{eq:inversebudget}
+          2^{k(y)D_i}\ \le\ (3^{k(y)}J_{k(y)})^i
+                        \qquad(i\ge1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a primitive lap the $K$ odd phases are distinct units at least eleven. Thus $(\theta/3)^K\le J_K$. At any odd cut $y$ the inverse word gives
+\[
+      (2^S-3^K)y=\sum_{i=1}^K3^{i-1}2^{S-D_i}
+       < 2^S(3/2)^K\le(51/11)^K .
+\]
+Here $D_i\ge i$ and $\theta\le34/11$. The integer $2^S-3^K$ is positive, so $y<5^K$ and $k(y)\le K$. Rotate to a maximum of $D_i-iS/K$ on the periodic list of cuts. All new prefixes satisfy $D_i\le iS/K$. Now $\theta\le3J_K^{1/K}\le3J_{k(y)}^{1/k(y)}$, proving the claim.
+\end{proof}
+
+\target{F}{One empty level per fixed positive integer}
+For every odd unit $y\ge11$, prove there is an $r\ge1$ with no legal unit inverse history of length $r$ from $y$ satisfying \eqref{eq:inversebudget} at every $i\le r$.
+
+The search at a given depth is finite. F and D imply full Collatz by the lemma. Even a single $r$ per $y$ with $Z_r(y,3/2)<J_{k(y)}^{-3r/(2k(y))}$ suffices for F, since one surviving word contributes at least this much. The required saving in the exponent is $O(\ln\ln y/\ln y)$ as $y\to\infty$.
+
+\heading{How far positivity goes.}
+If $2^{D_i}\le\beta^i$ for every prefix and $x_i$ is its inverse endpoint, then
+\[
+ y=\frac{3^i x_i}{2^{D_i}}+\sum_{j=1}^i3^{j-1}2^{-D_j}
+   \ \ge\ (3/\beta)^i x_i+\frac{1-(3/\beta)^i}{\beta-3}
+                 \quad(\beta>3).
+\]
+At $\beta=3+1/y$ this forces $x_i\le y$. Equality requires $2^{D_1}=\beta$, impossible for $y>1$. All the $x_i$ are distinct, because a repetition under the deterministic forward map would give a return to $y$ in this list. Thus the level $(y+1)/2$ is empty for this smaller budget. The estimate stops short of the larger budget in F.
+
+\newpage
+\section{A real derivative at a fixed trit address}\label{sec:digit}
+
+We give a test allowing simple paths of any duration. Keep the trit address of an inverse history fixed and perturb its real endpoint by $u\ge0$. For an odd positive start $x$ write
+\[
+ D_j(x)=\sum_{i<j}v_2(3U^i x+1),\qquad
+ W_j(x)=3^j2^{-D_j(x)},\qquad
+ B_j(x)=\sum_{i<j}\ln\!\left(1+\frac1{3U^i x}\right),
+\]
+so $U^j x=xW_j(x)e^{B_j(x)}$. For a legal inverse word $w$ from $y$ ending at $x$ let $C_w=\sum_{i=1}^j3^{i-1}2^{-D_i}$ in inverse order. Then $y-C_w=xW_j(x)$. Define
+\[
+ \mathcal L_j(u)=\sum_{y>1\ {\rm odd}}\ \sum_{\substack{w\ {\rm legal}\\{\rm at}\ y}}
+        \frac{W_j(x)^{3/2}}{(y+u-C_w)^{3/2}},
+ \qquad
+ M_j^*=\sum_{\substack{x\ {\rm odd}\\ U^j x>1}}
+                  \frac{1}{W_j(x)x^{5/2}}.
+\]
+In the inner sum the history has length $j$, including the empty history at $j=0$. Each eligible source occurs once. Hence $\mathcal L_j(0)\le\sum_{x\ge1}x^{-3/2}$, but its derivative satisfies
+\[
+             -\tfrac23 \mathcal L_j'(0+)=M_j^*.
+\]
+Indeed the summand of $M_j^*$ is $x^{-3/2}e^{B_j(x)}/U^j x$, bounded by $(4/3)^j x^{-3/2}$. For fixed $j$ this justifies the right derivative.
+
+\begin{proposition}\label{prop:der}
+If there is an extra cycle, let $\kappa$ be the largest $\ln(\theta/3)$ over all such cycles. Then $M_j^*\asymp e^{\kappa j}$. Without an extra cycle $M_j^*=O((1+j)^{1/3})$, whether or not all trajectories are bounded.
+\end{proposition}
+\begin{proof}
+Each extra cycle has $0<\ln(\theta/3)\le1/(3m)$ at its minimum $m$. There are only finitely many choices of minimum below any fixed bound, so a largest positive rate exists if any does. One starting point on this cycle gives the lower bound at every $j$, since incomplete laps have bounded length.
+
+For the upper bound split a path into complete laps and $s$ other odd departures. The latter comprise distinct states in the transient part and any remaining partial lap. No ordinary lap is possible here because $1$ is absorbing for $U$. Thus
+\[
+           B_j(x)\le\kappa(j-s)+\tfrac13(1+\ln(1+s))
+                          \le \kappa j+O_\kappa(1)
+\]
+when $\kappa>0$. With no extra cycle, use only the logarithmic term with $s=j$. Sum against $x^{-3/2}$.
+\end{proof}
+
+\heading{A cumulative weight.}
+For $R\ge1$ define
+\[
+ H_R(x)=\sum_{\substack{0\le j<R\\U^j x>1}}\frac1{W_j(x)},\qquad
+      N_R=\sum_{x\ {\rm odd}}\frac{H_R(x)}{x^{5/2}}=\sum_{j<R}M_j^*.
+\]
+If $s$ is the earlier of $R$ and the first hit of one, $H_R(x)=3x(e^{B_s(x)}-1)$. This follows by telescoping since $e^{B_{j+1}(x)}-e^{B_j(x)}=1/(3xW_j(x))$.
+
+\newpage
+\subsection{One trit on a finite interval}
+
+Put $f(t)=\ind_{\{t\equiv1\}}+2\sqrt2\,\ind_{\{t\equiv2\}}$ with residues modulo three. For any integer window $A(R)\to\infty$ set
+\[
+     \Delta_R(A)=\sum_{\substack{t\le A(R)\\t\ {\rm positive\ odd}}}
+            \frac{H_R(t)}{t^{5/2}}\left(f(t)-\frac97\right).
+\]
+
+\target{T}{A one-sided estimate on odd inputs}
+Prove $\Delta_R(A)\le R$ for infinitely many integers $R\ge1$, with $A(R)=R$. Each sum needs at most $R$ odd departures from each of at most $R$ inputs.
+
+\begin{theorem}\label{thm:trit}
+T is equivalent to absence of extra positive cycles. In fact for any such window, $\Delta_R(A)=O(1)$ without extra cycles and $\Delta_R(A)\gg_\kappa e^{\kappa R}$ with one. Consequently T and D imply full Collatz.
+\end{theorem}
+\begin{proof}
+Regroup $M_{j+1}^*$ by $t=Ux$. The predecessors are $x=(2^d t-1)/3$ for $d\ge1$ with $2^dt\equiv1\bmod3$. Since $W_{j+1}(x)=3\cdot2^{-d}W_j(t)$, summing over $j<R$ gives the exact identity
+\[
+ \sum_{t\ {\rm odd}} \frac{H_R(t)}{t^{5/2}}F(t)
+   = N_R+M_R^*-M_0^*,\qquad
+ F(t)=3^{3/2}\!\sum_{\substack{d\ge1\\2^dt\equiv1\ (3)}}
+          \frac{2^{-3d/2}}{(1-2^{-d}/t)^{5/2}}.
+\]
+The weight at $1$ vanishes. For $t\ge33$ the geometric sums for even and odd $d$ yield
+\[
+ F(t)\le c f(t),\qquad c=(66/65)^{5/2}\frac{3\sqrt3}{7},
+ \qquad c\cdot\frac97<1
+\]
+by squaring. All odd $t<33$ reach 1 by direct iteration, so their contributions stay bounded. With an extra cycle, $N_R\asymp_\kappa e^{\kappa R}$ and the estimate in Proposition~\ref{prop:der} gives $H_R(t)/t^{5/2}\ll_\kappa e^{\kappa R}t^{-3/2}$. Dropping the tail above $A(R)$ therefore costs $o(N_R)$. We obtain $c\Delta_R(A)\ge(1-9c/7)N_R-o(N_R)$.
+
+For the converse the next lemma gives $H_R(x)\ll x$ on every path stopped at 1 if no extra cycle exists. Thus $N_R=O(1)$, which suffices.
+\end{proof}
+
+\heading{Heuristic.}
+Equal mass in each trit would give $(1+2\sqrt2)/3<9/7$. The weights $H_R(t)$ already use the future of $t$. Replacing their trit frequencies by ordinary frequencies assumes the crucial cancellation. The additive allowance permits any bounded contribution from short paths.
+
+\newpage
+\subsection{Why a long simple path costs a bounded amount}
+
+\begin{lemma}\label{lem:pack}
+On any finite list of distinct consecutive shortcut states the sum of their reciprocals is bounded by an absolute constant.
+\end{lemma}
+\begin{proof}
+Fix $X\ge2$ and put $h=\lfloor\log_2 X\rfloor$. Count states $x\le X$ on this path, excluding its last $h$ states for the moment. If $J$ is the number of odd departures among the next $h$ steps, iterating the affine identity gives
+\[
+     T^h x \le 3^J\left(2^{-h}x+\tfrac13\sum_{i<h}2^{i-h}\right)<3^{J+1}.
+\]
+The states with $J\le3h/5$ have distinct endpoints, hence number at most $3^{1+3h/5}$. For the others the parity word of length $h$ specifies one class modulo $2^h$ and has at most two representatives in $[1,X]$. Their number is at most
+\[
+  2\sum_{j>3h/5}\binom hj\le 2\cdot 2^{hh_2(3/5)}
+\]
+by weighting the binomial expansion with probabilities $3/5,2/5$, where $h_2$ denotes binary entropy. Both $\frac35\log_2 3$ and $h_2(3/5)$ are below one. Including the omitted states gives $O(X^\xi)$ for some absolute $\xi<1$. Sum the reciprocal bound over dyadic intervals.
+\end{proof}
+
+In the absence of extra cycles the shortcut states before the first visit to 1 are distinct. Indeed a repeat forces periodicity, and the only remaining cycle contains 1, with its other member $2$ immediately preceding 1. In particular $B_s(x)\le\sum_{i<s}1/(3U^i x)=O(1)$ and $H_R(x)=O(x)$ by telescoping. The starts $2^j$ in the ordinary basin take arbitrarily long to reach 1. The bound is independent of this duration.
+
+\heading{A useful refinement of the budget in F.}
+The same count on one primitive lap of minimum $a$ gives
+\[
+  0<S\ln2-K\ln3=\sum_{x\ {\rm odd\ on\ lap}}\ln(1+1/(3x))
+      \ll a^{\xi-1},
+\]
+by starting the dyadic sum at $a$. For an explicit budget the elementary product in Lemma~\ref{lem:budget} has the advantage that its constants are specified.
+
+
+\newpage
+\section{The tensor at the threshold}\label{sec:crit}
+
+Could the transition in Theorem~\ref{thm:peak} itself distinguish the two sorts of cycle? We can calculate the entire limiting distribution in the original window, including starts divisible by three. Choose a maximizing $m\ge4$ as in Lemma~\ref{lem:mx}. For $b\ge1$ retain $b$ precisely if there exists $f_b\in\ZZ$ with
+\[
+                -1< z_b=m(2^{f_b}/3^b-1)<1 .
+\]
+There is at most one such $f_b$, since $(m+1)/(m-1)<2$. It is positive. Each $z_b$ has reduced denominator $3^b$, as $m$ is a unit. In particular these points are distinct. For supported $n$ let $\iota(n)=-r\bmod K$ with the same reference as in Section~\ref{sec:scale}.
+
+\begin{theorem}\label{thm:critical}
+Suppose $s=s_j>0$ and $jq^s\to L\in[0,\infty)$. With $N=md$ and $d=2^j$ the following convergence is weak convergence of finite measures on $[-1,1]\times\ZZ/K\ZZ$. Omit zero weights and sum on the right over the retained indices only.
+\[
+ \sum_{0<|t|<d}u_j(t)^s\,\delta_{(t/d,\iota(N+t))}
+  \ \longrightarrow\
+  \sum_{b\ {\rm retained}}\frac{L^b}{2\cdot3^{b-1} b!}
+            \,\delta_{(z_b,\iota(m)-b)}.
+\]
+For $0<c<1$ the limiting mass in $[z_b-2^{-cj},z_b)$ at the indicated phase is $(1-c)^b$ times the displayed atom. The corresponding right interval has mass tending to zero.
+\end{theorem}
+
+\heading{A consequence for the actual approximation error.}
+Take $s=2P_j$ so that $jq^{2P_j}\to L$. Corollary~\ref{cor:tables} and the continuous test function $1-|z|$ give
+\[
+   \lim_{j\to\infty}\frac{\norm{V_j-C_d}_{\Frob}^2}{d^2}
+       =\sum_{b\ {\rm retained}}(1-|z_b|)
+                     \frac{L^b}{2\cdot3^{b-1} b!}.
+\]
+For the matrix use $s=P_j$ instead. If $jq^{P_j}\to1$, every absolute row or column sum of $M_j-I_d$ is bounded in the limit by
+$\tfrac32(e^{1/3}-1-1/3)<1/10$, since $b=1$ is absent. Indeed $m/3>1$. The same bound holds for $\limsup jq^{P_j}\le1$ by passing to subsequences.
+
+\heading{Interpretation.}
+After the rescaling $jq^s\to L$, all dependence of this real profile on the cycle enters through the choice of the maximizing integer. The finite phase coordinate remembers the odd count modulo $K$. The limiting weights supply no sign test for $3<\theta<4$.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:critical}]
+Let $b$ count odd dates in the first $j$ steps. Put $\rho=q(1+1/(6(m-1)))<1$. The sum of the individual date weights in \eqref{eq:prod} is at most $\lambda_j=jq^s+2\rho^s$ for all large $j$. Thus all terms with $b$ odd dates together have mass at most $2\lambda_j^b/b!$. This controls the tail uniformly and deals with $L=0$. Now fix $b\ge1$ and $L>0$, so $s=O(\ln j)$.
+
+If the last date $s_b$ is among the last $\lceil\sqrt j\rceil$ positions, the mass is negligible. In fact the date weights of this final segment sum to at most $\lceil\sqrt j\rceil q^s+2\rho^s=o(1)$ by the same chord bound. Multiply by at most $2\lambda_j^{b-1}/(b-1)!$ to account for all the other dates.
+
+For the remaining dates write $y=T^j(N+t)$. Formula \eqref{eq:word} yields
+\[
+       t/d=y/3^b-m-B/(3^b d),\qquad
+       B/(3^b d)\asymp_b 2^{s_b-j}.
+\]
+Here $y$ belongs to a fixed finite set of units. The accumulated factor from the $1/(3n)$ corrections in \eqref{eq:penalty}, even to power $s$, is $1+o(1)$ uniformly, because its logarithm is $O_m(s2^{-\sqrt j})$. Unless $R(y)=R(m)$ a uniform factor $\rho_b^s$ with $\rho_b<1$ kills the contribution after summing $O_b(j^b)$ terms of size at most $O(q^{bs}\rho_b^s)$.
+
+Equality implies $y/m=2^{(h(y)-h(m))/K}$ is rational and hence an integral power of two. As $y$ is a unit, $y/3^b-m$ cannot be an endpoint of $[-1,1]$. Thus only a retained $b$ with $y=2^{f_b}m$ contributes in the limit. The phase follows by counting odd departures.
+
+For this $y$ a sorted list of dates gives a start exactly when $B\equiv 2^jy\bmod 3^b$. Indeed the offset given above is then integral and in range for large $j$, and the word is forced. Given the earlier $b-1$ dates the last date must occupy one residue class modulo $2\cdot3^{b-1}$, by the order calculation in Theorem~\ref{thm:peak}. Up to any cutoff $s_b<aj+O(1)$, $0<a\le1$, the count before omitting the last segment is
+\[
+                \frac{(aj)^b}{2\cdot3^{b-1}b!}+O_b(j^{b-1})
+\]
+for a fixed bounded rounding error. The omitted segment costs $o(j^b)$ lists. Each surviving term has weight $q^{bs}(1+o(1))$. Take $a=1$ for the atom. Its displacement is strictly to the left and comparable to $2^{s_b-j}$. Taking $a=1-c$ between two bounded roundings gives the shrinking interval formula. Other fixed $b$ have distinct limits and the uniform tail finishes the proof.
+\end{proof}
+
+\sources{The geometric inputs and the comparison method are from OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}, in particular Sections 5--8 and Appendix A. The linked line ranges refer to its pinned source. The complementary check construction, the expansion retaining exact tiles and their application to the weighted basin are paper arguments here. The bound for a general code with two errors is not invoked as a theorem from that manuscript. The \code{basin_tensors}{finite checks} test the ordinary loop, complementary digit choices and two evaluations of the inverse sum, the small initial interval and the derivative identities. No Lean verification of these extensions is claimed.}
+\end{document}

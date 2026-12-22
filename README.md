@@ -1,12 +1,12 @@
 # Collatz tensors
 
-Ten arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
+Eleven arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
 
 **22 December 2026 · Open problem.** Both the exclusion of unbounded orbits and the exclusion of additional cycles remain open. The papers distinguish mathematical proofs of reductions, external inputs, finite evidence and unproved estimates. The papers have no Lean certification here.
 
 ## Which argument can reach every cycle?
 
-Three Astra reviewers each assessed [all ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) with this question in mind. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. Boundedness needs its own proof.
+Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor in a follow-up round. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. Boundedness needs its own proof.
 
 Read the [comparative review](papers/00-review.pdf) for the intuition and missing steps in five approaches on pages 2–6. The [individual scores](papers/README.md#how-the-ranking-was-made) and [raw data](papers/ratings.csv) include the earlier reviews, which focused on both types of failure.
 
@@ -21,13 +21,22 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 | 7 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.33 | 4.67 | 1.33 | 15 | Bound the signed average of the rank score on actual odd trajectories. |
 | 8 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 2.67 | 5.00 | 1.00 | 14 | Prove that surviving words with high odd counts have no small initial lift. |
 | 9 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 5.00 | 1.00 | 14 | Cover each dyadic interval by meetings with smaller positive starts. |
-| 10 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
+| 10 | [11 · Basin heights](papers/11-basin-tensors.pdf) | 2.33 | 5.00 | 1.00 | 13 | Control the inverse count for each integer at exponent $3/2$ and prove D for simple paths. |
+| 11 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
 
-Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the two ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
+Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the three ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
 
-### After the three reviewers scored the ten papers
+## What Paper 11 tests
 
-The [review on page 13](papers/00-review.pdf#page=13) gives the intuition and the remaining gaps. The ratings above refer to the linked snapshot.
+[Paper 11](papers/11-basin-tensors.pdf) records time and odd departures on an entire basin. Raising its weight to a power produces the graph of addition. An extension of the ATG boundary argument to finite abelian codes keeps the graph expensive even at one bit of precision. At the chosen accuracy, the proposed arithmetic saving would also work on the ordinary loop.
+
+The [second test on pages 14–17](papers/11-basin-tensors.pdf#page=14) retains the multiplier of a return. For each fixed odd target prime to three, the growth rate of the inverse count agrees to every algebraic order near exponent zero with the rate of the complete-residue average. The needed upper bound is at exponent $3/2$. A rational orbit through $347/5$ shows why that bound requires extra information. The [finite tree criterion](papers/11-basin-tensors.pdf#page=18) needs just one empty level per fixed target.
+
+On [pages 19–21](papers/11-basin-tensors.pdf#page=19) a derivative of the inverse sum gives a test for **all positive cycles**. A signed sum over odd integers up to $R$ uses at most $R$ odd steps per start. It stays bounded if there are no extra cycles and grows exponentially if any extra cycle exists. Proving an upper bound of $R$ infinitely often is the open step **T**. It allows arbitrarily slow simple paths. Escape still requires **D**. See [the short review](papers/00-review.pdf#page=14).
+
+### Additions to the first ten papers
+
+The [review on page 13](papers/00-review.pdf#page=13) gives the intuition and the remaining gaps. The scores of 01–10 refer to the linked snapshot. The follow-up scores of 11 precede its second inverse test.
 
 - [09, pages 16–19](papers/09-inverse-histories.pdf#page=16) stops a random inverse history at its $j$th division by three. At probability $3/4$ the normalized survival probabilities have a finite sum. **J** asks for an exponential rate along a subsequence, or a weaker rate at $5/7$. Either would exclude every extra cycle.
 - [10, pages 15–21](papers/10-paired-bases.pdf#page=15) weights each integer by its worst prefix. Either **H** or **U** would give full Collatz. A complete basin of fractions with denominator five violates the proposed comparison of three classes. The second test uses an interval identity that fails on that basin.

@@ -11,7 +11,7 @@ if __name__ == "__main__":
                  "seven_transfer", "return_paths", "extremal_words",
                  "ordered_cuts", "growing_repetitions", "panel_multipliers",
                  "inverse_histories", "paired_bases", "cycle_controls",
-                 "survival"):
+                 "survival", "basin_tensors"):
         print(f"Running {name}", flush=True)
         subprocess.run([sys.executable, "-E", "-B", f"checks/{name}.py"],
                        cwd=root, check=True)

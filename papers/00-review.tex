@@ -1,12 +1,12 @@
 \documentclass[11pt]{article}
 \usepackage{collatzpaper}
 \begin{document}
-\paper{00}{Comparative review}{Ten tensor constructions for Collatz}
+\paper{00}{Comparative review}{Eleven tensor constructions for Collatz}
 \abstracttext{Which argument could work for every possible positive cycle, regardless of its length or parity pattern? All three reviewers chose inverse histories first. At the least point of any extra cycle the repeated path has an exact total weight. A single upper bound on short intervals of endpoints would contradict it. We explain the intuition, the estimates that hold and the missing steps in this and several other arguments.}
 
 \section{Ranking for the universal cycle question}
 
-Each reviewer assessed \href{\repo/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers}{all ten papers}. Scores run from 1 to 5. Columns show means. Higher promise and calculation scores are better. Higher barriers are worse.
+The three reviewers assessed the \href{\repo/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers}{first ten papers} and inserted 11 in a follow-up. Scores are means on a 1--5 scale. Higher barriers are worse. Higher promise and calculation scores are better.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.16}
@@ -23,7 +23,8 @@ Rank & ID & Construction & Promise & Barriers & Calculation & Points\\
 7 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.33 & 4.67 & 1.33 & 15\\
 8 & 08 & \articlelink{08-growing-repetitions}{Growing repetitions} & 2.67 & 5.00 & 1.00 & 14\\
 9 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 5.00 & 1.00 & 14\\
-10 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.33 & 5.00 & 1.00 & 13\\
+10 & 11 & \articlelink{11-basin-tensors}{Basin heights} & 2.33 & 5.00 & 1.00 & 13\\
+11 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.33 & 5.00 & 1.00 & 13\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -36,7 +37,7 @@ We give equal weight to the three factors and the three reviewers, for a total b
        \sum_{\rm reviewers}(\text{promise}+6-\text{barriers}
                                       +\text{calculation}).
 \]
-A two-to-one preference puts 06 above 05. All three prefer 08 to 01. Page 7 gives the individual assessments. Earlier reviews asked about full Collatz and covered fewer papers. The change in question matters, particularly for 08, which needs a specific form of repetition.
+Two reviewers prefer 06 to 05 and two prefer 11 to 04. All three prefer 08 to 01. Page 7 gives the individual scores. Earlier rounds asked about full Collatz. The distinction matters for 08, which needs a specific form of repetition.
 
 \status{Both open steps remain unresolved. Pages 2--6 begin with informal arguments, then identify their unproved inferences. Each paper gives a complete list of hypotheses for a sufficient route to full Collatz. These are paper arguments without Lean certification.}
 
@@ -189,17 +190,18 @@ Rank & ID & Arithmetic & Dynamics & Geometry & Points\\
 7 & 02 & 3/4/2 & 2/5/1 & 2/5/1 & 15\\
 8 & 08 & 2/5/1 & 3/5/1 & 3/5/1 & 14\\
 9 & 01 & 2/5/1 & 3/5/1 & 3/5/1 & 14\\
-10 & 04 & 2/5/1 & 3/5/1 & 2/5/1 & 13\\
+10 & 11 & 2/5/1 & 3/5/1 & 2/5/1 & 13\\
+11 & 04 & 2/5/1 & 3/5/1 & 2/5/1 & 13\\
 \bottomrule
 \end{tabular}
 
 \smallskip
-\begin{tabular}{@{}l cccccccccc@{}}
+\begin{tabular}{@{}l ccccccccccc@{}}
 \toprule
-&1&2&3&4&5&6&7&8&9&10\\ \midrule
-Arithmetic & 09 & 10 & 06 & 05 & 07 & 03 & 02 & 08 & 01 & 04\\
-Dynamics & 09 & 07 & 10 & 05 & 06 & 08 & 03 & 04 & 01 & 02\\
-Geometry & 09 & 07 & 06 & 10 & 05 & 08 & 01 & 03 & 04 & 02\\
+&1&2&3&4&5&6&7&8&9&10&11\\ \midrule
+Arithmetic & 09 & 10 & 06 & 05 & 07 & 03 & 02 & 11 & 08 & 01 & 04\\
+Dynamics & 09 & 07 & 10 & 05 & 06 & 11 & 08 & 03 & 04 & 01 & 02\\
+Geometry & 09 & 07 & 06 & 10 & 05 & 08 & 01 & 03 & 04 & 11 & 02\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -211,11 +213,11 @@ All three prefer 09. Each gave it 4 for promise and 2 for calculation. It forces
 Arithmetic places 10 second for the exact deficit and the possibility of compressing the positive numerator. Dynamics and geometry put 07 second because it constrains every circular shift and tests actual integer returns. The equal-weight rule favors 06 and 05 over either of those, largely for their lower combined barriers or higher calculation scores.
 
 \heading{Sensitivity.}
-The majority order has every earlier entry beating every later one in
+For the first ten papers a majority prefers every earlier entry to each later one in
 \[
                   09\quad 07\quad 10\quad 06\quad 05\quad 08\quad 03\quad 01\quad 04\quad 02 .
 \]
-This uses the separate orders alone. For the point scores, only 05 can beat 09 under strictly positive weights on the three means. It does so if the weight on barriers exceeds twice the weight on promise. The calculation means of the pair coincide.
+With 11 added, the votes give $11\succ08\succ03\succ11$. The point scores still put 09 first. Only 05 can overtake it with positive weights on all three means, when the weight on barriers exceeds twice that on promise.
 
 Three Astra reviewers used the same underlying model and helped develop or audit these arguments. Their judgments are correlated. The point differences have no interpretation as probabilities of success. Pages 8--10 describe the older constructions in detail. Pages 11--12 preserve the assessments made before the universal cycle review.
 
@@ -392,7 +394,7 @@ A single weight in 06 now supports comparisons at different clocks and from inte
 \heading{External inputs.}
 For the cycle argument in 07, the manuscript names the logarithmic estimate and gives a finite calculation. In other papers, some choices of sufficient conditions require outside results while alternative statements avoid them. The paper-specific bookmarks give the exact scope of each option.
 
-\sources{The \href{\repo/tree/main/papers}{paper index} gives all four rounds, links to the ten manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 96 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
+\sources{The \href{\repo/tree/main/papers}{paper index} gives the four rounds, follow-up votes, links to the eleven manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 99 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
 \newpage
 \section{Three tests developed after the ratings}
 
@@ -410,4 +412,28 @@ Strip the factors of two and reverse $x\mapsto4x+1$ on odd inputs when possible.
 
 \heading{\articlelink{03-digit-addition}{03. How much can a potential learn from digit frequencies?}}
 A continuous leading score using every fixed modulus, the logarithmic mantissa and binary block frequencies by relative position cannot supply \textbf{V}. Tripling permutes suitable periodic patterns. Pulling back these patterns yields fair digits and forces the same leading value on all large inputs. The long rises contradict this value. Pages 10--13 give the proof. The sign of the actual time average in \textbf{S} remains undecided.
+
+\newpage
+\section{What the tests in Paper 11 detect}
+
+\heading{What a height records.}
+Take a cycle of $S$ shortcuts with $K$ odd departures. From a point of its basin, count the steps $t$ and odd departures $r$ to a reference on the cycle. The number $h=Kt-Sr$ is independent of extra laps. Consider $R(n)=2^{h(n)/K}/n$, extended by zero outside this basin. An even step leaves it unchanged. At odd $n$ the ratio to the next reading is $q(1+1/(3n))$, where $q=3/2^{S/K}<1$.
+
+Choose a maximizing unit $m$ and look around $2^jm$. Offsets introduce odd steps. The sum of the squared normalized weights away from this peak, after taking a power $P$, tends to zero exactly when $jq^{2P}\to0$. Pages 22--23 give the exact limit at the threshold.
+
+\heading{What the geometry measures.}
+Set $d=2^j$. At offsets $i-((k+l)\bmod d)$ the peak occupies the addition table. Use addition at each lattice tile and copying at its checks. The forward and reverse readings extend to arbitrary finite abelian codes. Using the cited ATG boundary lemma, a fixed loss below $3j/2$ is impossible on a unit equilateral triangle, even allowing arbitrary even integer corrections to integral approximants and Frobenius error $o(d)$.
+
+\heading{Why the upper is difficult.}
+After optimizing the even correction, the distance to the graph counts entries of the wrong parity. At this precision the test is independent of the cycle. This gives the same obstruction on the ordinary loop. In the follow-up scoring of the basin tensor, arithmetic and geometry gave $2/5/1$, dynamics $3/5/1$. The ratings concern this construction before the inverse growth estimate was added. They leave 09 first.
+
+\heading{What still distinguishes the multiplier.}
+For an odd target $y$ prime to three, sum $(3^r/2^D)^\tau$ over the ways of taking $r$ legal inverse odd steps with total shortcut length $D$. The exponential growth rate $P_y(\tau)$ agrees to all algebraic orders near zero with the rate of the complete residue average
+\[
+               p(\tau)=\ln\frac{3^{\tau-1}}{2^\tau-1}.
+\]
+Each extra cycle would have $P_y(3/2)>p(3/2)$ at its minimum, just from one repeated path. The missing upper is \textbf{P} on page 16. A weaker demand, \textbf{F} on page 18, asks for one empty level of a restricted inverse tree per target. The proof chooses a cut at which every backward prefix of a cycle would survive.
+
+\heading{A finite test allowing arbitrarily slow paths.}
+On pages 19--21, differentiate the inverse sum while holding each trit address fixed. Reindexing the result gives a signed sum over odd $t\le R$ using at most $R$ odd steps per input. This sum stays bounded without extra cycles. Any extra cycle makes it eventually positive with exponential growth. The upper bound in \textbf{T} on page 20, even along a subsequence, would therefore exclude all extra cycles. Each of \textbf{C}, \textbf{P}, \textbf{F} and \textbf{T} still needs the escape estimate \textbf{D} on page 10.
 \end{document}
