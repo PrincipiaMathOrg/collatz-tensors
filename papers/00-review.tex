@@ -6,7 +6,7 @@
 
 \section{Where to look first}
 
-The table ranks the revised papers. Each name links to the paper. The three middle columns are means on a scale of 1 to 5. A larger barrier score is worse. All other scores increase with preference.
+The table ranks the \href{\repo/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers}{papers as reviewed}. Each name links to the paper. The three middle columns are means on a scale of 1 to 5. A larger barrier score is worse. All other scores increase with preference.
 \begin{center}
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}rclrrrc@{}}
@@ -44,14 +44,14 @@ All papers use the shortcut map $\Tdef$ on positive integers. Every bounded traj
 
 The letters refer to the bookmarked open obligations within each paper. Read \emph{or} as a choice of sufficient arguments. A joint requirement is marked by a plus sign. The statements below are reading directions. The papers specify the domains, inequalities and witnesses.
 
-\heading{\articlelink{06-signed-substitutions}{06. Signed path substitutions}\quad G (p.~8) or D (p.~9).}
-On each remaining input, force a decline in the prescribed weight or transfer to a lower-weight trajectory through affine identities. Alternatively, compare odd counts with one cheaper start. For a proof split by failure type, R on p.~9 can replace the cycle part of G.
+\heading{\articlelink{06-signed-substitutions}{06. Signed path substitutions}\quad G (p.~8), D (p.~9) or H (p.~20).}
+On each remaining input, force a decline in the prescribed weight or transfer to a lower-weight trajectory through affine identities. D compares odd counts with one cheaper start. H changes the weight and reduces the domain. For a proof split by failure type, R on p.~9 can replace the cycle part of G.
 
 \heading{\articlelink{05-first-crossings}{05. First crossings}\quad J (p.~12).}
 Exclude infinite sequences of the specified jumps above 32 that meet the exact integer condition. Other choices are S or P (p.~4), A (p.~9), or the two compression upper bounds E+C (p.~7). A bound on large escapes alone would leave the cycle problem.
 
-\heading{\articlelink{07-return-incidence}{07. Weighted returns}\quad C+E (p.~14).}
-Show that some rotation of each surviving primitive circular word fails the required divisibility test. Also force one of the forbidden block patterns along long simple paths from each fixed start. The cycle reduction uses the real logarithmic estimate and finite calculation on pp.~2--4. The separate large computational base on p.~9 is optional.
+\heading{\articlelink{07-return-incidence}{07. Weighted returns}\quad C+E (p.~14) or N (p.~24) with E.}
+Show that some rotation of each surviving primitive circular word fails the required divisibility test. N imposes extra tests at an extremal cut. E must also force a forbidden pattern on long simple paths from each fixed start. The cycle reduction uses the real logarithmic estimate and finite calculation on pp.~2--4. The separate large computational base on p.~9 is optional.
 
 \heading{\articlelink{03-digit-addition}{03. Digit addition}\quad I (p.~2), S or V (p.~4).}
 Construct a trit-to-block injection within the stated budget on some prefix, bound a signed average, or build a nonnegative potential. The single-date option C (p.~7) additionally needs P and D from that paper.
@@ -135,4 +135,7 @@ ID&A&D&G&Points&A&D&G&Points\\ \midrule
 \end{tabular}
 \end{center}
 \noindent The earlier order was 07, 04, 03, 06, 05, 02, 01. The first-round tie favored 05 by two votes to one. The \href{\repo/tree/main/papers}{paper index} gives both rounds of individual preferences, all sources and reproduction instructions.
+
+\heading{Extensions after the review.}
+The scores above preserve both review rounds. Paper 06 now gives one weight that works for the graph and five additional classes, even when two trajectories take different numbers of steps. Paper 07 gives further restrictions by rearranging a least cycle while preserving integrality. Neither argument covers the remaining inputs.
 \end{document}

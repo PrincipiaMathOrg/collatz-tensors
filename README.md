@@ -6,7 +6,7 @@ Seven ways to measure information along a Collatz trajectory. Each has a [standa
 
 ## Three reviews of the seven constructions
 
-Read the [comparative review](papers/00-review.pdf) or go to the [individual scores, LaTeX sources and exact obligations](papers/README.md). Three Astra reviewers independently assessed every construction and then reassessed the extended papers. They all put signed path substitutions first. Its finite graph can produce a lower-weight integer on covered inputs. Transferring failure to that integer is still open.
+Read the [comparative review](papers/00-review.pdf) or go to the [individual scores, LaTeX sources and exact obligations](papers/README.md). Three Astra reviewers independently assessed every construction and then reassessed the extended papers. They all put signed path substitutions first. Its finite graph can produce a lower-weight integer on covered inputs. A general transfer of failure to that integer is still open.
 
 | Rank | Paper | Promise ↑ | Barriers ↓ | Calculation ↑ | Points | One route to full Collatz |
 |---:|---|---:|---:|---:|---:|---|
@@ -19,6 +19,13 @@ Read the [comparative review](papers/00-review.pdf) or go to the [individual sco
 | 7 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.67 | 5.00 | 1.67 | 16 | Bound correlations for a growing set of distinct time shifts. |
 
 Each factor is rated from 1 to 5. The columns show means. Points sum promise, 6 minus barrier severity, and the prospect of completion by one calculation across all three reviewers. The reviewers’ individual orders break the 16-point tie by two votes to one. These judgments guide research priorities. **No construction has a known finish by parameter tuning alone.**
+
+### After the reviews
+
+The scores refer to the [papers as reviewed](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers). Two extensions now give more restrictive sufficient conditions.
+
+- [Paper 06](papers/06-signed-substitutions.pdf), pages 13–20, uses one weight for the original graph and five further classes of trajectories. The comparisons include different step counts and starts partway through a block. **H on page 20** asks for a cheaper comparison on the remaining inputs.
+- [Paper 07](papers/07-return-incidence.pdf), pages 16–24, uses rearrangements that preserve integrality on a cycle of least minimum for its length and odd count. They constrain the order of runs and rule out additional families. **N on page 24** states the remaining cycle problem. It still needs **E on page 14** for unbounded paths.
 
 ## Start with a crossing
 
@@ -57,7 +64,7 @@ python -B checks/examples.py
 python -B verify.py
 ```
 
-The first command shows all seven examples. The second also runs the eight finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
+The first command shows all seven examples. The second also runs the ten finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
 
 | Program | Coverage |
 |---|---|
@@ -68,7 +75,9 @@ The first command shows all seven examples. The second also runs the eight finit
 | [Paper calculations](checks/paper_cases.py) | Rank tables, signed scores, predecessor restrictions, jump bounds and the return count estimates |
 | [Signed transfers](checks/signed_transfer.py) | The original 13 affine maps and their identities over the rationals |
 | [Extended transfers](checks/expanded_transfer.py) | The 34-vertex graph, entrance and paired walks, and a restriction on early mergers |
+| [Joint comparisons](checks/seven_transfer.py) | Five additional classes, different numbers of steps and the starting positions inside groups |
 | [Return paths](checks/return_paths.py) | Exact rational clipping for the 377 cases in the simple-path argument |
+| [Extremal cycles](checks/extremal_words.py) | Ordered shifts, simultaneous rearrangements, congruences and three grouped comparisons |
 
 To rebuild all eight PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 

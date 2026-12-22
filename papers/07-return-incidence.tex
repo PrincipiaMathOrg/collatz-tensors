@@ -4,7 +4,7 @@
 \newcommand{\bits}{\{0,1\}}
 \begin{document}
 \paper{07}{Weighted return incidence}{Weighted returns and repeated blocks}
-\abstracttext{A weighted incidence matrix has two vanishing sums on an integer cycle. Tracking their joint determinant rules out every extra cycle whose successive binary return codings can reach a singleton. We give two further restrictions on arbitrary two-word parsings, including a length bound when both blocks repeat. On a nonrepeating path a separate argument bounds the scale of iterated return blocks. We state the missing structural assertions for cycles and escape separately.}
+\abstracttext{A weighted incidence matrix has two vanishing sums on an integer cycle. Tracking their joint determinant rules out every extra cycle whose successive binary return codings can reach a singleton. We bound the length of two repeated blocks and the scale of iterated returns on a simple path. For an extremal cycle, rearrangements preserving integrality give additional order and divisibility restrictions. The remaining statements for cycles and escape are on pages 14 and 24.}
 
 \section{The two rows forced by a cycle}
 
@@ -504,4 +504,325 @@ This version allows different pasts with the same ternary reading.
 C leaves a divisibility problem on the surviving circular words. Parity lifting realizes every finite word on large positive starts. The alternatives in E contradict the proved bounds, so proving E requires control of continued simple paths at one fixed start. This has the logical strength of excluding escape.
 
 \sources{The \src{return-incidence}{weighted incidence note} and its \baselinecheck{atgd_return_incidence}{exact cutoff checker} give the singleton result. The digit and path arguments develop the campaign notes \emph{Independent digits inside a pair of return blocks} and \emph{A finite restriction on escaping words under iterated binary returns}. See the \code{return_paths}{377 polygon certificate} and \code{paper_cases}{additional exact checks}. All results here are paper arguments. Both C and E remain open.}
+\newpage
+\section{Moving selected bits at an extremal cut}\label{sec:extreme}
+
+The following results were added after the initial comparison in \articlelink{00-review}{Paper 00}. We now use the \emph{least} positive periodic state $m$ among all integer laps with the same $(S,K)$, allowing repetitions. If an extra cycle exists we can first minimize $S$ and then take such an $m$ at the chosen counts. The resulting lap is primitive. Every new integer lap constructed below has the same counts and is therefore extra.
+
+Cut at $m$, so the first bit is $1$ and the last is $0$. For a word $W$ let
+\[
+ \widehat C_W=C_W+2^{s_W}-3^{k_W}.
+\]
+In the coordinate $X+1$ the additive numerator is $\widehat C_W$, since the two branches obey $2(X'+1)=3^e(X+1)+1-e$. For the chosen lap we have two positive sums
+\begin{equation}
+        Dm=\sum_{e_t=1}2^t3^{K-J_t-1},\qquad
+        D(m+1)=\sum_{e_t=0}2^t3^{K-J_t}.
+                                                            \label{eq:twoorigins}
+\end{equation}
+A new word of the same counts with either sum divisible by $D$ gives an integer lap. The denominator of every rotation divides $D$, an odd number. Starting at an integer the first wrong parity would introduce a power of two. This proves the assertion even when the new word repeats.
+
+\begin{theorem}\label{th:atom}
+Select suffixes of zero runs, possibly empty but not all empty, leaving the final run untouched. The sum of $w_t$ over the selected positions cannot be zero modulo $D$. The same conclusion holds for prefixes of one runs leaving the initial run untouched. In particular, for either bit the weights on any nonempty proper collection of its complete runs have nonzero sum.
+\end{theorem}
+\begin{proof}
+Move each selected suffix of zeros one step right across the next one. The individual zeros keep their order, and every selected zero has both $t$ and $J_t$ increased by one. Its contribution to the second sum of \eqref{eq:twoorigins} is multiplied by $2/3$. All other zero contributions are unchanged. A vanishing selected sum modulo $D$ would give a strictly smaller positive periodic state. Similarly each selected prefix of ones can move one step left across the preceding zero. Its contributions to the first sum are halved.
+
+For complete runs, if a forbidden end run is included, take the complement within that bit. Its sum also vanishes by \eqref{eq:rows}.
+\end{proof}
+
+For instance, on a lap with isolated zeros, the zero weights form a minimal zero-sum sequence. This constraint is at an extremal lap. Applying it to an arbitrary periodic point would lose the strict contradiction.
+
+\newpage
+\section{An order restriction for arbitrary parsings}\label{sec:sort}
+
+Call a nonempty marked family of disjoint copies of $W$ \emph{null} if its start weights sum to zero modulo $D$. Any one common permutation of $W$ can then be applied to every marked copy, giving another integer lap. In fact, cut at a boundary and put $z_W=C_W/3^{k_W}$. The change in $D$ times the state at that boundary is $3^K(z_{W'}-z_W)$ times the sum of the start weights using rational representatives. Its residue is zero. The argument also works for independent changes to several disjoint null families.
+
+In any two-word parsing with $\gcd(D,C_{AB}-C_{BA})=1$, both families are null by the matrix on page 5. The following theorem needs only the vanishing itself.
+
+\begin{theorem}\label{th:orders}
+A null family can have at most one internal occurrence of $01$ in its common word. If present, one copy of this pair must straddle the cut at $m$. In particular, for a two-word parsing into mixed words, both null, the only possible form up to naming is
+\begin{equation}
+          A=1^u0^v,\qquad B=0^b\mid 1^c,\qquad u,v,b,c>0,   \label{eq:opposite}
+\end{equation}
+with $m$ at the marked split of one $B$. If the lap is primitive, both $AA$ and $BB$ occur.
+\end{theorem}
+\begin{proof}
+At an internal $01$ whose copies avoid the cut, change all these pairs to $10$. Each change strictly lowers the first sum of \eqref{eq:twoorigins}, contradicting minimality. Only one pair can straddle the cut. If neither word contains $01$, both have all their ones first. Move the last zero of each word to the start of the next. The new starts all have half the old weight modulo $D$. Both new words now have an internal $01$, impossible.
+
+The remaining split word has form $1^a0^b\mid1^c0^d$ with $b,c>0$. If $a>0$, the displayed $0^b$ pieces in all its copies are a null collection of complete zero runs. They omit the zeros of the other word. This contradicts Theorem~\ref{th:atom}. Likewise $d>0$ is excluded by the $1^c$ pieces. This proves \eqref{eq:opposite}.
+
+If $AA$ is absent, join each $A$ to the following $B$. The $AB$ family is null and so are the remaining $B$ blocks, by subtracting a fixed multiple of the $A$ sum. Both have an internal $01$. If $BB$ is absent, use $BA$ and the remaining $A$ blocks. The $BA$ word has an internal $01$ and ends in zeros, violating the same complete-run test. Exact alternation in a primitive lap would use each type only once, impossible for a null start since $D>1$. Here $D=1$ is excluded for $S\ge3$ modulo eight.
+\end{proof}
+
+\newpage
+\section{A numerical restriction on the two opposite orders}\label{sec:params}
+
+Use \eqref{eq:opposite}, with $c$ now a run length. Put
+\[
+              P=(3/2)^u,\quad V=2^v,\qquad
+              Q=(3/2)^c,\quad U=2^b .
+\]
+The following checks require only the lengths once the two start sums are known to vanish.
+
+\begin{theorem}\label{th:window}
+The integers $2^{u+v}-3^u$ and $2^{b+c}-3^c$ are relatively prime. One of the following alternatives holds. In each row the comparison with $(V-1)/(P-1)$ is required only when $v\ge2$.
+\[
+\begin{array}{ccll}
+\toprule
+ &\text{Slopes}&\text{Necessary inequalities}&\text{At the split }B\\\midrule
+ {\rm I}&P>V,\ Q<U&(V-1)/(P-1)<Q/U<V/P&AA\text{ follows}\\
+ {\rm II}&P<V,\ Q>U&V/P<Q/U<(V-1)/(P-1)&AA\text{ precedes}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\subsection{Two positive integers from the sums}
+In this section use $w_t=2^t3^{-J_t}$ as a rational number with times measured from the marked cut. A normalized sum divides the sum over $0\le t<S$ by $R-1$, where $R=2^S/3^K$. Write $Ph$ for the normalized sum at $A$ starts and $Q\ell$ for that at the splits inside the $B$ blocks, including time zero.
+
+A normalized sum of a null class is an integer, since after multiplication by $3^K$ the numerator is integral and divisible by $D$. This also applies at the ends of the indicated runs of ones, giving integers $h,\ell$. In particular $2^c\mid\ell$. Moving the origin forward through the initial $c$ ones crosses no $A$ start. The normalized sum at the $A$ starts becomes $QPh$, so $2^{u+c}\mid h$.
+
+Summing \eqref{eq:twoorigins} by runs gives
+\[
+  m=(P-1)h+(Q-1)\ell,\qquad
+  m+1=(V-1)h+(1-1/U)(Q\ell+1).
+\]
+The term $+1$ inside the parentheses replaces the weight at time zero by the weight at time $S$. Consequently
+\begin{equation}
+                      1=U(V-P)h+(U-Q)\ell .                    \label{eq:bez}
+\end{equation}
+Both terms are nonzero integers. Their signs are opposite, and any common divisor in the theorem divides 1. This proves the first assertion and the two choices of slopes.
+
+\newpage
+\subsection{Permuting both words and changing the cut}
+
+Write $d=Ph-\ell$. In case I, the split $B$ must be followed by $A$. A second $B$ would put its split at $(Q(m+1)-1)/U<m$, since
+\[
+     (U-Q)m-(Q-1)=\big[(P-1)(U-Q)+(Q-1)U(P-V)\big]h>0 .
+\]
+In case II, $B$ must be preceded by $A$, since moving from a preceding $B$ split to this one would strictly increase even from $m$.
+
+Replace the words by $A'=0^v1^u$ and $B'=1^c0^b$. Evaluate at the end of the leading zeros of that adjacent $A'$. At the old $A$ start let $a_*,b_*$ be normalized sums at all $A$ starts and $B$ splits respectively. The new value at the chosen cut is
+\[
+               Y=(1-1/P)a_*+(1-1/Q)b_*/(UV).
+\]
+Indeed the weights at whole-block boundaries are unchanged, the $A$ ones are delayed by $v$ zeros, the $B$ ones move earlier by $b$ zeros, and the final passage to the cut divides by $V$.
+
+In case I the origin moves past the first $c$ ones from $m$, replacing the initial split by the terminal one. In case II it moves back to the beginning of the preceding $A$ and the weight of that $A$ at the new origin is one. Converting the two sums gives
+\[
+\begin{array}{c|cc|l}
+ &a_*&b_*&Y-m\ \text{using \eqref{eq:bez}}\\ \hline
+ {\rm I}&QPh&Q(Q\ell+1)&(Q-1)(V-1)d/V\\
+ {\rm II}&UVh-1&UVQ\ell/P&(P-1)(U-1)d/P
+\end{array}
+\]
+Thus $d\ge0$. Rewriting \eqref{eq:bez} gives
+\begin{equation}
+                 1=(UV-PQ)h+(Q-U)d.                          \label{eq:d}
+\end{equation}
+If $d=0$, the odd integer $2^{b+v+u+c}-3^{u+c}$ must be 1 by $2^{u+c}\mid h$, impossible modulo eight. Both summands are nonzero integers and have opposite signs. This gives the strict comparison against $V/P$.
+
+\heading{Why the adjacent $A$ must be doubled.}
+From one $B$ split to the next with a single intervening $A$, the word is $1^c A0^b$. At input $m$ the change has the sign of
+\[
+ (PQ-UV)m+P(Q-1)+(P-1)
+      =(PQ-UV)(m+1)+UV-1 .
+\]
+To check the sign, substitute \eqref{eq:bez} and the formula for $m$. Equivalently the map on $h$ is $h\mapsto(PQh+1)/(UV)$, for this passage between splits. The formula $m=(P-1)h+(Q-1)(1+U(P-V)h)/(U-Q)$ has positive slope and intertwines these two maps by direct substitution. By \eqref{eq:d} the change in $h$ is $(Q-U)d/(UV)$. Thus in I a single $A$ leads below $m$, and in II its strictly increasing map cannot lead from any earlier value at least $m$ down to $m$.
+
+\newpage
+\subsection{A coordinated change on adjacent pairs}
+
+Let $v\ge2$. Cut each $A=1^u0\mid0^{v-1}$ and each $B=0^b\mid1^c$. The suffix of one letter and the prefix of the next now partition the lap into pieces, starting at $m$. For a piece $LR$ with old boundary between $L$ and $R$ and a replacement $Z$ of the same length and odd count, let
+\[
+                 \delta=\frac{C_Z-C_{LR}}{2^{|L|}3^{k_R}} .
+\]
+Its contribution to the change of the periodic state is the weight at the old boundary times $\delta$, divided by $2^S/3^K-1$. Indeed $w$ at the start of $L$ is $3^{k_L}2^{-|L|}$ times the boundary weight. Use the following changes.
+\[
+\begin{array}{cccc}
+\toprule
+ &LR&Z&\delta\\\midrule
+ AA&0^{v-1}1^u0&0^{v-2}1^u00&-(1-1/P)/2\\
+ AB&0^{v-1+b}&0^{v-1+b}&0\\
+ BA&1^{c+u}0&1^{c+u-1}01&1/(2P)\\
+ BB&1^c0^b&1^{c-1}010^{b-1}&1/2\\
+\bottomrule
+\end{array}
+\]
+In particular the change at $ij$ is a sum of a row and a column term,
+\[
+         \delta_{ij}=\tfrac12\big(\ind_{i=B}-(1-1/P)\ind_{j=A}\big).
+\]
+The normalized weights of the $B$ ends and the $A$ starts are $\ell$ and $Ph$. Both classes are null and the displayed coefficient denominators are units modulo $D$. Therefore the new state is integral, and its change at $m$ is $e/2$, where $e=\ell-(P-1)h$.
+
+Minimality gives $e\ge0$. Equality would give the same positive integer start with a different initial parity word. Indeed both $BA$ and $BB$ shorten its initial run of ones by one. Thus $e>0$. Now
+\[
+                   1=[U(V-1)-Q(P-1)]h+(U-Q)e .
+\]
+Again both terms are integers. The bracket is nonzero since clearing $2^{u+c}$ gives an even integer minus an odd integer. The two terms have opposite signs, which proves the comparison against $(V-1)/(P-1)$ and completes Theorem~\ref{th:window}.\hfill$\square$
+
+\heading{Examples.}
+The two choices $(u,v,b,c)=(1,1,1,2)$ and $(2,2,1,3)$ both violate the necessary conditions. The choice $(2,1,1,1)$ remains. The strict parameter restrictions alone give no reason for every orbit to have a mixed null parsing.
+
+\newpage
+\section{Pairing zeros or pairing ones}\label{sec:pairs}
+
+The next tests apply to parsings with only one mixed word. The other word is a single bit. They are useful even when both choices at the first step of ordinary return coding fail.
+
+\begin{proposition}\label{pr:pairs}
+On the extremal primitive lap of Section~\ref{sec:extreme}, suppose that the zeros can be paired as $r$ disjoint copies of $H_n=0\,1^n0$ with fixed $n\ge1$, the other bits being single ones. Then $n\le3$ and
+\[
+ \begin{array}{cccl}
+ \toprule
+ n &p_n& h_n &\text{Necessary conditions}\\\midrule
+ 1&7&6&7\mid D,\quad K\equiv2r\pmod 6\\
+ 2&17&16&17\mid D,\quad K\equiv4r\pmod {16}\\
+ 3&43&21&43\mid D,\quad K\equiv6r\pmod {21}\\
+ \bottomrule
+ \end{array}
+\]
+If the ones can be paired as $r$ disjoint copies of $101$ with all other bits single zeros, then $7\mid D$ and $S\equiv r\pmod3$.
+\end{proposition}
+\begin{proof}
+In the first parsing $S=K+2r$ and $K\ge nr$. Thus $(3/2)^{nr}<4^r$, giving $n\le3$. There must be single ones. Otherwise primitivity would force a single copy, and the three short words fail $3^K<2^S<4^K$ or $m>32$.
+
+If the $H_n$ family were null, so would be the collection of its internal complete one runs by the common prefix weights. This contradicts Theorem~\ref{th:atom} since the single ones are omitted. By the determinant on page 5,
+\[
+  \gcd(D,C_{1H_n}-C_{H_n1})>1,\qquad
+  |C_{1H_n}-C_{H_n1}|=\widehat C_{H_n}=3^n+2^{n+1}=p_n.
+\]
+Each $p_n$ is prime. Modulo $p_n$ we have $(3/2)^K=4^r$ and $(3/2)^n=-2$. The order of $3/2$ is $h_n$ as listed, verified by raising to $h_n$ and to $h_n/p$ for each prime $p\mid h_n$. This gives the congruences.
+
+For $101$ use the internal complete zero runs. An all-$101$ tiling would be expansive. The absolute commutator with $0$ is $C_{101}=7$, giving $7\mid D$. Since $K=2r$, use $3^2\equiv2\pmod7$ and the order three of two.
+\end{proof}
+
+\heading{A further restriction on arbitrary spacings.}
+Let $p$ be the prime forced above, and $L$ the sum of the starts of the paired blocks. We proved $L\not\equiv0\pmod D$. The adjugate gives $pL\equiv0\pmod D$, hence for $e=v_p(D)$ one has $v_p(L)=e-1$. In particular the successive start ratios cannot all be the same modulo $p^e$ with that common ratio distinct from one modulo $p$. Otherwise their product is one modulo $p^e$, making the geometric sum vanish there. For $a$ exterior bits the ratio is $4(2/3)^{n+a}$ for $H_n$ and $2^{3+a}/9$ for $101$.
+
+\heading{A test independent of first returns.}
+Take the twelve words $010\,1^j$ with successive $j$ equal to $0$, seven copies of $3$, then four copies of $2$. The circular word has $(S,K)=(65,41)$. The gaps of ones between zeros take the values $0,1,2,3$ and the reverse gaps take $0,1,2$. Its formal minimum is between 397 and 398 and $7\nmid D$. This rational example illustrates the extra test. It is not an integer cycle.
+
+\newpage
+\section{Removing the common prime by grouping copies}\label{sec:grouped}
+
+In the centered coordinate $U=X+1$ let $F_W$ be the composition on $W$. Thus $2^{s_W}F_W(U)=3^{k_W}U+\widehat C_W$. Write $W[:i]$ for the prefix of length $i$.
+
+\begin{proposition}\label{pr:mult}
+Consider a circular tiling by single ones and at least one block from a given collection. Suppose every allowed block $W$ has a replacement $V$ of the same length and count of ones satisfying
+\[
+       \widehat C_V=a\widehat C_W,\qquad
+       F_{V[:j]}(aU)<\min_{0\le i\le s_W}F_{W[:i]}(U)
+                       \quad(U\ge34)
+\]
+for some prefix length $j=j(W)$. The rational number $a>0$ is common to all the blocks. If its denominator is coprime to $D$, this tiling is impossible at the extremal lap.
+\end{proposition}
+\begin{proof}
+At whole block boundaries replace $U$ by $aU$. This respects the affine maps since $F_V(aU)=aF_W(U)$ and single ones act by multiplication. The new periodic solution has denominator dividing $D$ in both coordinates. At a boundary it also divides the denominator of $a$, hence is integral. In ordinary coordinates its positive intercept gives a positive periodic solution. A wrong bit cannot occur, by the denominator argument on page 16. On the old lap a minimum lies in a block, allowing either endpoint since single ones increase. The strict inequality at that block contradicts extremality.
+\end{proof}
+
+\heading{Three separate applications.}
+Allow arbitrary extra ones between the blocks in each row. The rows use different multipliers and cannot be combined by this argument.
+\[
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{cclcc}
+\toprule
+ &W&V&a&j\\ \midrule
+ 1&H_1 H_1\,11\,H_1\,1111&0^3 1^9 0^3&43/81&3\\
+ 2&H_2\,11\,H_2\,11\,H_2 H_2 H_2\,11&0^4 1^{12}\,0010101100&5/3&4\\
+ 3&H_3 H_3 H_3&1^8\,001\,0^4&768/2617&0\\
+\bottomrule
+\end{array}
+\endgroup
+\]
+The first two exclusions are unconditional. The third uses $\gcd(D,2617)=1$. To check the strict inequalities, every input prefix has nonnegative intercept. In row order the least input slopes and the corresponding selected output maps are
+\[
+ \left(\frac{243}{2048},\frac{43U}{648}+\frac78\right),\quad
+ \left(\frac{531441}{2097152},\frac{5U}{48}+\frac{15}{16}\right),\quad
+ \left(\frac{729}{2048},\frac{768U}{2617}\right).
+\]
+Compute each ratio of centered numerators by starting at $C=0$ and replacing $C$ by $3^e C+2^i(1-e)$ on bit $e$ at offset $i$. These comparisons avoid the original primes $7,17,43$, respectively.
+
+For two other unconditional exclusions with unbounded block sizes, use the circular tilings on pages 15 and 18 of \articlelink{06-signed-substitutions}{Paper 06}. The latter pairs ones as $(101)^k$ and allows arbitrary $k\ge5$ followed by at least ten zeros.
+
+\newpage
+\section{Moving both clocks on the surviving pair}\label{sec:clock}
+
+Consider two null classes $A=110$, $B=01$. At block boundaries write $X=7H+2$. The induced maps are
+\[
+             f_A(H)=(9H+1)/8,\qquad f_B(H)=3H/4 .
+\]
+Here $H$ is integral. Indeed cut at any boundary and compose the recurrence around the lap. Only $A$ has a nonzero intercept, so $DH$ is the sum of $2^t3^{K-J_t-2}$ over $A$ starts. The terms are integers and the sum is divisible by $D$ by nullity. This does not require $7\nmid D$.
+
+At the minimum, split one $B$ as in Theorem~\ref{th:orders}. The map to the next split reads $1(110)^i0$ for some $i\ge0$. For $i=0,1,2$ this is a strict decrease on $X>32$, the third map being $(243X+251)/256$. For $i\ge3$ the slope exceeds one. Thus the marked $B$ is followed by at least three $A$'s and its predecessor gap contains at most two.
+
+\begin{proposition}\label{pr:clocks}
+Such an extremal word has no circular reading by the input column of a closed walk in the following table. In particular it cannot have every positive run of $A$ of length at least three, even with arbitrary positive lengths of $B$ runs.
+\end{proposition}
+Use the two maps $Y_a(H)=3044(H+1)/729-5$, $Y_b(H)=761H/9+1$.
+\[
+\begin{array}{ccll}
+ \toprule
+  & &\text{Input}&\text{Output bits}\\ \midrule
+ a&a&A&110\\
+ a&a&BAAA&11110011001\\
+ a&b&BB&111111\\
+ b&b&B&10\\
+ b&a&AAA&0000101\\
+ b&a&ABAABAAA&00011110100101001011\\
+ b&a&(AB)^kAAA,\ k\ge2&0001111000110\,(10110)^{k-2}\,0011\\
+\bottomrule
+\end{array}
+\]
+\begin{proof}
+A row $i,j,P,Q$ obeys $Y_j\circ f_P=T_Q\circ Y_i$ by substitution. For the last row check $k=2,3$. Each side at a fixed input is affine in $(27/32)^{k-2}$ by the common slope of $AB$ and $10110$. From $a$ to $b$ we add two bits and four ones. Going back cancels both changes. This yields a positive rational lap of the same counts. At a boundary its denominator divides a power of three and also $D$, hence it is integral.
+
+In the table, the first three $A$'s after a $B$ in any run of length at least three end a row arriving at $a$ with output ending in one. Just after the marked $B$, $H=3(m-1)/14$. One step before the end of that output the state is
+\[
+                  \frac{2Y_a(f_{AAA}(H))-1}{3}
+                            =\frac{761m-495}{896}<m,
+\]
+a contradiction. For the stated special case use $BAAA$ or $BB$ followed by extra $B$'s and $AAA$, then any remaining single $A$'s.
+\end{proof}
+
+\heading{A test without the table.}
+Cut just after the marked triple $AAA$. The same proof rules out any partition from that cut into words $P$ with replacements $Q$ of the same bit length and odd count satisfying $Y_a\circ f_P=T_Q\circ Y_a$, provided the final $Q$ ends in a one. Integrality at the cut and the formula for the previous state are unchanged. Grouping the table at returns to $a$ gives examples.
+
+\newpage
+\section{What an extremal lap would still have to satisfy}
+
+\subsection{A limitation of local changes}
+In the case $(u,v,b,c)=(2,1,1,1)$ in \eqref{eq:opposite}, the words from one $B$ split to the next are
+\[
+              W_i=1(110)^i0,\qquad i\ge0 .
+\]
+Suppose $i=0,1,2$ all occur. Try replacing each $W_i$ by $Z_i$ of the same length and odd count, with the change constrained by
+\[
+       d_i=\frac{C_{Z_i}-C_{W_i}}{3^{k_{W_i}}}
+                 =f+g(8/9)^i .
+\]
+This form is natural. The ratio of the end weight to the start weight is $(4/3)(8/9)^i$. The sums at the starts and ends are null, so such a change preserves integrality for coefficients with denominators coprime to $D$.
+
+This construction cannot lower the value at the chosen split. Both $W_0=10$ and $W_1=11100$ already put the ones first, giving $d_0,d_1\ge0$. A negative $d_i$ requires $d_0>d_1$ by monotonicity on the line. Then $d_0=1/3$ and the only smaller $d_1$ are $0,4/27$. Hence
+\[
+            243d_2=243(17d_1-8d_0)/9\in\{-72,-4\}.
+\]
+Among the $\binom85$ words with five ones the only negative changes of numerator from $11101100$ are $-40,-24$. Proposition~\ref{pr:clocks} goes beyond this control by changing the clocks. For example the input $BB\,ABAABAAA$ in the table has all three short gaps. A general parsing by $A,B$ need not be readable by that table.
+
+\target{N}{The restricted cycle statement}
+On the domain of C on page 14, retain all three of its tests. At a minimum cut require the following additional tests.
+\begin{enumerate}
+\item The conclusions of Theorem~\ref{th:atom} hold. Every disjoint null family passes Theorem~\ref{th:orders}. Every parsing into two mixed null words passes both Theorems~\ref{th:orders} and~\ref{th:window}.
+\item All pairings satisfy Proposition~\ref{pr:pairs} and its valuation test. No parsing into null $110,01$ admits the replacement test at the end of page 23. None of the circular tilings excluded on page 22 occurs, observing the denominator condition in row three.
+\end{enumerate}
+Prove that every such primitive word has $D\nmid C_U$ for some rotation $U$.
+
+\begin{theorem}
+N and E jointly imply full Collatz with the same inputs as on page 14.
+\end{theorem}
+\begin{proof}
+Choose a shortest extra lap and then the least state for its counts. It passes C's tests and both new tests, contradicting N. The proof for E on page 14 excludes escape.
+\end{proof}
+
+\sources{The \code{extremal_words}{exact checks} reproduce the short shifts, the two orientations, the coordinated changes, the pairing tests, the grouped comparisons and the changes of clock. The arguments on pages 16--24 are paper proofs. The residual assertions N and E remain open.}
 \end{document}

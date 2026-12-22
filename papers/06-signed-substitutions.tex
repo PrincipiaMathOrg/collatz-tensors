@@ -2,7 +2,7 @@
 \usepackage{collatzpaper}
 \begin{document}
 \paper{06}{Signed path substitutions}{Signed substitutions on Collatz paths}
-\abstracttext{An integer combination of translated paths can preserve the affine equations while increasing the range of a centered odd count. On a periodic path the period equation supplies integrality. For one explicit graph we replace the period equation by bounded denominators and prove a descent for either type of failure. We describe the uncovered case and show why a fixed finite graph cannot provide arbitrary new trajectories without mergers.}
+\abstracttext{An integer combination of translated paths can preserve the affine equations while increasing the range of a centered odd count. On a periodic path the period equation supplies integrality. For one explicit graph we replace the period equation by bounded denominators and prove a descent for either type of failure. A common weight also covers substitutions with different clocks and four families of grouped words with arbitrary exterior runs. A fixed finite graph cannot provide arbitrary new trajectories without mergers.}
 
 \section{A signed identity that survives substitution}
 Let $e_t$ be a periodic binary word of period $n$ containing $m$ ones. Extend $J_0=0$, $J_{t+1}=J_t+e_t$ over $t\in\ZZ$. The path tensor is
@@ -393,4 +393,307 @@ Here $h(m)=4r+54$ for large $r$. Within the initial repetitions only $X_0,X_1,X_
 
 \status{These are finite prefixes. Neither their infinite readability nor their failure is asserted. G and D are open alternatives for full Collatz. R covers cycles only.}
 \sources{See the \src{substitution-tensor}{original construction}, its \baselinecheck{atgd_substitution_tensor}{periodic checks}, the \code{signed_transfer}{five-column identities} and \code{expanded_transfer}{extended graph certificate}.}
+\newpage
+\section{A common weight for several constructions}\label{sec:common}
+
+We extend the comparison of pages 6--9. A single weight will also work for paths with arbitrary growth between certain contractions and for several families of paths with different clocks on the two sides. The proofs on pages 13--20 were added after the initial comparison in \articlelink{00-review}{Paper 00}.
+
+For any positive start $z$, compute $q=q(z)$ by the same skips as on page 6. Let $\mathcal H$ consist of $q>64$ starting with $11$ for which both conditions below hold.
+\begin{enumerate}
+ \item Immediately after the initial run of ones the word begins $01$, $001$ or $00010$.
+ \item Neither the input bits nor the output bits of a walk in $\mathcal G$ can equal the first 23 bits from $q$.
+\end{enumerate}
+These are finite tests. An infinite first run would imply $2^r\mid q+1$ for every $r$. The first test uses at most five bits after that run. Set
+\[
+        w_*(z)=\begin{cases}512z&q(z)\in\mathcal H,\\ w(z)&\text{otherwise}.\end{cases}
+\]
+Thus the possible multipliers are $64,127,512$. Each skip still strictly lowers weight for $z>1$.
+
+\begin{proposition}\label{pr:shared}
+For either failure set $\mathcal E,\mathcal C$, a minimizer of $w_*$ must still be residual in the sense of page 8.
+\end{proposition}
+\begin{proof}
+The skips and finite base leave only starts $m>64$ beginning $11$. Suppose there is a walk as in Theorem~\ref{th:one} with a compatible continuation. Its input is read for at least 58 steps, so $w_*(m)=w(m)=127m$. The theorem and the continuation give a true start $z$ in the same failure set with $w(z)<127m$. It is on one of the two channels at a date at most 15.
+
+If $q(z)\notin\mathcal H$ the old comparison suffices. Otherwise $q(z)$ takes at least eight skips to reach. Indeed at most seven skips would leave 23 genuine bits on the same channel, since
+\[
+                        15+2\cdot 7+23=52\le h(m)-3 .
+\]
+Every value on the trajectory exceeds 64. Each skip multiplies the input by at most $49/65$. Hence after eight skips the current value $z'$ satisfies
+\[
+                  w_*(z')\le512(49/65)^8z<64z\le w(z).
+\]
+Either case contradicts minimality in that failure set.
+\end{proof}
+
+The comparison uses the actual witness at its own price. Merely replacing the old coefficient 127 by a larger coefficient would not establish this proposition.
+
+\newpage
+\section{A multiplier of seven and two free lengths}\label{sec:seven}
+
+The following strings use physical shortcut bits. Inside each occurrence choose $j,k\ge0$ independently. Concatenation is read from left to right.
+\[
+\begin{aligned}
+ W_{j,k}&=011\,(001)^j\,0110\,(010)^k\,011100010,\\
+ V_{j,k}&=000\,(010)^j\,0001\,(010)^k\,011111110 .
+\end{aligned}
+\]
+Let $\mathcal L_7$ be the infinite words tiled from the start by single ones and these $W_{j,k}$. The number of extra ones between two such blocks can be zero or arbitrarily large.
+
+\begin{theorem}\label{th:seven}
+No $w_*$-minimizer of either failure set has input in $\mathcal L_7$.
+\end{theorem}
+\begin{proof}
+Use $U=X+1$. A bit $e$ sends $U$ to $(3^eU+1-e)/2$. Write $F_P$ for the composition on a string $P$ in this coordinate, and put
+\[
+           L_0(U)=7U,\qquad L_1(U)=7U/9,\qquad
+           L_2(U)=(7U+28)/27 .
+\]
+Each row below means $F_{\rm out}\circ L_i=L_j\circ F_{\rm in}$. These affine identities follow by substitution. The first two columns are indices of maps, independent of the repetition counts.
+\[
+\begin{array}{cccl}
+\toprule
+ i&j&\text{input}&\text{output}\\\midrule
+ 0&0&1&1\\
+ 0&1&011&000\\
+ 1&1&001&010\\
+ 1&2&0110&0001\\
+ 2&2&010&010\\
+ 2&0&011100010&011111110\\
+\bottomrule
+\end{array}
+\]
+Replace every $W_{j,k}$ by $V_{j,k}$ and keep single ones. Starting from $y=7m+6$, the output is integral at all complete block ends and thus genuine throughout. A first wrong bit would produce a dyadic denominator growing at every later step. At corresponding boundaries the output value is seven times the input value plus six. An unbounded orbit never repeats, so it tends to infinity even along the block boundaries. On bounded failures the infinitely many high output boundaries preclude the loop and their boundedness precludes escape.
+
+A minimizer begins with $r\ge2$ ones and then a $W$ block. It cannot have an all-ones tail. The first zero is isolated. The graph admits at most three consecutive input ones and five consecutive output ones. For $2\le r\le5$ neither channel admits $1^r$ followed by any of
+\[
+                    0110110,\qquad 011001011,\qquad 0110010010.
+\]
+These cover $j=0,1,\ge2$. Hence $w_*(m)=512m$. The output starts with $r$ ones then at least four zeros. Its initial bits cannot be read on the input channel. For $r=2,3$ check $1^r000000$ and $1^r000010$ directly. Thus $w_*(y)=64y<512m$.
+\end{proof}
+
+\newpage
+\section{The same blocks on a circle}\label{sec:circle}
+
+A minimum among periodic points need not coincide with a minimum among starts that eventually enter a cycle. On a circle we can remove the weight entirely for this family.
+
+\begin{theorem}\label{th:sevenlap}
+Fix $S,K$ for which extra integer laps exist. Choose the least state $m$ on any such lap, allowing repeated traversals. Its circular word cannot be tiled by the single bit $1$ and words $W_{j,k}$ of Section~\ref{sec:seven}.
+\end{theorem}
+\begin{proof}
+Every nonempty suffix of a $W$ block lowers the state from its starting point to the end of that block on the given lap. We verify this claim first. In the ordinary coordinate a word $P$ has map $(3^{k_P}X+C_P)/2^{s_P}$ with $s_P$ bits and $k_P$ ones. In order of increasing start index from zero, the values of $2^{s_P}-3^{k_P}-C_P$ for the nonempty suffixes of $W_{0,0}$ are
+\[
+ 14229,\ 3834,\ 4104,\ 2781,\ 1026,\ 756,\ 459,\ 189,\
+             54,\ 54,\ 36,\ 21,\ 9,\ 3,\ 0,\ 1 .
+\]
+The slopes are all below one, which gives strict decrease on $X>1$.
+
+The extra loops $001,010$ act by $(3X+4)/8,(3X+2)/8$. In a suffix delete complete extra loops from right to left. The argument at the start of the loop is still the actual state, and the formal maps after it are increasing, so deletion only increases the result. A suffix beginning strictly inside a loop has a remaining fragment $1,01,0$ or $10$ sending 1 to at most 2. The remaining base tails starting at offsets 3 and 7 send 2 to $6140/8192$ and $404/512$. These upper values below 1 give a strict decrease on $X\ge1$ by nonnegativity of the intercepts. This proves the claim.
+
+The minimum must therefore occur at a $W$-end, since single ones increase. Replace all blocks as on page 14. The new word has the same total length and odd count, with a positive integer lap by the same identity around the circle. At the selected end its centered value is $7(m+1)$. The last eight bits of the corresponding $V$ are $11111110$, so their initial centered value $Q$ satisfies
+\[
+        \frac{2187Q+128}{256}=7(m+1),\qquad
+        Q=\frac{128(14m+13)}{2187}<m+1 .
+\]
+This contradicts the chosen minimum. The new lap is extra because $S<2K$.
+\end{proof}
+
+For one-sided inputs the same eight preceding bits work if $m\equiv1405\bmod2187$. The weight argument on page 14 avoids this extra congruence.
+
+\subsection{Starting inside a block}
+Write $\mathcal L_7^+$ for all tails of $\mathcal L_7$. Theorem~\ref{th:seven} holds for $\mathcal L_7^+$ with the same $w_*$. At any internal $11$ of $W_{j,k}$, reaching the block end decreases the state as proved above. The first zero run has length at most two except on $1100010,11100010$, which qualify by the $00010$ condition. Here both channels reject by bit 17 or 18 respectively. All other internal $11$ starts give rejection by bit 12 with two exceptions. Their suffix maps are
+\[
+\begin{array}{ll}
+ 110010011100010 & (2187X+17999)/32768,\\
+ 110110010011100010 & (19683X+154927)/262144 .
+\end{array}
+\]
+Each gives less than $X/8$ for $X\ge65$, paying even the largest multiplier. In every other case $w_*(X)=512X$, so any strict drop suffices.
+
+The variable triples introduce no $11$. Eight repeats fill a 23-bit window. Test $0\le j,k\le8$ and if needed append 16 bits of $1^tW_{a,b}$ with $t\le16$, $a,b\le8$. This suffices since the shortest internal suffix starting $11$ has length seven.
+
+\newpage
+\section{A different number of steps on the two sides}\label{sec:walks}
+
+The digits on this page denote gaps. A gap $g$ stands for the physical bit $1$ followed by $g-1$ zeros. It acts by $G_g(x)=(3x+1)/2^g$. A list $u$ acts by $G_u$ in reading order. For example, $212$ stands for the five physical bits $10110$.
+
+Use the six maps
+\[
+\begin{array}{lll}
+ S(x)=(x+5)/2,& U(x)=4x+3,& I(x)=x,\\
+ A(x)=(x+27)/4,& Z(x)=x+30,& D(x)=(x-3)/2 .
+\end{array}
+\]
+The map letters apply only to this section. On an edge $L\to M$ labelled by $u,v$, the exact identity is $G_v\circ L=M\circ G_u$. The numbers of gaps agree, but the numbers of physical steps may differ.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c>{\ttfamily\small}l>{\ttfamily\small}l@{}}
+\toprule
+Edge & \multicolumn{1}{l}{Input $u$} & \multicolumn{1}{l}{Output $v$}\\ \midrule
+$S\to U$ & 212121221212122121212 & 111111111121141111314\\
+$U\to S$ & 212111212112121 & 112113321411111\\
+$U\to U$ & 1 & 1\\
+$S\to I$ & 2121212212212121212121 & 1111111111211212214313\\
+$S\to S$ & 212121221221211121211 & 111111111121121223133\\ \midrule
+$A\to Z$ & 2212211 & 1112121\\
+$Z\to Z$ & 2211221 & 1111115\\
+$Z\to Z$ & 22222211111 & 11112212141\\
+$Z\to I$ & 2222222211222211 & 1111221211213225\\ \midrule
+$D\to D$ & 21 & 12\\
+$D\to D$ & 222221212121212122 & 111111111213133611\\
+$D\to I$ & 222122212121212121212122212122212 & 111112121371111111111111112221226\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To verify each identity, compute $G_u(x)=(3^kx+B_u)/2^s$ by starting at $(s,B)=(0,0)$ and updating to $(s+g,3B+2^s)$. Here $k$ counts gaps. For $G_v$ write $t,B_v$. When $L=2^hx+b$ and $M=2^jx+c$, check
+\[
+             h-t=j-s,\qquad
+             3^kb+B_v=2^h B_u+2^t c .
+\]
+For instance the first edge has $(k,s,t)=(21,33,30)$ and $(B_u,B_v)=(68209726181,11175205555)$. The \code{seven_transfer}{checker} evaluates all twelve affine identities at two points.
+
+\heading{Entrance.}
+Allow an initial gap $1$ followed by a walk from $S$ or $D$, or initial gaps $11$ followed by a walk from $A$. A walk is infinite or reaches $I$ in finitely many edges. After reaching $I$ the input is unrestricted. Write $\mathcal L_{\rm gap}$ for the resulting infinite physical inputs.
+
+\newpage
+\subsection{Why the comparison continues}
+
+\begin{theorem}\label{th:gap}
+For either failure set, no least numerical member and no least $w_*$ member has input in $\mathcal L_{\rm gap}$.
+\end{theorem}
+\begin{proof}
+At an input $m>64$ the three possible starting values in order $S,D,A$ are
+\[
+              \frac{3m+11}{4},\qquad
+              \frac{3m-5}{4},\qquad
+              \frac{9m+113}{16}.
+\]
+Each lies strictly between zero and $m$. Every formal output boundary value has denominator dividing four because it is one of the six maps applied to an integer. For an infinite walk, a dyadic defect would grow at every physical step. At a terminal walk the last value is already integral. Hence these starts and all output steps are genuine. Reaching $I$ gives a merger. On infinite walks the positive slopes of finitely many maps transfer unboundedness. Infinitely many boundary values above two exclude the ordinary loop, and bounded boundary values preclude escape.
+
+For the weighted minimum, each entrance starts $11$ with an isolated first zero. On the $S$ branches the graph $\mathcal G$ cannot read the input on either channel by bit 9, and on the $A$ branch by bit 8. From $D$ two initial $21$ loops already give rejection by bit 9, since the next edge begins with a gap $2$. With zero or one initial such loop, rejection is by bit 17 or 20 for the longer loop and by bit 20 or 23 for the terminal edge. These bounds follow by retaining the possible endpoints of each successive bit in the finite graph. Therefore $w_*(m)=512m$ and each smaller start costs less.
+\end{proof}
+
+\heading{A check against ordinary descent.}
+From $S$ one can repeat $S\to U$, any number of single $U$ loops, and $U\to S$, with independent choices on each return. Every input edge from $S,U$ has slope above one and every nonempty physical prefix of such an edge has slope at least $177147/262144>2/3$. The opening gap $1$ pays for this loss, so every nonempty prefix of the entire itinerary before a terminal exit has slope above one. A direct drop along such a prefix cannot explain the comparison.
+
+\heading{Why the new weight matters.}
+For $m$ starting with $r\ge6$ ones and then $W_{j,k}$, write $X=T^r m$. The next three bits $011$ imply $X\equiv6\bmod8$. At $2m+1$ and $4m+3$ the initial runs have lengths $r+1$ and $r+2$. The next values are $3X+2$ and $9X+8$, with two-adic valuations two and one. Both starts have multiplier 512 because even six ones are impossible on either graph channel. The automatic comparison with $2m+1$ discussed on page 10 therefore gives no price decrease here. The multiplier-seven comparison changes the first zero run.
+
+\heading{How the gap paths relate to pairs of zeros.}
+The input edges in the $S,U$ part can be parsed into $212$ and single $1$ gaps. Each $212$ gives a physical $1$ followed by $0110$. Those in the $A,Z$ part use $22$ and $1$, and $22$ gives a physical $1$ followed by $010$. The arbitrary spacing of selected pairs of zeros is a further issue. See \articlelink{07-return-incidence}{Paper 07} for the cyclic version. The initial transfer calculations of this section impose no ternary congruence.
+
+\newpage
+\section{Allowing every starting position in a group}\label{sec:group}
+
+In physical bits put $B=101$, $R=011$, $P=101001000000$ and $Q=1101001001$. Let $\mathcal L_{217}$ consist of any tail of an infinite concatenation of
+\[
+                         B^k0^t,\qquad k\ge5,\quad t\ge10 .
+\]
+Both parameters can vary independently and without bound between groups.
+
+\begin{theorem}\label{th:217}
+Neither failure set has a $w_*$-minimizer in $\mathcal L_{217}$. At fixed $S,K$ a least periodic point on extra integer laps cannot have this circular tiling.
+\end{theorem}
+\begin{proof}
+Write words as formal maps on the ordinary state. We have
+\[
+\begin{aligned}
+ B(x)+7&=9(x+7)/8,&R(x)+10&=9(x+10)/8,\\
+ P(217x)+10&=27\cdot217(x+7)/4096,&
+ Q(z)&=(243(z+10)-217\cdot7)/1024 .
+\end{aligned}
+\]
+Consequently replacing $B^k0^{10}$ by $P R^{k-4} Q$ sends $217x$ to 217 times the old endpoint. Extra zeros preserve this relation. Both words have length $3k+10$ and $2k$ ones.
+
+A minimizer begins $11$, so it is the last bit of a $B$ followed by another $B$. Let $l$ count copies left in the group, including this one. If $l\le8$, the state after the following zero run is
+\[
+          2^{-t}\left[(9/8)^{l-1}\left((3m+1)/2+7\right)-7\right]<m/8
+\]
+for $m>64$. Even the maximum multiplier now pays less than $64m$.
+
+If $l\ge9$, the initial physical bits $110110110$ force the maximum multiplier by the two-channel test of page 17. Reconstruct the beginning of the current $B$ formally by $x=(4m-1)/3$. In the replacement for the remaining group the value just after $P0$ is
+\[
+                     y=\frac{1953m-475}{2048}\in(0,m).
+\]
+Only the suffix $11 R^{l-5}Q$ and the extra zeros need be followed. They reach 217 times the genuine endpoint. This forces the dyadic $y$ to be integral and the bits correct, independently of the denominator of $x$. Continuing with the group identity transfers the same failure type as on page 14.
+
+On a lap, $B(x)>x$ and the first two bits $10$ give a strict drop. Thus a minimum is the last bit of the first $B$ in some group. Use the circular replacement with $l=k\ge5$. It gives an integer lap by the boundary identity, and the same $y<m$ contradicts minimality.
+\end{proof}
+
+\heading{Why the choice of starting cut matters.}
+The relation at the start of a complete group multiplies the state by 217, too much for any ratio of the three weights. The useful comparison is at a different position on each side. The input advances two bits from $x$ to $m$ and the output advances thirteen from $217x$ to $y$. Their formal relation has slope $1953/2048<1$. Clearing the denominator by reading forward allows the comparison even when no genuine predecessor $x$ is available.
+
+\newpage
+\section{Grouping three or five pairs of zeros}\label{sec:twocharts}
+
+The next two comparisons are the one-sided versions of the first two rows on page 22 of \articlelink{07-return-incidence}{Paper 07}. For each $i=1,2$, let $\mathcal M_i$ consist of the tails of infinite words tiled by single ones and the indicated $W_i$. Each tiling uses one row only. These are fixed groups with arbitrary exterior ones. They need not cover a general pairing of the zeros.
+\[
+\begingroup
+\setlength{\arraycolsep}{4pt}
+\begin{array}{cllc}
+ \toprule
+ i&W_i&V_i&a_i\\ \midrule
+ 1&010010110101111&0^3 1^9 0^3&43/81\\
+ 2&01101101101101100110011011&0^4 1^{12}\,0010101100&5/3\\
+ \bottomrule
+\end{array}
+\endgroup
+\]
+\begin{theorem}\label{th:pairall}
+No $w_*$-minimizer of either failure set has input in $\mathcal M_1\cup\mathcal M_2$.
+\end{theorem}
+\begin{proof}
+Recall $U=X+1$ and $F_W$ on page 14. The identities
+\[
+                       F_{V_i}(a_i U)=a_i F_{W_i}(U)
+\]
+follow by composition, and single ones respect the same scaling. The last four or two bits, respectively, of $W_i$ are ones. Thus the centered value at each subsequent complete block end is divisible by $81$ or $9$, respectively. The prescribed output there is integral. It follows that any integral entrance proved below gives a genuine path through these blocks. As in Theorem~\ref{th:seven}, corresponding boundaries force the same failure type. Here $a_i>1/2$ and actual inputs on a failure exceed 64.
+
+\heading{The first row.}
+A minimizing start $m$ begins $11$. Write $U=m+1$. At position 6 of $W_1$ (starting with zero as position index) the first five steps send $U$ to $(27U+28)/32<U$. Both channels reject by bit 7. The first zero run is isolated, so $w_*(m)=512m$.
+
+All other starts with $11$ have form $1^r W_1$, $r\ge2$, counting any remaining terminal ones of a previous group. The first zero is isolated and the rejection lengths for $r=2,3,4,5,\ge6$ are $10,11,11,12,6$. Again the multiplier is 512. If $r\le5$, reach the end of the first eleven bits of $W_1$. The centered value there is
+\[
+                      \frac{243(3/2)^r U+3871}{2048}<U .
+\]
+For $r\ge6$, let $y+1=43U/16$, integral since $2^r\mid U$. After $r-4$ ones the new path reaches the required scaled value at the start of the first replacement, since $(43/16)(3/2)^{-4}=43/81$. The output begins with at least two ones and then $000$ followed by nine ones. Thus $q(y)=y$ and $w_*(y)\le127y<512m$. This completes the first row.
+
+\newpage
+\subsection{Comparisons for the second row}
+
+If the first $11$ is internal to $W_2$ and outside its final run, the following table gives the maximum length needed to reject both graph channels.
+\[
+\begin{array}{c|rrrrrrr}
+ \text{Start index}&1&4&7&10&13&17&21\\ \hline
+ \text{Bits needed}&9&9&9&9&8&17&13
+\end{array}
+\]
+The first zero run always has length at most two. The table is obtained by taking the suffix, appending $1^rW_2$ for $0\le r\le23$ and testing the first 23 bits. Larger $r$ cannot affect the test. Each start before index 21 reaches that index by a centered map of slope at most $9/16$ and intercept below two. This gives a strict drop at input multiplier 512.
+
+At index 21 the remaining bits are $11011$. Let the next block follow after $r$ extra ones. For $r=0,1$ moving to index 21 in the next block sends $U$ to at most
+\[
+                    \frac{129140163 U+350922732}{134217728}<U
+                          \qquad(U\ge70).
+\]
+Among $65\le m\le68$ only 67 begins $11$, and its first four bits are $1100$. For $r\ge2$ take
+\[
+                    y+1=(5/3)F_{11011}(U)=(135U+60)/32 .
+\]
+This is integral by the two terminal ones. Its word begins $1^r V_2$, so $q(y)=y$. The four zeros after the ones avoid the extra charge. The input graph cannot read four consecutive ones, which occur either immediately or inside the twelve ones of $V_2$ within the tested length $h(y)$. Hence $w_*(y)=64y<512m$.
+
+All other starts with $11$ have form $1^r W_2$, $r\ge2$. The first zero is isolated and both channels reject by bit 10 (test $r=2,3,4,5$ or use six ones). For $r=2,3$ the map to index 21 of $W_2$ has slope at most $14348907/16777216$ and intercept below three. For $r\ge4$ use $y+1=5U/2$. After $r-1$ ones the output reaches the $5/3$ scaling. Again $w_*(y)=64y<512m$. This proves Theorem~\ref{th:pairall}.
+\end{proof}
+
+\target{H}{A joint sufficient condition}
+For every residual $m$ of page 8 with input outside
+$\mathcal L_7^+\cup\mathcal L_{\rm gap}\cup\mathcal L_{217}\cup\mathcal M_1\cup\mathcal M_2$ find an integer $y>0$ with
+\[
+             w_*(y)<w_*(m),\qquad
+             \liminf_n\frac{p_n(m)-p_n(y)}n\le1/8 .
+\]
+By the results on pages 13--20 a $w_*$-minimizer of the union of the failure sets would be in this domain. The argument for D on page 9 forces $y$ also to fail. Thus H alone implies full Collatz. This version changes the weight as well as restricting the domain. No proof supplies $y$ on all remaining inputs.
+
+\sources{The \code{seven_transfer}{joint transfer checks} use the \code{expanded_transfer}{34-vertex graph}. They verify the finite comparisons on the stated languages. No argument shows that every failure has such an itinerary.}
 \end{document}
