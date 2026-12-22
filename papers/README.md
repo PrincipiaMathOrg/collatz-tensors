@@ -1,4 +1,4 @@
-# Twelve papers on arithmetic tensors and Collatz
+# Thirteen papers on arithmetic tensors and Collatz
 
 **[Comparative review · PDF](00-review.pdf)** · [LaTeX source](00-review.tex) · [Individual ratings as CSV](ratings.csv) · [Repository overview](../README.md)
 
@@ -42,9 +42,11 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 | 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), R p. 14, H p. 17 **or** U p. 20 | Closed-path P suffices for cycles. Unrestricted P is equivalent to a uniform logarithmic time bound. Only B uses (ST) on p. 6. H and U require no specified rate. |
 | 11 | [Basin heights and cyclic addition](11-basin-tensors.pdf) | [TeX](11-basin-tensors.tex) | D p. 10 plus any of C p. 10, P p. 16, F p. 18 or T p. 20 | C uses the stated ATG results. P, F and T are independent of them. The denominator-five example on p. 17 defeats an extension to rational inputs. |
 | 12 | [Inverse clocks](12-inverse-clocks.pdf) | [TeX](12-inverse-clocks.tex) | D plus one of C, W or A, all p. 9 | C is a rank test modulo three. W concerns the real transfer. A uses the cited ATG comparison. Page 21 gives the converses for the cycle tests. |
+| 13 | [Fourier clock projections](13-clock-projections.pdf) | [TeX](13-clock-projections.tex) | F p. 4, L p. 16, **or** D p. 4 plus any cycle test | C p. 4, R p. 10, G p. 13, S p. 19 and T p. 20 each cover every positive cycle. |
 
 ## Where the strongest estimates stop
 
+- **13, Fourier clock projections.** At the two cuts on page 4, every fixed negative frequency contributes to both projections. The difference retains exactly the positive basins of extra cycles in the limit. [Pages 6–10](13-clock-projections.pdf#page=6) compute the optimal common comparison and the cost of identifying a frequency with its conjugate. [Page 16](13-clock-projections.pdf#page=16) asks for a lower bound on the same comparison over a specified set of embeddings. The [checks](../checks/angular_trace.py) cover the finite clock counts, assignment weights and the two controls on fifths.
 - **12, inverse clocks.** The minimum forces a full addition table with fewer final labels than odd positions. Reading one statistic of cumulative clocks also forces a large diagonal. Page 20 measures a single rational determinant at three and over the reals. The [checks](../checks/inverse_clocks.py) include a denominator-five orbit that survives even the two-digit test.
 
 - **09, inverse histories.** The forward and backward averages over complete residue systems are identical binomial tails. A separate argument on real intervals bounds one contribution per distinct initial and middle state pair, using a discount for near returns. The remaining terms form one geometric series per start. Its amplification can be large. Page 21 gives an injective time assignment for odd departures. The interval test has mean one on the rows of any cycle. On every additional cycle the maximum exceeds one, whereas the ordinary basin has row sums at most one.
@@ -71,9 +73,9 @@ Scores in every cell read **promise / barriers / calculation** on scales of 1 to
 - **Barriers** rates the severity of the missing mathematics or inputs. A 5 signals a major unresolved structural obstacle. Lower is better.
 - **Calculation** rates how plausible it is that one calculation or parameter choice could finish the argument. A 5 would require an identified finite decision problem whose positive answer suffices. No reviewer went above 2.
 
-The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include 96 assessments in four rounds and six follow-up assessments. Each reviewer inserted 11 into their `universal` order in the `basin` round, then inserted 12 in the `clocks` round. Every earlier pair retains its relative order. The basin scores were given for the geometric construction before the independent pressure estimate was added. The clock scores cover the addition table and weighted construction before the final convex statistic and two-digit congruence.
+The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include 96 assessments in four rounds and nine follow-up assessments. Each reviewer inserted 11 into their `universal` order in the `basin` round, followed by 12 in `clocks` and 13 in `projections`. Every earlier pair retains its relative order. The basin scores were given for the geometric construction before the independent pressure estimate was added. The clock scores cover the addition table and weighted construction before the final convex statistic and two-digit congruence. The projection reviews assessed the two clocks and the initial strip bounds. The common comparison formula was developed during the reviews.
 
-### Universal cycle assessments of all twelve papers
+### Universal cycle assessments of all thirteen papers
 
 | Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
 |---:|---:|---|:---:|:---:|:---:|---:|
@@ -84,17 +86,18 @@ The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over th
 | 5 | 10 | [Paired bases](10-paired-bases.pdf) | 4/5/1 | 4/5/2 | 3/5/2 | 19 |
 | 6 | 12 | [Inverse clocks](12-inverse-clocks.pdf) | 3/5/1 | 4/5/1 | 3/4/2 | 18 |
 | 7 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 3/5/2 | 2/5/2 | 18 |
-| 8 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
-| 9 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
-| 10 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
-| 11 | 11 | [Basin heights](11-basin-tensors.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
-| 12 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 8 | 13 | [Fourier clock projections](13-clock-projections.pdf) | 3/5/1 | 4/5/1 | 3/5/2 | 17 |
+| 9 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
+| 10 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 11 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 12 | 11 | [Basin heights](11-basin-tensors.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 13 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
 
 | Reviewer | Preference from first to last |
 |---|---|
-| Arithmetic | 09 · 10 · 06 · 05 · 12 · 07 · 03 · 02 · 11 · 08 · 01 · 04 |
-| Dynamics | 09 · 07 · 10 · 05 · 12 · 06 · 11 · 08 · 03 · 04 · 01 · 02 |
-| Geometry | 09 · 07 · 06 · 12 · 10 · 05 · 08 · 01 · 03 · 04 · 11 · 02 |
+| Arithmetic | 09 · 10 · 06 · 05 · 12 · 13 · 07 · 03 · 02 · 11 · 08 · 01 · 04 |
+| Dynamics | 09 · 07 · 10 · 05 · 13 · 12 · 06 · 11 · 08 · 03 · 04 · 01 · 02 |
+| Geometry | 09 · 07 · 06 · 12 · 13 · 10 · 05 · 08 · 01 · 03 · 04 · 11 · 02 |
 
 Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and two put 11 above 04. All three put 08 above 01 and 12 above 03. These preferences resolve the four ties.
 

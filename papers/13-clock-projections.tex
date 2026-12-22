@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\linespread{1.09}
+\newcommand{\Hodge}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex}
+\newcommand{\bits}{\log_2}
+\newcommand{\eul}[1]{e^{2\pi i #1}}
+\newcommand{\lp}{\log^+}
+\newcommand{\Qp}{P^{\mathrm{sym}}}
+\newcommand{\arc}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\sech}{sech}
+\begin{document}
+\paper{13}{Fourier clock projections}{Fourier tests for all Collatz cycles}
+
+\abstracttext{We label the rows of a dyadic Fourier matrix by shortcut parities. Two nested projections of the same constant vector separate escape from periodicity. Their difference has limiting squared norm equal to the total weight of all positive odd starts attracted to additional cycles. We prove a finite strip comparison and calculate a sharp obstruction to using it with real data. The required upper bound on the difference is open.}
+
+\section{Why use negative integers?}
+Imagine watching an odd integer until it has made $d$ odd moves. The time includes the intervening divisions by two. A small time means that the orbit has spent a large fraction of its steps on odd numbers. Every negative starting integer must give a small time eventually. Indeed, in absolute value its odd rule multiplies by slightly less than three before division, and the result must stay at least one.
+
+For positive integers, the same estimate has a small error at each step. On an escaping path the errors have a sublinear sum. On a cycle they repeat and become visible at linear scale. This suggests making two cuts, one just above $d\bits 3$, the other at $8d/5$. The ordinary loop takes about $2d$ and misses both. Every additional cycle eventually lies between them.
+
+\heading{What the geometry must do.}
+Give each possible initial integer a fixed positive weight, supplied by the Fourier coefficients of one vector. The negative half then contributes exactly the amount that an upper bound has to allow. The tempting approach is to compare the energy with its mean over embeddings. That mean is exponentially small, including for the projection which must receive half the energy. We will see explicitly where a real annular comparison loses the distinction between the two signs.
+
+\status{The clock tests on page~\pageref{sec:targets} are elementary. The analytic comparison starts on page~\pageref{sec:strip}. The obstruction on pages~\pageref{sec:real}--\pageref{sec:fixed} concerns a class of proof methods. Neither open Collatz step is claimed.}
+
+\newpage
+\section{The tensor and its two cuts}\label{sec:tensor}
+Use $\Tdef$ on integers. At nonzero odd $x$ let
+\[
+ Ux=\frac{3x+1}{2^{v_2(3x+1)}},\qquad
+ D_d(x)=\sum_{i=0}^{d-1}v_2(3U^ix+1),\qquad
+ p_j(x)=\sum_{i=0}^{j-1}\ind_{T^ix\ \mathrm{odd}} .
+\]
+The initial time is zero. Thus $D_d$ is the date of the $(d+1)$st odd input,
+and $D_d(x)\le L$ means $p_{L+1}(x)>d$. Use
+\begin{equation}\label{eq:clocks}
+ \gamma=\bits 3,\quad B=\lfloor8d/5\rfloor,\quad
+ J=\min\{B,\lfloor\gamma d+2\bits(d+1)\rfloor\},\quad M=2^B
+\end{equation}
+for $d\ge1$. Throughout this paper unmarked logs are natural.
+
+Let $r$ run through the odd residues modulo $2M$. With $e_j=(T^j r\bmod 2)$, the $B$ bits $e_1,\ldots,e_B$ index the residues bijectively. Indeed changing a start by $2^j$ preserves the first $j$ parities and changes $T^j$ by the odd number $3^{p_j}$. We know $e_0=1$.
+
+Use a tensor with $B$ binary row indices and $B$ binary column indices. Write the columns as $0\le k<M$ in binary. The row indexed by $e$ is
+\[
+          F_{e,k}=M^{-1/2}\exp(-\pi i r(e) k/M).
+\]
+This is unitary by the geometric sum. For $L\le B$ let $E_L$ retain the rows with $e_1+\cdots+e_L\ge d$. Put
+\[
+ P_L=F^* E_L F,\quad P_\Delta=P_B-P_J,\qquad
+ v=M^{-1/2}(1,\ldots,1)^t,\quad q_P=\|Pv\|^2 .
+\]
+Here $E_L$ is a diagonal projection. Nesting makes $P_\Delta$ an orthogonal projection as well. We use $P$ for a generic projection.
+
+\heading{The finite rank is easy.}
+For $L=J,B$ we have $\rank P_L=2^{B-L}\sum_{i=d}^L\binom Li$. Both ranks divided by $M$ decay exponentially. For example, for $\alpha>0$ this ratio is at most $e^{-\alpha d}((1+e^\alpha)/2)^B$, which decays for small fixed $\alpha$ since $B/d\le8/5$. A small relative rank does not control $q_P$.
+
+\newpage
+\section{The limit at the original embedding}\label{sec:limit}
+For odd integers $x$ of either sign let $\omega_x=4/(\pi^2x^2)$ and $\omega[A]=\sum_{x\in A}\omega_x$. Each sign has mass $1/2$. In sets of starting values below we count positive odd integers only. Write $\mathcal E$ for escapes, $\mathcal N$ for starts attracted to a nonordinary cycle, and $\mathcal O$ for starts reaching 1.
+
+\begin{theorem}\label{thm:limits}
+For the same vector $v$ at both cuts,
+\begin{align*}
+ \lim_{d\to\infty}q_{P_J}&=\tfrac12+\omega[\mathcal E],\\
+ \lim_{d\to\infty}q_{P_B}&=\tfrac12+\omega[\mathcal E]+\omega[\mathcal N],\\
+ \lim_{d\to\infty}q_{P_\Delta}&=\omega[\mathcal N].
+\end{align*}
+\end{theorem}
+\begin{proof}
+For odd $r$, the geometric sum and the partial fractions of the cosecant give
+\begin{equation}\label{eq:square}
+ |(Fv)_{e(r)}|^2=\frac1{M^2\sin^2(\pi r/(2M))}
+       =\sum_{x\equiv r\bmod 2M}\omega_x .
+\end{equation}
+For the last equality one may differentiate the partial fractions of the cotangent. Thus $q_{P_L}$ is exactly $\sum_x\omega_x\ind_{D_d(x)\le L}$ over all signed odd integers.
+
+For $x<0$, sign is preserved and $2^{D_d(x)}\le3^d |x|$. For $x>0$,
+\begin{equation}\label{eq:prod}
+  2^{D_d(x)}=\frac{3^d x}{U^d x}\prod_{i<d}(1+1/(3U^ix)).
+\end{equation}
+On escape the odd states are distinct, so the logarithm of the product is at most $(1+\log d)/3$. Hence every fixed negative or escaping input eventually passes both cuts.
+
+On a cycle basin, $D_d(x)=\beta d+O_x(1)$ with $\beta=S/K$ for $K$ odd steps in $S$ shortcuts. By \eqref{eq:prod}, $\beta>\gamma$. The ordinary ratio is 2. For every other cycle $\beta<8/5$, since all positive odd integers through 31 reach 1 by direct iteration, and $(3+1/33)^5<2^8$. Apply \eqref{eq:prod} around a lap. This proves the limits by summable domination.
+\end{proof}
+
+\newpage
+\section{The missing inequalities}\label{sec:targets}
+All notation is on page~\pageref{sec:tensor}. Each assertion concerns a sequence of finite tensors specified without a period, a candidate starting value or an upper bound on the number of excursions.
+
+\target{C}{The band between the two clocks}
+Prove
+\[
+                   \liminf_{d\to\infty}\|(P_B-P_J)v\|^2=0 .
+\]
+Any one extra cycle would give a strictly positive limit. For example, one odd phase $x$ on that cycle contributes $\omega_x$ for all sufficiently large $d$. There is no assumption about the other phases, the size of $x$ relative to the period or the rate of approach of the ratio $S/K$ to $\gamma$ across different cycles.
+
+\target{D}{The shorter clock}
+Prove
+\[
+                        \liminf_{d\to\infty}\|P_Jv\|^2\le\tfrac12 .
+\]
+This rules out every escaping orbit. Together C and D give full Collatz. The subsequences may differ.
+
+\target{F}{One inequality for the full conjecture}
+Alternatively, prove
+\[
+                        \liminf_{d\to\infty}\|P_Bv\|^2\le\tfrac12 .
+\]
+Every even start becomes odd. A positive orbit with a repeated state is eventually periodic, and an orbit without repetitions leaves every finite set. Thus Theorem~\ref{thm:limits} also gives the converses, with no predecessor density assumption.
+
+\heading{What the next estimates add.}
+The comparison on page~\pageref{sec:strip} gives a family of upper bounds on the three squared norms. Theorem~\ref{thm:real} and Corollary~\ref{thm:fixed} rule out using real data in that comparison for D or F at amplitudes bounded away from zero. For C, the same argument identifies the cost of ignoring orientation. The obstruction there tends to zero precisely if the band does.
+
+\sources{The \code{angular_trace}{finite arithmetic checks} cover the clock labels, the small cutoff in Theorem~\ref{thm:limits} and the controls below. The comparison to \articlelink{09-inverse-histories}{Paper 09} concerns the two thresholds for an orbit. Here there is no preliminary positive bridge and no external density input.}
+
+\newpage
+\section{Which information is lost by averaging?}\label{sec:twist}
+Change $r$ to $ar$ in $F$, for $a$ an odd unit modulo $2M$, keeping the original row decisions. Write $q_P(a)$ for the resulting energy. This is the action on the roots of unity by a change of embedding. A possible sign from the unitary normalization disappears in the projection. Every individual selected frequency is sent uniformly to all odd frequencies, so
+\[
+               \mathop{\rm avg}_{a\ {\rm odd}\bmod 2M}q_P(a)
+                     = \rank P/M.
+\]
+The right side is exponentially small for all three projections. At $a=1$ it misses at least half the energy of either raw clock.
+
+\heading{The difference also needs arithmetic.}
+At $a=5$ the new reading at the integer $x$ uses the parities of $x/5$ in the $2$-adic integers. The odd steps on the numerator have the form
+\[
+                     y\longmapsto (3y+5)/2^{v_2(3y+5)}.
+\]
+Starting at 187 and at 347 gives two orbits of least odd period 17 with total clock 27. Both ratios lie strictly between $\gamma$ and $8/5$, by $3^{17}<2^{27}$ and $135<136$. In particular
+\[
+                   \liminf_d q_{P_\Delta}(5)\ \ge\
+                      \omega_{187}+\omega_{347}>0 .
+\]
+The ranks, the mean and the multiset of all conjugate energies are unchanged. This control defeats any deduction of C from such data alone.
+
+\heading{A local comparison with the binary transform.}
+The dyadic factorization in \href{\Hodge\#L11937-L11961}{the Hodge manuscript} applies here. Before relabeling, remove the half-frequency phase $\exp(-\pi i k/M)$ from the columns. For a cyclic transform of size $2^b$, write the input as $2^{b-1}u+k'$ and the output as $\epsilon+2j$. Its phase is
+\[
+ (-1)^{u\epsilon}\exp(-2\pi i k'\epsilon/2^b)
+                     \exp(-2\pi i k'j/2^{b-1}).
+\]
+This gives one binary Hadamard matrix, a diagonal phase and a smaller transform. The lowest frequency bits emerge first, enough to read successive shortcut bits. Omitting the half-frequency phase makes the constant vector read just one row, $r=1$, which misses both cuts. Even this simple phase change loses the negative half.
+
+\newpage
+\section{Moving the amplitude across a strip}\label{sec:strip}
+The annular argument in \href{\Hodge\#L15693-L15878}{\emph{Adelic comparison for tensors and Hodge filtrations}, \S H8, (H12)--(H13)} puts zero amplitude on the outer boundary, runs at full amplitude on the inner one and uses harmonic measure as the fraction at the reference point. The positive parts of log volumes are subharmonic. Here we use a single vector, take the reference point to the outer boundary and compute the derivative. This is a finite-dimensional calculation.
+
+Take a unit vector $v$, an orthogonal projection $P$ and $\lambda>0$. Allow a bounded holomorphic vector $V$ on $0<\Re z<1$, continuous on the closed strip and differentiable at zero, with
+\begin{equation}\label{eq:admit}
+ V(0)=v,\qquad \|V(it)\|\le1,\qquad
+             \Re\langle v,V'(0)\rangle=0 .
+\end{equation}
+Use $\lp y=\max(0,\log y)$, with value zero at zero, and set
+\begin{align*}
+ u_P(z)&=\lp\|\exp(\lambda z P)V(z)\|,\qquad
+ k(t)=\frac{\pi}{2(1+\cosh(\pi t))},\\
+ C_P(V)&=\lambda^{-1}\int_{\RR} k(t)\,u_P(1+it)\,dt .
+\end{align*}
+
+\begin{proposition}\label{prop:price}
+For each such $V$, $q_P\le C_P(V)$. Equality is attainable.
+\end{proposition}
+\begin{proof}
+The positive part of the log norm is subharmonic and vanishes on the left. At $x+it$, $0<x<1$, the right boundary Poisson kernel is
+\[
+ K_x(s-t)=\frac{\sin(\pi x)}{2(\cosh(\pi(s-t))+\cos(\pi x))}.
+\]
+This follows by the upper half-plane map $\exp(\pi i z)$. Thus $u_P(x)$ is bounded by the integral of $u_P(1+is)$ against $K_x(s)$. Divide by $x$ and let $x\downarrow0$. We have $K_x/x\to k$ with an integrable majorant, and the right derivative of $u_P$ is $\lambda q_P$ by \eqref{eq:admit}. For equality take $V(z)=\exp(-\lambda z (P-q_P I))v$.
+\end{proof}
+
+This last choice uses precisely the quantity to be estimated. The question is whether a test using independent arithmetic information can achieve a sufficient upper bound.
+
+\newpage
+\section{The exact cost of a common test}\label{sec:common}
+There is an optimization one can solve completely. Insist on using a \emph{single} holomorphic vector for several commuting projections $P_j$, measuring their bounds in proportions $a_j>0$, $\sum a_j=1$. Let $\Pi_i$ be projections in a common orthogonal decomposition into eigenspaces, allowing refinements, $P_j\Pi_i=p_{ji}\Pi_i$, and set $b_i=\|\Pi_i v\|^2$. Discard zero masses. A coupling $\rho$ is a nonnegative table with row sums $a_j$ and column sums $b_i$. In nats write
+\[
+ I(\rho)=\sum_{j,i}\rho_{ji}\log\frac{\rho_{ji}}{a_j b_i},
+\]
+with zero contributions from zero entries.
+
+\begin{theorem}[Common comparison]\label{thm:info}
+For each amplitude $\lambda>0$ one has
+\begin{equation}\label{eq:info}
+ \min_{V\ \text{satisfying }\eqref{eq:admit}}\sum_j a_j C_{P_j}(V)
+  =\max_{\rho}\left(\sum_{j,i}\rho_{ji}p_{ji}
+                      -\frac{I(\rho)}{2\lambda}\right).
+\end{equation}
+A centered exponential $V(z)=e^{-zH}v$ with $H$ Hermitian attains the minimum.
+\end{theorem}
+\begin{proof}[Proof of the lower bound]
+For an admissible $V$ let
+\[
+                  L(z)=\sum_i b_i\log\frac{\|\Pi_i V(z)\|}{\sqrt{b_i}}.
+\]
+It is subharmonic, bounded above and at most zero on the left edge by the arithmetic-geometric mean inequality. We have $L(0)=0$ and its normal derivative there is $\Re\langle v,V'(0)\rangle=0$. Truncate the whole function from below at a negative constant and repeat the strip derivative argument. Sending the constant to $-\infty$ shows $\int k(t)L(1+it)\,dt\ge0$.
+
+At $z=1+it$ the squared norm in test $j$ is at least $\sum_i e^{2\lambda p_{ji}}\|\Pi_i V(z)\|^2$. Apply the weighted arithmetic-geometric mean inequality with weights $\rho_{ji}/a_j$ and sum the logs with weights $a_j$. This gives
+\[
+ \sum_j a_j u_{P_j}(z)\ \ge\
+              \lambda\sum_{j,i}\rho_{ji}p_{ji}-I(\rho)/2+L(z).
+\]
+Integration proves the lower bound for every coupling.
+\end{proof}
+
+\newpage
+\subsection{Constructing a test that attains the bound}\label{sec:attain}
+\begin{proof}[Proof of Theorem~\ref{thm:info}, continued]
+A maximum exists by compactness. Every maximizing table is strictly positive on the retained rows and columns. Mixing with the independent table by a fraction $\epsilon$ would gain order $\epsilon\log(1/\epsilon)$ at any zero entry, with losses $O(\epsilon)$ elsewhere. Differentiating along the four corners of every rectangle now gives
+\begin{equation}\label{eq:scale}
+ \frac{\rho_{ji}}{a_j}=\frac{b_i e^{2\lambda p_{ji}-2h_i}}{Z_j},
+ \qquad Z_j=\sum_i b_i e^{2\lambda p_{ji}-2h_i}
+\end{equation}
+for real $h_i$. Indeed, all rectangular differences of $\log(\rho_{ji}/(a_j b_i))-2\lambda p_{ji}$ vanish, so the array is a row term plus a column term.
+
+Shift the $h_i$ by a common constant so that $\sum_i b_i h_i=0$ and use $H=\sum_i h_i\Pi_i$. Then $V(z)=e^{-zH}v$ satisfies \eqref{eq:admit}. In each test the inner squared norm equals $Z_j$, and
+\[
+                 Z_j\ge\sum_i b_i e^{-2h_i}\ge1 .
+\]
+Thus the positive part loses nothing, $L(1+it)=0$, and \eqref{eq:scale} makes every arithmetic-geometric mean step an equality.
+\end{proof}
+
+\heading{Interpretation.}
+An independent choice of frequency gives the ordinary mean of the energies. Allowing the choice to depend on the test can increase the number of accepted frequencies. Formula~\eqref{eq:info} charges exactly the mutual information of that dependence divided by twice the amplitude. At large amplitude the optimum approaches the largest weight transportable through the accepted pairs.
+
+\heading{A caution about the original embedding.}
+For the uniform average of all changes of embedding on page~\pageref{sec:twist}, put $\delta=\rank P/M$. At each fixed frequency the row mass that accepts it is $\delta$. Hence even the largest coupling can send at most
+\[
+                  \sum_{r\ {\rm odd}\bmod 2M}\min\{\delta,|(Fv)_{e(r)}|^2\}
+                   =O(\sqrt\delta)
+\]
+through the accepted pairs. For $\delta>0$, separate $|r|\le\delta^{-1/2}$ using least absolute representatives, then use \eqref{eq:square} on the tail. Thus even the optimized common comparison on average can have exponentially small cost while the test at one embedding costs at least half in the limit.
+
+\newpage
+\section{The exact cost of retaining real symmetry}\label{sec:real}
+Suppose $v$ is real and $P$ commutes with its entrywise conjugate $\bar P$. This holds for the three clock projections, since conjugation sends frequency $r$ to $-r$. A real comparison satisfies \eqref{eq:admit} and $V(\bar z)=\overline{V(z)}$. This permits every real symmetric matrix $H$ in $V(z)=e^{-zH}v$ with $\langle v,Hv\rangle=0$.
+
+\begin{theorem}\label{thm:real}
+For every $\lambda>0$, with $w=\|(P-\bar P)v\|^2$, one has
+\begin{equation}\label{eq:real}
+        \min_{V\ {\rm real}} C_P(V)=q_P+w\frac{\log\cosh\lambda}{2\lambda}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Real symmetry and evenness of $k$ give $C_P(V)=C_{\bar P}(V)$. Use the common comparison theorem with $P_1=P$, $P_2=\bar P$, $a_1=a_2=1/2$. The masses $b_i$ of the four joint eigenspaces $(0,0),(1,1),(1,0),(0,1)$ are respectively $a,b,w/2,w/2$ for some $a,b$. Indeed conjugation exchanges the last two spaces.
+
+Set
+\[
+       R_i=\tfrac12\log\left(\frac{e^{2\lambda p_{1i}}+e^{2\lambda p_{2i}}}2\right),
+        \qquad h_i=R_i-\bar R,\qquad \bar R=\sum_i b_i R_i .
+\]
+In \eqref{eq:scale} the two normalizers coincide by the exchange symmetry. Their average is $e^{2\bar R}$. The column sums are therefore exactly $b_i$, giving an admissible coupling. The common lower bound is attained by the corresponding $H$ because the proof of \eqref{eq:scale} works in reverse. This $H$ is real since its two multipliers on the exchanged spaces coincide. Thus it attains the minimum over real comparisons too.
+
+The answer is $\bar R/\lambda$. The two mixed values of $R_i$ are $(\lambda+\log\cosh\lambda)/2$. The other two are $0,\lambda$, and $q_P=b+w/2$, giving \eqref{eq:real}.
+\end{proof}
+
+In particular, as $\lambda\to\infty$ one pays the energy of the union of the two frequency sets, up to an error at most $w\log(2)/(2\lambda)$. This conclusion uses the mean of the log in the original order.
+
+\newpage
+\section{Consequences for all three clock tests}\label{sec:fixed}
+Write $c_\lambda=\lambda^{-1}\log\cosh\lambda$, so $0<c_\lambda<1$ and $c_\lambda\uparrow1$ as $\lambda\to\infty$. Let $e=\omega[\mathcal E]$ and $n=\omega[\mathcal N]$. The following table gives the limiting values at fixed amplitude.
+\[
+\begin{array}{c|c|c|c}
+ P & \lim q_P & \lim \|(P-\bar P)v\|^2 & \lim\min_{V\ {\rm real}}C_P(V)\\
+ \hline
+ P_J & 1/2+e & 1-2e & (1+c_\lambda)/2+(1-c_\lambda)e\\
+ P_B & 1/2+e+n & 1-2e-2n & (1+c_\lambda)/2+(1-c_\lambda)(e+n)\\
+ P_\Delta & n & 2n & (1+c_\lambda)n
+\end{array}
+\]
+Indeed every fixed negative frequency eventually passes both raw cuts and misses their difference. Apply \eqref{eq:square} also to $-r$ and use summable domination for the symmetric difference.
+
+\begin{corollary}\label{thm:fixed}
+If $\liminf_d\lambda_d>0$, no sequence of real comparisons can achieve a lower limit at most $1/2$ for $P_J$ or $P_B$. If $\lambda_d\to\infty$, the best real comparison for either of these projections tends to 1.
+\end{corollary}
+\begin{proof}
+The finite formula \eqref{eq:real} has an error tending to zero after substituting either of the first two limiting columns, uniformly in $\lambda$. The first two rows have lower bound $(1+c_\lambda)/2$.
+\end{proof}
+
+\heading{What is still possible.}
+For C the extra charge is proportional to the quantity to be made small. There is no positive floor. The following sufficient statement uses only one real symmetric matrix per depth.
+
+\target{R}{A real comparison for all cycles}
+For an unbounded sequence of depths construct real symmetric $H_d$ with $\langle v,H_d v\rangle=0$ such that
+\[
+       \int_\RR k(t)\log\|\exp(P_\Delta)\exp(-(1+it)H_d)v\|\,dt=o(1).
+\]
+Indeed $\|e^{-(1+it)H_d}v\|^2\ge\exp(-2\langle v,H_d v\rangle)=1$ by convexity, so the log is nonnegative. Apply Proposition~\ref{prop:price} at $\lambda=1$. This would give C. Full Collatz would still need D. The optimizing formula \eqref{eq:real} does not supply the independent estimate required here.
+\newpage
+\section{One clock seen at several binary precisions}\label{sec:coset}
+There is a second way to separate the alternatives using the same tensor. Keep $P_B$ fixed and vary the number of initial binary digits of the embedding. For $1\le m\le B+1$ put
+\[
+       Q_m=\mathop{\rm avg}_{a\equiv1\bmod 2^m}q_{P_B}(a),
+             \qquad a\bmod 2^{B+1}.
+\]
+For each fixed signed odd $x$, inversion and multiplication send these $a$ uniformly to $x/a\equiv x\bmod 2^m$. After the first $m$ parity bits the others are independent fair bits by the parity bijection. In particular, writing $N_m=B+1-m$ gives the exact identity
+\begin{equation}\label{eq:qm}
+ Q_m=\sum_{x\ {\rm odd}}\omega_x\,
+       \PP\{\operatorname{Bin}(N_m,1/2)>d-p_m(x)\}.
+\end{equation}
+
+Put $\alpha=8/5$ and $\theta(\beta)=(2-\alpha)/(2/\beta-1)$ for $\beta<2$. Let $\beta_*=\bits(3+1/33)$ and fix $\theta(\beta_*)<b<\alpha$. This interval is nonempty since $\beta_*<\alpha$ and $\theta(\alpha)=\alpha$. Use
+\[
+    m_-=\lceil\theta(\gamma)d+d^{2/3}\rceil,\qquad m_+=\lfloor b d\rfloor
+\]
+for large $d$. Then
+\begin{equation}\label{eq:cosets}
+             Q_{m_-}\longrightarrow\tfrac12+e,\qquad
+             Q_{m_+}\longrightarrow\tfrac12+e+n .
+\end{equation}
+Indeed the signed distance of the conditional mean of the total odd count above $d$, doubled, is
+\[
+                    2p_m(x)-m-(2-\alpha)d+O(1).
+\]
+For fixed negative or escaping $x$, $p_m(x)\ge m/\gamma-O_x(\log m)$ by the argument of Theorem~\ref{thm:limits} with $D_{p_m(x)}(x)\ge m$. Thus at both indices this distance dominates $\sqrt d$ on the positive side. On a cycle basin, $p_m(x)=m/\beta+O_x(1)$. Each nonordinary basin changes sides between the two indices, since $\gamma<\beta\le\beta_*$. The ordinary basin stays below. Chebyshev's inequality and domination give \eqref{eq:cosets}.
+
+The twist $a=1$ has exponentially small relative weight in both averages. The difference in \eqref{eq:cosets} measures all extra basins in the limit, although it need not be positive at finite depth.
+
+\newpage
+\section{A short change in the conditional average}\label{sec:peak}
+For $m\ge2$ write $\epsilon_{m-1}(x)=T^{m-1}x\bmod 2$. Conditioning on one fair bit in \eqref{eq:qm} gives
+\begin{equation}\label{eq:single}
+ Q_m-Q_{m-1}=\frac12\sum_{x\ {\rm odd}}\omega_x(2\epsilon_{m-1}(x)-1)
+       \PP\{\operatorname{Bin}(N_m,1/2)=d-p_{m-1}(x)\}.
+\end{equation}
+Each summand is $O(\omega_x/\sqrt d)$ throughout $m_-\le m\le m_+$. Consider integers $w=w(d)\to\infty$ with $w=o(\sqrt d)$. For a ratio $\beta$ write $n_\beta$ for the mass of the nonordinary positive basins with that ratio.
+
+\begin{theorem}\label{thm:peaks}
+With a zero value for an empty set of ratios,
+\[
+ \lim_{d\to\infty}\max_{m_-\le m\le m_+}
+ \frac{\sqrt{2\pi N_m}}{w}\left(Q_{m+w-1}-Q_{m-1}\right)
+          =\sup_{\gamma<\beta\le\beta_*}(2/\beta-1)n_\beta .
+\]
+\end{theorem}
+\begin{proof}
+The local binomial estimate, uniformly in integers $k$, is
+\[
+ \sqrt{\pi N/2}\ \PP\{\operatorname{Bin}(N,1/2)=k\}
+       =\exp(-(2k-N)^2/(2N))+o(1).
+\]
+This follows from Stirling's formula for $|2k-N|\le N^{3/5}$ and monotonicity outside. For negative or escaping starts and for the ordinary basin, the scaled atoms in \eqref{eq:single} tend to zero uniformly throughout the range, by the mean gaps on the previous page.
+
+For a fixed nonordinary basin replace $2k-N$ by $(2-\alpha)d-(2/\beta-1)m$ and $N$ by $N_m$ throughout the block. The errors are $o(\sqrt d)$ and $o(d)$ respectively, hence change the exponential by $o(1)$ uniformly. Periodicity averages the signs to $2/\beta-1+o(1)$. Keep a fixed finite set of starts. Different ratios give peak locations separated by order $d$, and the nearest integer to each $\theta(\beta)d$ realizes its limiting height. The discarded tail is uniformly bounded by a constant times its total weight. Enlarge the finite set.
+\end{proof}
+
+\heading{Without averaging the bits.}
+One can also put $w=1$ if the right side of Theorem~\ref{thm:peaks} is changed to
+\[
+   \sup_{\gamma<\beta\le\beta_*}\ \sup_{t\in\ZZ}
+         \sum_{x\in\mathcal N:\,\beta(x)=\beta}\omega_x s_x(t),
+\]
+where $\beta(x)$ is the eventual ratio and $s_x$ is the periodic extension of the eventual signs $2\epsilon_{t-1}(x)-1$. For any finite list the upper follows from separated peaks. For the lower, move the nearest integer to a peak by a bounded amount to attain the best common phase modulo the least common multiple of the retained periods. Its Gaussian factor still tends to one. The same tail estimate applies. This supremum dominates the positive mean in the theorem whenever an extra cycle exists.
+
+\newpage
+\section{The sign needed in the one-bit test}
+It suffices to improve the binomial bound for a single added digit, at the original embedding. Arbitrarily slow improvement would suffice. Use $Q_m$ and $m_\pm$ from page~\pageref{sec:coset}.
+
+\target{G}{Positive increases across one binary digit}
+Prove
+\[
+ \liminf_{d\to\infty}\sqrt d\ \max_{m_-\le m\le m_++\lceil d^{1/4}\rceil}
+                    (Q_m-Q_{m-1})_+=0 .
+\]
+Taking $w=\lceil d^{1/4}\rceil$ in Theorem~\ref{thm:peaks} shows this excludes all nonordinary cycles. Conversely if there are no such cycles, all the individual normalized atoms in \eqref{eq:single} tend to zero uniformly in the stated range and the summable majorant gives G. Negative changes need no bound. To prove D separately one could use $\liminf Q_{m_-}\le1/2$.
+
+\subsection{A restriction on a possible proof of G}
+Use $Q_m^{(5)}$ with $a\equiv5\bmod2^m$. The same identity \eqref{eq:single} holds with $x/5$ in place of $x$ in both parity statistics. For fixed odd $x$, the signed numerator under the odd rule with addend 5 either reaches a cycle or has distinct values of absolute value tending to infinity. If positive it stays positive. If negative, a change of sign is possible only at $-1$. A negative orbit remaining negative satisfies $p_m\ge m/\gamma-O_x(1)$. A positive escape again has $p_m\ge m/\gamma-O_x(\log m)$, by replacing $1$ by 5 in the product estimate.
+
+At $m$ nearest $\theta(27/17)d$ the two cycles on page~\pageref{sec:twist} contribute at least
+\[
+               (34/27-1)(\omega_{187}+\omega_{347})
+\]
+to the limit of the scaled block difference. All other fixed periodic starts either have the same ratio and give nonnegative limiting contributions, or have a different mean and give zero. The selected $m$ lies in the range, since $\gamma<27/17<\beta_*$. Thus G fails at that positive embedding. The power of $d$ in the elementary estimate is sharp without information about the center of the congruence class.
+
+\newpage
+\section{An arc empty at the original embedding}\label{sec:arc}
+The preceding test varied the embedding at fixed clock cutoff. Now vary an angular cutoff with the clock. Increase the Fourier size to $M'=2^{4d}$ and let $v'$ be its flat unit vector. For an odd residue $r\bmod 2M'$ and an odd multiplier $a$, set $b=D_d(r/a)$ if $b\le4d$, dropping the row otherwise. All decisions through that date use only residues modulo $2M'$.
+
+Write $s\in[0,2^{b+1})$ for the representative of $r$ modulo $2^{b+1}$. The projection $A_a[t]$ retains the frequencies $r$ satisfying
+\begin{equation}\label{eq:arc}
+                       0<s<2^{b-t}.
+\end{equation}
+Use integral $3d/2\le t\le2d$. The unitary matrix and the vector are fixed when $a$ varies. The retained frequencies over a given pair $(b,s)$ have total weight
+\[
+             4^{-b}\csc^2(\pi s/2^{b+1})
+\]
+by grouping \eqref{eq:square}. In particular this is a genuine projection with all overlaps counted once.
+
+\heading{Origin of the arc.}
+For $z=\exp(2\pi i s/2^{b+1})$ consider the scalar gate $1-u/(3^d(1-z))$. At radius $R$ its angular mean log modulus is
+\[
+                    (\log R-\log(3^d|1-z|))_+ .
+\]
+Indeed the mean log modulus of $1-\xi e^{i\theta}$ is zero for $|\xi|\le1$ and $\log|\xi|$ otherwise. On the upper half circle, \eqref{eq:arc} is the left derivative with respect to $\log R$ at
+$R=2\cdot 3^d\sin(\pi/2^{t+1})$. In particular a zero on the boundary is excluded.
+
+\heading{A sharp endpoint.}
+At $a=1$, $t=2d$ the projection vanishes identically. A retained positive representative $s$ would have $D_d(s)=b$ and $2^b>4^d s$, contrary to \eqref{eq:prod}. Equality on the boundary requires $s=1$ since it must be both odd and a power of two, so $b=2d$ and all the gaps are two. We next show how much mass can enter this empty arc while the first $d$ bits of the multiplier remain fixed.
+
+\newpage
+\section{Counting the selected frequencies before weighting}
+Take $a$ uniform modulo $2M'$ subject to $a\equiv1\bmod 2^m$, $1\le m\le d$. For positive odd $s<2^{4d-t}$ put $j=\lfloor\bits s\rfloor$ and $h=d-p_m(s)$.
+
+\begin{lemma}\label{lem:arc}
+The probability that $(b,s)$ is present in the grouped sum on page~\pageref{sec:arc} is
+\[
+              \ind_{t+j+1\le b\le4d}\ 2^{m-b-1}\binom{b-m}h .
+\]
+Summing in $b$ gives
+\[
+ \PP\{\operatorname{Bin}(t+j+1-m,1/2)\le h\}
+       -\PP\{\operatorname{Bin}(4d+1-m,1/2)\le h\}.
+\]
+\end{lemma}
+\begin{proof}
+The strict arc forces $b\ge t+j+1$. At start $s/a$ the first $m$ parity bits are fixed. There must be $h$ more odd dates from $m$ through $b-1$, and the bit at $b$ must be one. The free bits are fair, giving the first formula. The second subtracts two tails for the date of the $(d+1)$st one.
+\end{proof}
+
+For fixed signed odd $x$ read frequency $r=x\bmod 2M'$. For $|x|<2^d$ the positive representative in \eqref{eq:arc} must be $x$ itself, and negative $x$ are never selected. Thus Lemma~\ref{lem:arc} gives the exact probabilities at fixed $x>0$ for large $d$. In the whole grouped sum, the weight of any selected pair $(b,s)$ is
+\[
+              \omega_s(1+O(4^{-t})),
+\]
+uniformly by the sine expansion. No independence between different frequencies is needed.
+
+\heading{Why the first $d$ bits matter.}
+At $t=2d$, $m=1$, each fixed positive frequency has limiting selection probability $1/2$ by binomial symmetry and the vanishing maximal atom. At $m=d$ the difference between the threshold and the binomial mean is $d/2-p_d(x)+O_x(1)$. A start that never reaches 1 has $p_d(x)\ge (d-\bits x)/\beta_*$, because every odd departure is at least 33. Hence the conditional probability now tends to zero for each such $x$.
+
+\newpage
+\section{A lower bound that would give full Collatz}\label{sec:match}
+Keep $m=d$ and the critical arc $t=2d$. Write $\mathcal U_d$ for the coset $a\equiv1\bmod 2^d$ modulo $2M'$. Use the common comparison of Theorem~\ref{thm:info} over the projections $A_a[2d]$ with uniform row weights, vector $v'$ and any amplitudes $\lambda_d\to\infty$.
+
+\begin{theorem}\label{thm:transport}
+Writing $\sigma=\omega[\mathcal O]$, one has
+\[
+ \lim_d\mathop{\rm avg}_{a\in\mathcal U_d}\|A_a[2d]v'\|^2
+          =\sigma/2,\qquad
+ \lim_d\min_V\mathop{\rm avg}_{a\in\mathcal U_d} C_{A_a[2d]}(V)=\sigma.
+\]
+\end{theorem}
+\begin{proof}
+For every fixed $x$ in the ordinary basin, $p_d(x)=d/2+O_x(1)$, giving acceptance probability $1/2+o(1)$ by Lemma~\ref{lem:arc}. For every other fixed signed input the probability tends to zero. Domination gives the first limit.
+
+For the second, the column masses are \eqref{eq:square} at size $M'$. Each column can send at most its mass or the probability of acceptance, whichever is smaller, to accepted pairs. Truncating to fixed $|x|\le X$ and using the summable tail gives the upper $\sigma$ for \emph{all} couplings.
+
+Fix a finite set of ordinary positive starts. Their total limiting mass is strictly below $1/2$. For large $d$ assign each corresponding column uniformly to its accepting rows. The fraction of any row used is at most the sum over these columns of mass divided by acceptance probability. Its limit is strictly below one. Fill the remaining margins by their normalized product. The density of this coupling relative to the independent one is at most three for all sufficiently large $d$, since every chosen acceptance probability exceeds $1/3$ and the unassigned mass exceeds $1/3$. Hence $I(\rho)\le\log 3$. Theorem~\ref{thm:info} gives the required lower on enlarging the finite set.
+\end{proof}
+
+\target{L}{A common lower bound}
+For $\lambda_d=d$, show that the lower limit of the minimum in Theorem~\ref{thm:transport} is at least $1/2$. Equivalently it suffices to construct couplings with accepted mass $1/2-o(1)$ and information $o(d)$. This would prove full Collatz. The proof above uses the already ordinary starts and cannot supply their missing mass.
+
+\newpage
+\section{Two arcs that separate the fates}\label{sec:twoarc}
+At the same $m=d$ let
+\[
+       t_O=\lfloor15d/8\rfloor,\qquad
+       t_B=\lfloor(3-2/\gamma)d+2d^{2/3}\rfloor .
+\]
+For large $d$, $3d/2<t_B<t_O<2d$. The positive sign of the $d^{2/3}$ term is important. It keeps escaping inputs outside the wider arc.
+
+\begin{proposition}
+Over the uniform choice of $a\in\mathcal U_d$, the energies of $A_a[t_O]$ and $A_a[t_B]$ converge in mean absolute value to $\omega[\mathcal O]$ and $\omega[\mathcal O]+\omega[\mathcal N]$ respectively. For the nested difference $A_a[t_B]-A_a[t_O]$, the accepted mass tends to $\omega[\mathcal N]$ uniformly over all couplings with the given row and column masses.
+\end{proposition}
+\begin{proof}
+For fixed positive odd $x$ the doubled excess of the threshold in Lemma~\ref{lem:arc} above the first binomial mean is
+\[
+                     3d-t-2p_d(x)+O_x(1).
+\]
+The subtracted tail tends to zero. At $t_O$, $p_d(x)=d/2+O_x(1)$ gives a positive linear excess. On a failure, $p_d(x)\ge(d-\bits x)/\beta_*$ gives a negative linear excess since $1/\beta_*>9/16$.
+
+At $t_B$, every fixed cycle basin has $p_d(x)=d/\beta+O_x(1)$ with $\beta>\gamma$, hence a positive linear excess. On an escape the excess is at most $-2d^{2/3}+O_x(\log d)$, using the estimate on page~\pageref{sec:coset}. Binomial concentration therefore gives deterministic limiting decisions at each fixed frequency. Negative frequencies are rejected.
+
+For any finite set of signed odd starts, the probability of even one erroneous decision tends to zero. An arbitrary coupling sends at most this probability to erroneous pairs on that set. The remaining column mass is bounded by the summable tail in \eqref{eq:square}. This proves the claim, including mean absolute convergence for the row energies.
+\end{proof}
+
+In particular, an upper tending to zero on the difference on any fixed positive proportion of these embeddings along a subsequence suffices for C. One needs no information about the exceptional embeddings at each depth. This is quite different from averaging over the entire unit group, which loses the original arithmetic by page~\pageref{sec:attain}.
+
+\newpage
+\section{Where the two projections meet the real inverse clock}\label{sec:window}
+A direct real reading of the same durations gives an independent check on the thresholds. Let $e_1,\ldots,e_d$ be independent positive gaps with probabilities $2^{-e}$ and put $s_i=e_1+\cdots+e_i$. Let $W>0$ be independent with density $(1+u)^{-2}$. Set
+\[
+       V_d=\sum_{i=1}^d\frac{3^{i-1}}{2^{s_i}},\qquad
+       R_d=V_d+\frac{3^d}{2^{s_d}}W,\qquad
+       h_L=3^d 2^{-L}.
+\]
+For $y>0$ odd define a mass
+\[
+   \mu_L(y)=\frac{3^d}{h_L}
+       \PP\{V_d\equiv y\bmod 3^d,\quad 0<R_d-y<h_L\}.
+\]
+The congruence uses odd-prime reduction of the dyadic rational. The real interval is taken on one side. For all real $L$ the exact formula is
+\begin{equation}\label{eq:window}
+ \mu_L(y)=\sum_{x>0\ {\rm odd},\ U^d x=y}
+             \frac1{(1+x)(1+x+2^{D_d(x)-L})}.
+\end{equation}
+Indeed the congruence gives an integer inverse history from $y$ by applying $u\mapsto(2^{e_i}u-1)/3$ successively. Each state is positive and odd, and the last is $x=(y-V_d)2^{s_d}/3^d$. Conversely $x$ gives the gaps in reverse. The real condition is $x<W<x+2^{s_d-L}$. The probability of the gaps cancels the change of interval length in the stated normalization.
+
+By the proof on page~\pageref{sec:limit}, $\mu_J$ is asymptotic in total variation to the pushforward by $U^d$ of weights $(1+x)^{-2}$ on $\mathcal E$. For $\mu_B$ use $\mathcal E\cup\mathcal N$. In fact the absolute errors sum to $o(1)$ before the pushforward, by domination. Hence the nonnegative difference is tight and has positive lower limit at a fixed $y$ exactly when $y$ is a nonordinary periodic point. On such a cycle the phase $d$ steps back supplies a weight bounded below, and elsewhere the contribution of each fixed preperiodic $x$ eventually leaves $y$.
+
+\sources{This uses a fresh real tail, with no stationary density assumption. Compare \articlelink{12-inverse-clocks}{Paper 12} for inverse legality. The \code{angular_trace}{exact checks} include rational integration on these intervals, the angular multiplicities, both period-17 controls and rational instances of the simultaneous scaling equations. The next two sections give further arithmetic tests.}
+\newpage
+\section{A simultaneous bound across depths}\label{sec:joint}
+Long transients might seem to require a rate of convergence in Theorem~\ref{thm:limits}. They can instead be charged explicitly across many depths. On signed odd integers write $E_d(x)$ for the indicator of $J<D_d(x)\le B$ at depth $d$. Its average against $\omega_x$ is exactly $q_{P_\Delta}$.
+
+\begin{proposition}
+For any $D\ge2d$, if $|x|\le(d+1)^{11/6}$ and $E_d(x)E_D(x)=1$, then $x$ has already entered a nonordinary cycle by its $d$th odd step.
+\end{proposition}
+\begin{proof}
+Negative inputs in this range miss the band by the proof of Theorem~\ref{thm:limits}. Suppose the first $d$ positive odd departures are distinct and none equals one. In increasing order they are at least $2i+1$, $1\le i\le d$. By convexity on each interval $[i,i+1]$,
+\[
+ \sum_{j<d}\log(1+1/(3U^j x))\le
+         \tfrac16\sum_{i=1}^d(i+1/2)^{-1}\le\tfrac16\log(d+1).
+\]
+Hence \eqref{eq:prod} gives $2^{D_d(x)}\le3^d(d+1)^2$, again missing the band. The only remaining case outside the conclusion has $U^dx=1$. Since $E_d(x)=1$ implies $J<B$,
+\[
+             D_D(x)=D_d(x)+2(D-d)>\gamma d+2(D-d)>8D/5,
+\]
+contrary to $E_D(x)=1$.
+\end{proof}
+
+\target{S}{The full sum at dyadic depths}
+For every $N\ge1$ prove
+\[
+        \sum_{k=0}^{N-1}\sum_{x\ {\rm odd}}\omega_x E_{2^k}(x)
+            \le\tfrac12+\frac{16}{\pi^2(1-2^{-11/6})}.
+\]
+This is a finite projection test by \eqref{eq:square}. All starts outside $\mathcal N$ together satisfy this budget. Each positive start outside $\mathcal N$ can be counted in the small range at most once. The mass at $|x|>R\ge1$ is at most $16/(\pi^2 R)$ by integral comparison. Summing the tails gives the stated bound. In contrast, any single nonordinary phase would contribute at every sufficiently large depth. Thus S suffices for the cycle step. D is still needed for escape.
+
+\heading{A stronger bound outside the extra basins.}
+For $S_N(x)=\sum_{k<N} E_{2^k}(x)$ and $x\notin\mathcal N$, the same argument gives $S_N(x)\le1+\lceil(6/11)\bits|x|\rceil$. Consequently
+\[
+        \sum_{x\notin\mathcal N}\omega_x 2^{S_N(x)}
+         \le4\sum_{x\ {\rm odd}}\omega_x |x|^{6/11}
+         \le\frac{32}{\pi^2}(1+11/5)
+\]
+by integral comparison. With any extra phase, the unrestricted sum would instead be at least a fixed positive multiple of $2^N$ for all large $N$.
+
+\newpage
+\section{An arithmetic sign at the third roots of unity}\label{sec:third}
+Write $q_d=q_{P_\Delta}$ and $q_d(3)$ for its twist on page~\pageref{sec:twist}. Let $E_d(x/3)$ denote the band test with the first $B+1$ parity bits of the $2$-adic integer $x/3$, including a possible zero tail. The signed reading
+\[
+             Z_d=\sum_{x\ {\rm odd}}\omega_x E_d(x/3)\cos(2\pi x/3)
+                  =\tfrac12(q_d/3-q_d(3))
+\]
+is finite in the form on the right. Indeed multiples of three have weight $q_d/9$ in the twisted test, and the cosine is $-1/2$ everywhere else.
+
+\begin{proposition}
+For $n=\omega[\mathcal N]$ one has
+\[
+ \lim_d (-2Z_d)
+   =\sum_{y\in\mathcal N}\omega_y\sum_{j\ge1}
+               \frac{j+1}{(2^{j+2}-1)y^j}
+   \ \ge\ \frac{\pi^2}{112}n^2 .
+\]
+\end{proposition}
+\begin{proof}
+For each odd $x\ne-1$, write $x=2^e y-1$ with $e\ge1$ and $y$ odd. The first odd step from $x/3$ lands at $y$. Its fixed cost preserves the limiting decisions in Theorem~\ref{thm:limits}. The exceptional input $-1/3$ reaches zero and misses the band. Thus by domination
+\[
+        \lim_d q_d(3)
+           =\sum_{y\in\mathcal N}\sum_{e\ge1}\omega_{2^e y-1}
+           =\sum_{y\in\mathcal N}\omega_y
+             \sum_{j\ge0}\frac{j+1}{(2^{j+2}-1)y^j}.
+\]
+The $j=0$ term is $n/3$. If $n>0$, put $c=4/\pi^2$ and $Y=4c/n$. The mass above $Y$ is at most $c/\lfloor Y\rfloor\le n/2$. Keeping just $j=1$ gives the result.
+\end{proof}
+
+\target{T}{The sign of one coefficient}
+Prove $\limsup_d Z_d\ge0$. The proposition would give C. Either D or another escape argument would then finish Collatz.
+
+The arithmetic calculation gives the opposite inequality unconditionally. It identifies a quantitative penalty for failure. Positivity of a measure does not force its individual cosine coefficients to be nonnegative.
+
+\newpage
+\section{Why shallower matching does not settle the lower bound}
+\label{sec:shallow}
+Return to L on page~\pageref{sec:match}. With $\lambda_d=d$ keep $t=2d$ but take $m=\lfloor\sqrt d\rfloor$ in place of $d$. Average over rows $a\equiv a_0\bmod2^m$, with $a_0=1$ or $5$. The arithmetic of the first $m$ bits can change the independent average at this depth. Can we first prove the matching lower and then move to the thinner cosets?
+
+\begin{proposition}
+At the stated $m$ the minimum of the common comparison tends to $1/2$ unconditionally at both $a_0=1$ and $a_0=5$.
+\end{proposition}
+\begin{proof}
+Negative fixed frequencies are eventually rejected. For $x>0$ fixed, Lemma~\ref{lem:arc} applies with $p_m(x/a_0)$ in place of $p_m(x)$. Since $p_m\le m$, the accepting proportion has lower limit at least $\Phi(-1/\sqrt2)$, where $\Phi$ is the standard normal distribution function. This follows from the binomial central limit theorem with $2d+\lfloor\bits x\rfloor+1-m$ trials. The estimate
+\[
+ \Phi(-1/\sqrt2)\ge \tfrac12-1/(2\sqrt\pi)>\tfrac12-\omega_1
+\]
+suffices. At $x=1$ the lower limit is at least $1/2$ since the odd gap is always two at $1$ and three at $1/5$.
+
+Fix a finite list of positive odd columns including 1. Their total mass tends to a number strictly below $1/2$. First assign the columns other than 1 successively to accepting rows, using any unused capacity. Their total demand is strictly below the lower bound for each one's available rows before assigning any. Then assign column 1, which has enough accepting capacity even after subtracting everything used so far. Complete the table by the normalized product of the remaining margins. This construction has bounded information for a fixed list. Indeed, the density ratio for any selected column is at most the reciprocal of its mass, and on the rest it is at most the reciprocal of the remaining mass. Theorem~\ref{thm:info} now gives the result by enlarging the list.
+\end{proof}
+
+At $a_0=5$, $m=d$ the column $187$ has limiting acceptance probability zero by the ratio $27/17$ on page~\pageref{sec:twist}. The matching upper is then at most $1/2-\omega_{187}$ in the limit. So an extrapolation from the preceding proposition must use additional arithmetic at the specific center $1$.
+
+\status{The exact optimization and the universal reductions above are paper results. No upper for C or D or lower for L has been established. The finite examples do not settle either open step.}
+\end{document}

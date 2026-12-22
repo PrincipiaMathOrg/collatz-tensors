@@ -1,12 +1,12 @@
 # Collatz tensors
 
-Twelve arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
+Thirteen arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
 
 **22 December 2026 · Open problem.** Both the exclusion of unbounded orbits and the exclusion of additional cycles remain open. The papers distinguish mathematical proofs of reductions, external inputs, finite evidence and unproved estimates. The papers have no Lean certification here.
 
 ## Which argument can reach every cycle?
 
-Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor and the inverse clocks in two follow-up rounds. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. This version needs a separate proof of boundedness.
+Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor, inverse clocks and Fourier clock projections in three follow-up rounds. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. This version needs a separate proof of boundedness.
 
 [Paper 09, pages 41–45](papers/09-inverse-histories.pdf#page=41) gives an elementary rank test. Select prefixes with $n$ ones whose multiplicative factor stays at least one, ending at length $K=\lfloor n\log_2 3\rfloor$. The two ranks count how many reach the next $n$ odd steps by $K$ or by $\lfloor8n/5\rfloor$ further steps. **Their difference tests all cycles.** The smaller rank tests escape. Proving that the larger rank is negligible compared with $\binom K n/K$ along a subsequence would prove full Collatz. This is [open obligation V](papers/09-inverse-histories.pdf#page=45). The reduction uses no density hypothesis.
 
@@ -25,13 +25,20 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 | 5 | [10 · Paired bases](papers/10-paired-bases.pdf) | 3.67 | 5.00 | 1.67 | 19 | Price divisibility on positive paths, or compress the correction numerator. |
 | 6 | [12 · Inverse clocks](papers/12-inverse-clocks.pdf) | 3.33 | 4.67 | 1.33 | 18 | Find a missing direction in a clock matrix, then prove D for simple paths. |
 | 7 | [03 · Digit addition](papers/03-digit-addition.pdf) | 2.67 | 4.67 | 2.00 | 18 | Build an injection with all auxiliary data charged, or bound a signed score. |
-| 8 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.33 | 4.67 | 1.33 | 15 | Bound the signed average of the rank score on actual odd trajectories. |
-| 9 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 2.67 | 5.00 | 1.00 | 14 | Prove that surviving words with high odd counts have no small initial lift. |
-| 10 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 5.00 | 1.00 | 14 | Cover each dyadic interval by meetings with smaller positive starts. |
-| 11 | [11 · Basin heights](papers/11-basin-tensors.pdf) | 2.33 | 5.00 | 1.00 | 13 | Control the inverse count for each integer at exponent $3/2$ and prove D for simple paths. |
-| 12 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
+| 8 | [13 · Fourier clock projections](papers/13-clock-projections.pdf) | 3.33 | 5.00 | 1.33 | 17 | Prove a half bound for one projection, or a lower bound on a common comparison. |
+| 9 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.33 | 4.67 | 1.33 | 15 | Bound the signed average of the rank score on actual odd trajectories. |
+| 10 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 2.67 | 5.00 | 1.00 | 14 | Prove that surviving words with high odd counts have no small initial lift. |
+| 11 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 5.00 | 1.00 | 14 | Cover each dyadic interval by meetings with smaller positive starts. |
+| 12 | [11 · Basin heights](papers/11-basin-tensors.pdf) | 2.33 | 5.00 | 1.00 | 13 | Control the inverse count for each integer at exponent $3/2$ and prove D for simple paths. |
+| 13 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
 
 Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the four ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
+
+## What remains after subtracting two clocks
+
+[Paper 13](papers/13-clock-projections.pdf) uses one flat vector and two sets of Fourier frequencies. Each frequency is an odd starting integer. Select it if the orbit completes a prescribed number of odd moves by a deadline. Negative integers and escaping positive orbits eventually pass both deadlines. All ordinary starts eventually miss both. **The difference retains exactly the positive basins of additional cycles in the limit.** [Page 4](papers/13-clock-projections.pdf#page=4) gives the two sufficient upper bounds.
+
+[Pages 6–10](papers/13-clock-projections.pdf#page=6) adapt the harmonic amplitude from the [annular comparison in the Hodge manuscript](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L15693-L15878). We solve the common comparison for commuting projections. At fixed positive amplitude, real symmetry alone forces a cost strictly above the required half for either individual projection. [The lower bound L](papers/13-clock-projections.pdf#page=16) asks how much mass can be assigned at nearby embeddings. That lower remains open. [The trit test T](papers/13-clock-projections.pdf#page=20) would exclude extra cycles from the sign of one coefficient.
 
 ## What changes when a word closes up
 
@@ -148,8 +155,9 @@ The first command shows the first eight examples. The second runs those examples
 | [Cyclic algebra](checks/cyclic_algebra.py) | Ranks after closing the word, coefficient identities and commuting substitutions |
 | [Erased readings](checks/erased_readings.py) | Finite part of the uniform estimate, minors on small words and the two rational controls |
 | [Inverse clocks](checks/inverse_clocks.py) | Both controls, the diagonal on repeated turns, clock matrices, local ranks and the weighted transfer |
+| [Fourier clock projections](checks/angular_trace.py) | Binary labels, coset multiplicities, conjugate scalings, one-sided intervals and the positive controls on fifths |
 
-To rebuild the twelve papers and the review, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
+To rebuild the thirteen papers and the review, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
 ## Sources and scope
 

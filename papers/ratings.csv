@@ -101,3 +101,6 @@ basin,geometry,11,2,5,1,10
 clocks,arithmetic,12,3,5,1,5
 clocks,dynamics,12,4,5,1,5
 clocks,geometry,12,3,4,2,4
+projections,arithmetic,13,3,5,1,6
+projections,dynamics,13,4,5,1,5
+projections,geometry,13,3,5,2,5
