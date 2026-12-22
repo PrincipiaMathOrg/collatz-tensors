@@ -10,6 +10,8 @@ Three Astra reviewers each assessed [the first ten constructions](https://github
 
 [Paper 09, pages 41–45](papers/09-inverse-histories.pdf#page=41) gives an elementary rank test. Select prefixes with $n$ ones whose multiplicative factor stays at least one, ending at length $K=\lfloor n\log_2 3\rfloor$. The two ranks count how many reach the next $n$ odd steps by $K$ or by $\lfloor8n/5\rfloor$ further steps. **Their difference tests all cycles.** The smaller rank tests escape. Proving that the larger rank is negligible compared with $\binom K n/K$ along a subsequence would prove full Collatz. This is [open obligation V](papers/09-inverse-histories.pdf#page=45). The reduction uses no density hypothesis.
 
+[Pages 46–52](papers/09-inverse-histories.pdf#page=46) use the integral crossing identity from [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L15-L41). Splitting the tensor into two terms measured on different cuts saves about 10.8% of the full exponent, even with every placement allowed. A sharp inequality over any field shows how much cancellation this forces between different prefixes. [H on page 52](papers/09-inverse-histories.pdf#page=52) asks for a bound on the cancellations that return to their starting prefix.
+
 [Paper 09, pages 26–40](papers/09-inverse-histories.pdf#page=26), gives a different test that handles both questions together. Take all odd $u$ between 1 and $3^n$, start at $u\cdot 3^{-n}\bmod 2^{2n+1}$, and read parity after $2n$ shortcut steps. Under the stated real density input, Collatz is equivalent to the lower limit of the fraction of ones being at most $1/2$. The conditional proof is on [pages 34–36](papers/09-inverse-histories.pdf#page=34). **The upper bound is open.**
 
 Read the [comparative review](papers/00-review.pdf) for the intuition and missing steps in five approaches on pages 2–6. The [individual scores](papers/README.md#how-the-ranking-was-made) and [raw data](papers/ratings.csv) include the earlier reviews, which focused on both types of failure.
@@ -138,6 +140,7 @@ The first command shows the first eight examples. The second runs those examples
 | [Cycle controls](checks/cycle_controls.py) | Entropy comparisons and exact rotations in the collision example |
 | [Survival checks](checks/survival.py) | Inverse probabilities, rational bounds for the three classes, a denominator-five control and simultaneous integer intervals |
 | [Basin tensors](checks/basin_tensors.py) | Concentration, dual codes, weighted inverse paths and the rational control |
+| [Shifted crossing](checks/shifted_crossing.py) | Fermion fields, the integer Pascal inverse, both matrix cuts on the physical digits, and equality over the rationals and modulo two |
 | [Positive bridges](checks/critical_bridges.py) | Placement on the rational grid, both ranks by three exact readings and a cycle on fifths |
 | [One parity bit](checks/central_grid.py) | Weight blocks, exact durations, signed differences, the pre- and post-landing split and the denominator 31 control |
 | [Interval packing](checks/annulus.py) | Exact binomial sums, variable times, odd endpoint addresses and a rational lap |

@@ -1394,4 +1394,199 @@ For $q=5$, the point $347/5$ returns after gaps
 $(1,1,1,1,3,1,1,1,1,2,2,4,1,2,1,2,2)$.
 The mean $27/17$ lies strictly between $\ratec$ and $8/5$. The atom persists, so both the cycle and full bounds fail for this denominator.
 The \code{critical_bridges}{exact replay} tests placement, rank and this control.
+
+\newpage
+\section{How much does changing the cut save?}\label{sec:shifted}
+\newcommand{\euclidfile}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/}
+\newcommand{\crank}{\mathcal R}
+
+The preceding test needs a rank upper bound. One way to economize is to divide the digits between four sites and allow two different matrix arrangements, or cuts, in the same sum. This is the setting of the integral crossing identity in \href{\euclidfile curvature.tex\#L15-L41}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}}. We first use its shifted coefficient to get a strict saving, with the original integer digits. We then measure exactly which cancellations this forces between different prefixes.
+
+Take any subset of the bridge incidences of page~\pageref{eq:bplace} with $q=1$. In each column retain the whole prefix, the one at $K$, and a fixed number of subsequent bits. The subset can come from either rank test on page~\pageref{th:bridge}, or from the difference by using the longer words and retaining only $K<D_n(y)\le J$. Let $N$ count its rows. Put
+\[
+ L=\theta K,\qquad \lambda=(4-\sqrt{2})/7,\qquad
+ h=(2+3\sqrt{2})/7=0.8918058\ldots .
+\]
+Split each prefix at the first $t$ for which
+$-p_t\lgx a-(t-p_t)\lgx(1-a)\ge\lambda L$.
+This is the negative log probability of the first $t$ letters under independent Bernoulli$(a)$ sampling. At $t=K$ it is $L+O(1)$, so the split exists for large $n$. Use the four labels
+\[
+ \begin{array}{ll}
+ A=u\bmod 2^t, & B=\text{first $t$ letters},\\
+ C=\lfloor u/2^t\rfloor,&D=\text{remaining letters}.
+ \end{array}
+\]
+Preserve all lengths, including leading zeros. Let $T$ denote the resulting four-index incidence tensor in this section. Use the ranks
+\[
+ r_+(X)=\rank X_{AC\mid BD},\qquad r_-(Y)=\rank Y_{AD\mid BC}.
+\]
+
+\begin{theorem}\label{th:controllers}
+Over every field $r_+(T)=r_-(T)=N$. Using the integral crossing theorem, there is an integer identity
+\[
+     T=X+Y,\qquad \crank:=r_+(X)+r_-(Y)\le2^{hL+o(K)}
+\]
+simultaneously over all fields, uniformly in the selected subset.
+\end{theorem}
+
+\newpage
+\subsection{Where the shift comes from}\label{sec:fermi}
+
+We state the input and explain the coefficient that will pay for the original digits. For $s,v>0$ put $S=s^2+v^2$. Start with
+\[
+              \sum_{x,z}e_x^A\otimes e_x^B\otimes e_z^C\otimes e_z^D,
+\]
+where the two alphabet sizes are at most $2^{sL+O(1)}$ and $2^{vL+O(1)}$. For any fixed $|\Delta|<S$ the
+\href{\euclidfile curvature.tex\#L15-L41}{shifted crossing theorem} splits this into two integer tensors of respective ranks
+\[
+      r_+\le 2^{L\sqrt{S+\Delta}+o(K)},\qquad
+      r_-\le 2^{L\sqrt{S-\Delta}+o(K)} .
+\]
+The manuscript gives dimensions with logarithms $sL+o(L),vL+o(L)$. Use scale $(1+\epsilon)L$ first, restrict both copies of each alphabet, then send $\epsilon$ to zero with increasing thresholds.
+
+\heading{Mechanism of the \href{\euclidfile crossing-appendix.tex\#L1-L182}{integral construction}.}
+A state is a finite set $I$ of modes $i\ge0$ with energy $h_I=\sum_{i\in I}(i+1/2)$. Write $c_i$ for exterior multiplication by $e_i$ and $a_i$ for signed deletion. Form
+\[
+ \psi(z)=\sum_{i\ge0}(c_i z^i+a_i z^{-i-1}),
+ \qquad Y_I(z)={:}\prod_{i\in I}\partial_z^{(i)}\psi(z){:}
+\]
+in increasing order, with divided derivatives. The colons move creations to the left using permutation signs. A coefficient at power $b$ increases energy by $b+h_I$.
+
+For equally large nonempty $I,J$, multiply the signed commutator of $Y_I(z),Y_J(w)$ by $(z-w)^{h_I+h_J-1}$. Extract $z^{-\sigma-1}w^\sigma$. Only complete pairings remain. Their matrix is, up to row signs, the determinant of $\bigl(\binom{i+j}{i}\bigr)_{i\in I,j\in J}$ times the identity on the input state. The Pascal factorization of the binomial matrix and Cauchy--Binet give an integral inverse on sets of bounded energy. Indeed the triangular minors vanish unless the column indices are componentwise bounded by the row indices. The inverse acts at one site.
+
+\newpage
+For $h_I,h_J\le H$ and input energy at most $E$, taking the multiplier term with $w$-degree $b$ bounds the intermediate energy by
+\[
+     E+h_J+\sigma-b\qquad\text{or}\qquad E-h_J-\sigma+b
+\]
+in the two orders. These are bounded by $E+H+\sigma$ and $E+H-\sigma$, respectively. The number of states up to energy $x$ has logarithm $c\sqrt{x}+o(\sqrt{x})$, for a constant $c>0$. The other indices have polynomial range. Thus $H=(sL/c)^2$, $E=(vL/c)^2$ and $\sigma=\lfloor\Delta L^2/c^2\rfloor$ give the two square roots. This is the step that permits unequal budgets for the two cuts.
+
+\subsection{Restoring the integer digits}
+
+\begin{proof}[Proof of Theorem~\ref{th:controllers}]
+By triangular inversion $A$ and $B$ determine each other. The row $AC$ determines the entire word. The word $BD$ determines the row since $2^{K+1}>3^n$. Therefore $AD$ and $BC$ also determine the whole entry. The two matrices are partial permutation matrices.
+
+Separate the entries into blocks by $t,p_t$ and the endpoint $y$ at time $K$. There are only $O(n^3)$ blocks since $y\le2(1+n/3)$. Within a block put $x=B$ and let $z$ be the rest of the first $K$ letters. Every possible $x$ has negative log probability $\lambda L+O(1)$ since the last increment is bounded. For $z$ this value is $(1-\lambda)L+O(1)$. Summing probabilities bounds their alphabet sizes as required with $s=\lambda$, $v=1-\lambda$.
+
+Start with the product of two identities on page~\pageref{sec:fermi} and its shifted split. Append the fixed continuation from $y$ at site $D$. Apply to $AC$ the map
+\[
+ e_x\otimes e_z\ \longmapsto\
+ \begin{cases}
+ e_{u\bmod 2^t}\otimes e_{\lfloor u/2^t\rfloor}&
+       \text{if this entry is selected in the block},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+Here $u$ is given by \eqref{eq:bplace}. The map is local on the first cut. On the second it is a sum over $x$ of products of two local maps, because the low bits depend only on $x$. Thus only the second rank pays the factor $2^{\lambda L+O(1)}$.
+
+\newpage
+Equate $\sqrt{S+\Delta}$ and $\lambda+\sqrt{S-\Delta}$. The common value is
+\[
+ \frac{\lambda+\sqrt{3\lambda^2+4(1-\lambda)^2}}2 .
+\]
+Its minimum is $h$ at the stated $\lambda$. The shift $\Delta=h^2-S$ is admissible as $S-\Delta=(h-\lambda)^2>0$. Summing blocks costs $O(\log n)$ in the logarithm. This finishes the proof.
+\end{proof}
+
+\section{The price of cancelling different prefixes}\label{sec:crossprice}
+
+The rank saving works even when every placement is retained. By the atom at $3$, both full ranks then have logarithm $L-O(\log K)$. Thus a saving in two different cuts is compatible with the entire obstruction in V. We next measure only those entries which cancel between different prefixes.
+
+\begin{lemma}[Weighted block ranks]\label{lem:blkrk}
+Let $Z=(Z_{ij})_{1\le i,j\le m}$ be a matrix over any field, with arbitrary row and column block sizes. For $u_i,v_i\ge0$ and integers $0\le p_i\le\rank Z_{ii}$,
+\[
+ \left(\sum_i\sqrt{u_i v_i}\,p_i\right)^2
+ \le \rank Z\left(\sum_i u_i v_i p_i+
+              \sum_{i\ne j} u_i v_j\rank Z_{ij}\right).
+\]
+\end{lemma}
+\begin{proof}
+Restrict the domain of block column $i$ to a $p_i$-dimensional space on which $Z_{ii}$ is injective. This puts the desired rank on the diagonal and cannot increase any other rank. Call the restricted matrix $Z$ again.
+
+First take all weights one. Put $P=\sum_i p_i$, $S=\sum_{ij}\rank Z_{ij}$ and $r=\rank Z$. Suppose $S>0$. Select a random principal subarray of blocks, retaining each index independently with probability $b$. Its rank is at most $r$. Setting its off-diagonal blocks to zero raises rank by at most the sum of their ranks. Taking expectations gives $bP\le r+b^2S$. At $b=P/(2S)$ we get $P^2\le4rS$. These three quantities multiply under tensor products with the induced block structure. Applying the estimate to tensor powers and taking roots removes the factor four.
+
+\newpage
+For general weights, take the $k$th tensor power. Group index strings by their multiplicities of the $m$ symbols. Keep the same group on the rows and columns, choosing one of largest weighted diagonal sum. We keep at least $(k+1)^{-m}$ of $(\sum_i\sqrt{u_i v_i}\,p_i)^k$. The products of row weights and of column weights are separately constant on this group. Thus the unweighted inequality there gives the weighted one. Its rank is at most $r^k$, and the weighted sum of block ranks is at most the $k$th power of the full one. Take $k$th roots and send $k$ to infinity.
+\end{proof}
+
+\subsection{A return condition on the cancelled blocks}
+
+Identify $A$ with $B$ by inversion so $T$ is block diagonal in these labels. The following applies to any such tensor. Write
+\[
+ n_i=\rank T_{ii},\qquad N=\sum_i n_i,\qquad T=X+Y,\qquad
+ \crank=\rank(X_{ij})_{ij}+\rank(Y_{ij}^{\mathsf T})_{ij}.
+\]
+The transpose acts inside each block. Drop indices with $n_i=0$, which can only lower the ranks. For $i\ne j$ put
+$m_{ij}=\rank X_{ij}=\rank Y_{ij}$, since $X_{ij}=-Y_{ij}$. Define
+\[
+ m_{ii}=0,\qquad M=\sum_{ij}m_{ij},\qquad G_{ij}=m_{ij}/n_i .
+\]
+The real nonnegative matrix $G$ has spectral radius $\rho(G)$, taken as zero for the empty array.
+
+\begin{theorem}\label{th:crossprice}
+For all nonnegative $u_i,v_i$ and every field,
+\[
+ \left(\sum_i\sqrt{u_i v_i}\,n_i\right)^2
+ \le \crank\left(\sum_i u_i v_i n_i+
+              2\sum_{i\ne j}u_i v_j m_{ij}\right).
+\]
+In particular
+\[
+ \boxed{\quad N^2\le\crank(N+2M),\qquad
+                N\le\crank(1+2\rho(G)).\quad}
+\]
+\end{theorem}
+
+\newpage
+\begin{proof}
+Choose integers $p_i\le\rank X_{ii}$ and $q_i\le\rank Y_{ii}$, both nonnegative, with $p_i+q_i=n_i$. Apply Lemma~\ref{lem:blkrk} to $X$ and to the blockwise transpose of $Y$. Add the two square roots and use Cauchy--Schwarz. The first consequence uses unit weights.
+
+For $v>0$ use $u_i=v_i/(v_i+2(Gv)_i)^2$ to obtain
+\[
+                 \crank\ge\sum_i\frac{n_i}{1+2(Gv)_i/v_i}.
+\]
+For any $s>\rho(G)$ take $v=\sum_{j\ge0}(G/s)^j{\bf1}$. Then $Gv<s v$, which proves the second consequence by letting $s$ decrease.
+\end{proof}
+
+A block with $m_{ij}>0$ gives an arrow $i\to j$. After grouping mutually reachable prefixes and ordering the groups, $G$ is block triangular. Arrows outside directed circuits therefore do not affect $\rho(G)$. In particular one-way cancellation alone never gives $\crank<N$.
+
+\heading{A second check over the reals.}
+For a partial permutation in both cuts, pairing $T$ with $X$ and $Y$ in their respective cuts gives
+\[
+   N\le \sqrt{r_+(X)}\|X\|_F+\sqrt{r_-(Y)}\|Y\|_F,\qquad
+   N^2\le\crank(\|X\|_F^2+\|Y\|_F^2).
+\]
+Indeed $T$ has operator norm at most one and the nuclear norm is at most the Frobenius norm times the square root of the rank. If $N$ is a fixed fraction of $|\ballotset_n|$, the rank saving of Theorem~\ref{th:controllers} requires an exponentially large ratio of the squared norm sum to $N$. The block theorem makes a related assertion even modulo two, counting only ranks of mismatched blocks.
+
+\heading{What would help.}
+One can look for an order on the actual prefixes in which expensive corrections always point forward. It would suffice to limit the weight of the remaining returns, including paths of length two. The following example shows why the needed saving must come from an extra property of the construction.
+
+\newpage
+\subsection{Equality with coefficients of size one}
+
+Let $m=2k\ge2$, $d=\binom{m}{k}$. On the degree-$k$ exterior power of a space with basis $e_1,\ldots,e_m$, take
+\[
+           X_{ij}=a_i c_j,\qquad Y_{ij}=c_j a_i .
+\]
+The anticommutation identity gives $T_{ij}=\ind_{i=j} I_d$ over every field. The matrix $(X_{ij})$ factors through degree $k+1$ and has exactly that dimension as rank. Indeed the creation images span and the joint deletion map is injective there. In the usual ordered subset bases $Y_{ij}^{\mathsf T}=c_i a_j$, giving the dimension of degree $k-1$ by the same argument. For $i\ne j$ the $k$-sets containing $i$ and omitting $j$ produce distinct nonzero outputs of $X_{ij}$, and all others vanish. Hence
+\[
+ \begin{split}
+ N&=md,\qquad \crank=2d\,\frac{m}{m+2},\\
+ M&=m(m-1)\binom{m-2}{k-1}=k^2d,\qquad \rho(G)=M/N=k/2.
+ \end{split}
+\]
+The last equality uses constant row sums. Both boxed bounds of Theorem~\ref{th:crossprice} are equalities, even as $\crank/N\to0$. The squared norm sum over the reals is $N+2M$, also sharp.
+
+\target{H}{A bound for cancellations that return}
+For the selected tensor of $\bcount_n(J)$, prove that on an unbounded sequence there are splits, over fields of one's choice, satisfying
+\[
+            \crank(1+2\rho(G))=o(|\ballotset_n|).
+\]
+It suffices to bound $\crank=o(|\ballotset_n|)$ and $\crank M=o(|\ballotset_n|^2)$ on the same sequence. For the split from Theorem~\ref{th:controllers}, a strict upper below $1-h$ for $\limsup L^{-1}\lgx(1+\rho(G))$ along a subsequence suffices.
+
+\begin{corollary}
+H implies V and full Collatz. Applied just to the difference of the two tests, H excludes every additional cycle. For the shorter test it excludes escape.
+\end{corollary}
+This follows from the boxed bounds and Theorem~\ref{th:bridge}. Conversely whenever the corresponding count is $o(|\ballotset_n|)$, the unrestricted split $(T,0)$ works. The return bound for the shifted construction is open.
+
+\sources{The \code{shifted_crossing}{integer replay} checks both orders, the Pascal inverse, the physical digits and the equality family. Its small ranks do not test the asymptotic exponent.}
 \end{document}

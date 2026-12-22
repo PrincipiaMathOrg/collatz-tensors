@@ -13,7 +13,7 @@ if __name__ == "__main__":
                  "inverse_histories", "paired_bases", "cycle_controls",
                  "survival", "basin_tensors", "inverse_clocks",
                  "annulus", "vertical", "cyclic_algebra", "erased_readings",
-                 "central_grid", "critical_bridges"):
+                 "central_grid", "critical_bridges", "shifted_crossing"):
         print(f"Running {name}", flush=True)
         subprocess.run([sys.executable, "-E", "-B", f"checks/{name}.py"],
                        cwd=root, check=True)
