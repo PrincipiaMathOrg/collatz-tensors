@@ -27,6 +27,12 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 
 Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the four ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
 
+## What changes when a word closes up
+
+[Paper 02, pages 6–16](papers/02-semigroup-multiplication.pdf#page=6) computes the rank lost on closing a chain of carries. [Pages 9–11](papers/02-semigroup-multiplication.pdf#page=9) compare scored exterior powers at three points and the incremental cost of a linear reading at each prime. The same reduced denominator determines both measurements.
+
+With any two equations erased, the sum of the independent inputs still carries **more than $2K/5$ bits** on every positive-gap word with $K\ge2$ odd steps and $2^S>3^K$. A genuine additional cycle would leave zero bits after either equation was restored. Two denominator-five words disprove a proposed bound on this change. [Obligation C](papers/02-semigroup-multiplication.pdf#page=16) instead asks for decay of a weighted sum of repeated measurements. E would handle escape.
+
 ## A length test for every cycle
 
 [Paper 09, pages 20–25](papers/09-inverse-histories.pdf#page=20) measures the same intervals by starting and ending integer. At each odd endpoint the intervals from its own cycle tile the test interval exactly. If the total length in every starting row also fit, the last interior term would have the same binary denominator across the cycle. That would put every odd phase within a factor of $4/3$ of the others. Any growing step between odd phases exceeds a factor of $3/2$.
@@ -35,7 +41,7 @@ The open upper bound **B** on page 24 would exclude all additional cycles. A dif
 
 [Paper 03, pages 14–23](papers/03-digit-addition.pdf#page=14) asks whether the carries of a proposed lap vanish at a specified binary height. It proves two limitations of monotone scores on short windows. The test **Y** ties height to period and remains open.
 
-Both additions came after the ratings above.
+These additions and the cyclic algebra in Paper 02 came after the ratings above.
 
 ## What one integer can reveal about an entire cycle
 
@@ -130,6 +136,8 @@ The first command shows the first eight examples. The second runs those examples
 | [Basin tensors](checks/basin_tensors.py) | Concentration, dual codes, weighted inverse paths and the rational control |
 | [Interval packing](checks/annulus.py) | Exact binomial sums, variable times, odd endpoint addresses and a rational lap |
 | [Carry windows](checks/vertical.py) | Finite lift identities, tests at a single height and samples from a real parameter |
+| [Cyclic algebra](checks/cyclic_algebra.py) | Ranks after closing the word, coefficient identities and commuting substitutions |
+| [Erased readings](checks/erased_readings.py) | Finite part of the uniform estimate, minors on small words and the two rational controls |
 | [Inverse clocks](checks/inverse_clocks.py) | Both controls, the diagonal on repeated turns, clock matrices, local ranks and the weighted transfer |
 
 To rebuild the twelve papers and the review, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.

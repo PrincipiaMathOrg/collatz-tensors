@@ -14,7 +14,9 @@ The [comparative review, pages 2–6](00-review.pdf#page=2), starts with the int
 
 After the fourth round, [page 13 of the review](00-review.pdf#page=13) adds the intuition for a stopped inverse-history test, a harmonic comparison of three classes and an obstruction for potentials built from binary blocks. The [survival checks](../checks/survival.py) verify the new constants and integer examples. The scores retain their original scope.
 
-Two additions follow all the votes. [Interval packing in 09](09-inverse-histories.pdf#page=20) gives a cycle test with all overlaps counted. [The carry calculation in 03](03-digit-addition.pdf#page=14) gives a test at a single height for each length and odd count and two obstructions to proving it by local monotonicity. Their checks are [annulus.py](../checks/annulus.py) and [vertical.py](../checks/vertical.py).
+Three additions follow all the votes. [The cyclic algebra in 02](02-semigroup-multiplication.pdf#page=6) gives a rank test on every period. The [three-point exterior tensor and linear readings](02-semigroup-multiplication.pdf#page=9) see the same reduced denominator. Any two erased equations leave more than $2K/5$ bits. The upper with all readings present is open. See [cyclic_algebra.py](../checks/cyclic_algebra.py) and [erased_readings.py](../checks/erased_readings.py).
+
+[Interval packing in 09](09-inverse-histories.pdf#page=20) gives a cycle test with all overlaps counted. [The carry calculation in 03](03-digit-addition.pdf#page=14) gives a test at a single height for each length and odd count and two obstructions to proving it by local monotonicity. Their checks are [annulus.py](../checks/annulus.py) and [vertical.py](../checks/vertical.py).
 
 ## Read by proof obligation
 
@@ -23,7 +25,7 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 | ID | Paper | Source | Sufficient options | Qualifications |
 |---|---|---|---|---|
 | 01 | [Affine residues](01-affine-residues.pdf) | [TeX](01-affine-residues.tex) | A p. 2 **or** B p. 5 | A is an exact coverage problem. B is sufficient. |
-| 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | [TeX](02-semigroup-multiplication.tex) | S p. 4 **or** M p. 5 | S is equivalent. M is sufficient. |
+| 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | [TeX](02-semigroup-multiplication.tex) | S p. 4 **or** M p. 5 **or** C and E p. 16 | S is equivalent. M is sufficient. C is equivalent to cycle exclusion. |
 | 03 | [Digit addition](03-digit-addition.pdf) | [TeX](03-digit-addition.tex) | I p. 2, S p. 4, **or** V p. 4 | C p. 7 also needs P and D. Y p. 14 excludes cycles and still needs boundedness. Pages 10–13 and 15–23 give obstructions to local scores. |
 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | [TeX](04-walsh-parity.tex) | T p. 5 | W p. 3 also needs G and D. |
 | 05 | [First crossings](05-first-crossings.pdf) | [TeX](05-first-crossings.tex) | S or P p. 4, A p. 9, **or** J p. 12 | E **and** C p. 7 give another route. |

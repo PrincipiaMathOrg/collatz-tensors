@@ -1,8 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage{collatzpaper}
 \begin{document}
-\paper{02}{Semigroup multiplication}{Two quotients of an odd orbit semigroup}
-\abstracttext{Multiplication by one monomial has ranks $r_M$ and $r_L$ in two finite quotients. A carry can disappear before the last date, so forbidding all carries can give the wrong rank. We give a two-step calculation where this distinction reverses the sign of a reference mean. The calculation leads to a sufficient signed estimate on the 64 odd residue classes modulo 128. The estimate concerns their time averages on actual integer orbits and remains open.}
+\paper{02}{Semigroup multiplication}{Multiplication on a word and on a circle}
+\abstracttext{A recovered carry reverses the sign of a two-step reference mean. Closing the word gives a different multiplication. We compute its ranks and measure the same denominator by exterior powers and by linear readings at finite places. Erasing any two equations leaves more than $2K/5$ bits on a word of $K$ odd steps. The required upper bound after restoring them remains open.}
 
 \section{Two slices of one multiplication law}
 For an odd positive integer $x$ put
@@ -184,4 +184,329 @@ For the strict inequalities let $l=162557/200000$ and $v=l+10^{-5}+2^{-14}$. Sum
 
 \status{Both reference signs are exact. Neither proves the upper bound for ordinary starts. S and M are separate routes. Only S has an equivalence proof here.}
 \sources{See the \src{reversal-semigroup}{original semigroup argument}, its \baselinecheck{atgd_reversal_semigroup}{finite checks}, and \code{paper_cases}{the companion checks} for the new tables, ranks and rational inequalities.}
+\newpage
+\section{Closing the two ends of the word}
+
+\heading{The idea.}
+If the word closes up at an integer, adding one to every digit becomes invisible on a large part of the algebra. Try to see this operation in three ways. First use the rank of a difference of two multiplications. Then use the scored exterior powers of arithmetic tensor geometry. Finally give every phase an independent input and measure the extra cost of their sum, prime by prime. We will prove a lower bound for this last cost with \emph{any two} equations removed. Recovering even a small positive cost with all equations present would rule out a cycle.
+
+From now on $K$ is the number of odd steps and $S=\sum_i g_i$ the number of shortcut steps. The semigroup on page 1 will no longer be needed. Keep $P_i,W_i,B,L,M$ from that page with $p=K$ and assume
+\[
+ L=2^S>M=3^K,\qquad D=L-M,\qquad
+ (Az)_i=q_i z_{i+1}-3z_i,\qquad X=A^{-1}{\bf1},
+\]
+with indices modulo $K$. For $K=1$ use $A=(q_0-3)$. Then $|\det A|=D$, and $A^{-1}$ has positive entries. Indeed, on solving $Az=a$ forward, $Dz_0=\sigma(a)$, and rotation gives the other rows. We have $X_0=B/D$. All $X_i$ are integral if and only if $D\mid B$, since each $q_i$ is a unit modulo $D$. In this case all $X_i$ are odd, and the equations give the prescribed \emph{exact} valuations. Thus a divisibility test detects a genuine orbit, possibly repeated.
+
+Over any field $k$ consider
+\[
+ R=k[T_0,\ldots,T_{K-1}]/(T_i^{q_i}-T_{i+1}^3)_{i\bmod K},
+ \quad \mathcal B=\prod_iT_i,\qquad E=\prod_iT_i^{q_i-1}.
+\]
+Let $C$ denote multiplication by $\mathcal B$. Here a carry at the last digit goes back to the first digit. It is never killed at that boundary.
+
+\begin{theorem}[Cyclic rank]\label{th:ring}
+The block digits $0\le a_i<q_i$ give a basis of $R$. One has
+\[
+ \rank C^2=D+1,\quad \rank C^3=D,\quad
+ \rank(C^3-C^{3+d})=D-\gcd(D,dB) \quad(d\ge1).
+\]
+Moreover $\mathcal B^3=E$ if and only if $D\mid B$. At $d=1$ the difference rank is either zero or at least $4D/5$.
+\end{theorem}
+
+The algebraic assertions also hold for even divisors $q_i$ prime to three with $L=\prod_iq_i>M$. Only powers of two give the required Collatz transitions.
+
+\newpage
+\section{Proof of the cyclic rank formula}
+\begin{proof}[Proof of Theorem~\ref{th:ring}]
+Choose positive real $h_i$ so that $q_i h_i/(3h_{i+1})=(L/M)^{1/K}$. The ratios multiply correctly. Replacing $T_i^{q_i}$ by $T_{i+1}^3$ decreases the weight $\sum h_i a_i$ by at least a fixed positive amount. Two legal moves at distinct sites can be done in either order with the same result. Induction on the maximum remaining number of moves proves uniqueness of the stable form. The linear normal form map fixes the box monomials and kills every defining binomial times every monomial. This proves the basis assertion.
+
+Split $R$ as the direct sum of the stable image and stable kernel of powers of $C$. Both are ideals. On the first factor $\mathcal B$ is invertible. This factor is the localization inverting $\mathcal B$, hence every $T_i$. In the Laurent ring the exponents are identified by the columns of $A$, so this is the group algebra of
+\[
+          \ZZ^K/A\ZZ^K \simeq \ZZ/D\ZZ,\qquad
+                    a\longmapsto\sum_i W_i a_i\bmod D .
+\]
+Indeed, the weights kill the relations modulo $D$, $W_0$ is a unit there, and the index is $D$. On this factor $\mathcal B$ acts as translation by $B$ and $E=\mathcal B^2$ by multiplication of the defining relations. Translation by $dB$ has $\gcd(D,dB)$ cycles. The kernel of identity minus that translation consists of the vectors constant on each cycle, in every characteristic.
+
+On the remaining factor every $T_i$ is nilpotent. A sufficiently high power of any one is divisible by $\mathcal B$, by following the relations around the circle. Thus all monomials of sufficiently high weight vanish here. Carrying $T_{i+1}^3$ to $T_i^{q_i}$ strictly \emph{increases} weight and so reduces each monomial to zero or a trit monomial. The latter span, and their number $M=L-D$ is the dimension. They are a basis.
+
+The top trit monomial $\mathcal B^2$ is therefore nonzero and is annihilated by each variable, by weight. In particular $\mathcal B^3=0$ on this factor. Also $E=0$ since its weight exceeds that of $\mathcal B^2$ by $\sum_i(q_i h_i-3h_{i+1})>0$. This proves the formulas. A nontrivial divisor of $D$ is at least five, giving the gap.
+\end{proof}
+
+\heading{One carry is inconclusive.}
+For $q=(2,2,4,4,4)$ the rank of $C$ on the nilpotent factor is $42$, compared with $2^5=32$ for the trit quotient on page 2. On $q=(2,2,2,2,4,4,2,4,10)$ it is $1718$ compared with $512$. In the latter case $D=797$, $X_0=31$ and $C^3=C^4$. The appearance of 10 matters. This integral return is outside the powers of two.
+
+\newpage
+\section{A coefficient seen from two primes}
+
+Let $t_i=q_i-1$ and let $\ell$ read the coefficient of $E=T^t$ in the block basis. For any exponent vector $a\ge0$,
+\begin{equation}
+ \ell(T^a)=1\quad\Longleftrightarrow\quad
+       a-t=Az\quad\text{for some }z\in\ZZ_{\ge0}^K .        \label{eq:top}
+\end{equation}
+The forward carries give necessity, with $z_{i+1}$ counting moves at $i$. Conversely, if these counts are prescribed by the equation, the first move exceeding one of them would find at most $q_i-1$ counters at its site. At termination the actual counts $z'\le z$ satisfy $t+A(z-z')\le t$. Positivity of $A^{-1}$ gives $z'\ge z$. The pairing $(f,g)\mapsto\ell(fg)$ is nondegenerate. Pair a maximal weight term of $f$ with its exponent complement in the box. Lower terms cannot contribute, and a term tied in weight can contribute only by reaching $E$ without a move.
+
+For $m\ge2$ prime to $D$ choose $r\in\{0,\ldots,m-1\}^K$ by $Ar\equiv a-t\bmod m$ and put
+\[
+                  J_m(a)=t+(a-t-Ar)/m.
+\]
+This is nonnegative since the entries of $mJ_m(a)$ are multiples of $m$ at least $-(m-1)$. Writing $z=r+mz'$ in \eqref{eq:top} gives
+\[
+          \ell(T^{a+mv})=\ell(T^{J_m(a)+v})\qquad(v\ge0).
+\]
+Thus on monomials we have the adjoint of the substitution $T_i\mapsto T_i^m$. Even before taking normal forms, $J_mJ_n=J_{mn}$, by the unique digit decomposition $r^{(n)}+n r^{(m)}$. At two, with $b_i=a_i\bmod 2$, the formula is
+\[
+           J_2(a)_i=(a_i+q_i b_{i+1}+3(1-b_i)-1)/2.
+\]
+At three, $r_{i+1}=q_i^{-1}(a_i-t_i)\bmod3$. Thus the adjacent inputs come from opposite directions.
+
+Since $3{\bf1}-t=A(X-{\bf1})$, on an integral return one has
+\[
+ J_{2^u3^v}(3{\bf1})=t+
+           A\left\lfloor\frac{X-{\bf1}}{2^u3^v}\right\rfloor
+\]
+and this equals $t$ once $2^u3^v>\max_i X_i-1$. Conversely reaching $t$ even once gives $\ell(\mathcal B^3)=1$ and forces integrality by \eqref{eq:top}. The maps commute on the same residual. Charging independently for both would need another argument.
+
+\newpage
+\section{Scored exterior powers at three points}
+
+On the group factor put $P=C^d$, $b=D/\gcd(D,dB)$ and
+\[
+     b_j=b/\gcd(b,j),\qquad r_j=\rank(I-P^j)=D-D/b_j .
+\]
+Here $d\ge1$ is a multiplier. It also tests the recurrence with $3x+d$, whose rational states are $dX_i$. Consider the $3D$ columns
+\[
+                   [\,I_D\mid I_D-P\mid I_D-P^m\,] ,
+                    \qquad m\ge1 .
+\]
+Put the three blocks at the vertices of a unit equilateral triangle, at score zero. Use a whole Euclidean spectral flat as in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L7426-L7476}{scored exterior powers theorem in \emph{Arithmetic tensor geometry}}.
+
+\heading{The tensor being measured.}
+Write $v_i$ for these columns. At each input choose a subset $S_i$ of $n$ colors. The entry is the determinant of $v_i\otimes e_j$ for $j\in S_i$, in a fixed order, or zero if the column count differs from $Dn$. A sector fixes all the sizes $|S_i|$. Let $M_n$ be the largest spectral value of a nonzero sector. With this external theorem, in nats,
+\[
+       F=(r_1+\tfrac12r_m)\ln 2,\qquad
+       0\le nF-M_n\le 3D\Delta_x\ln(n+1),
+\]
+where $\Delta_x=W(\{x_1,x_2,x_3\})$ in the paper's notation for the three vertices.
+
+\heading{Calculation.}
+The theorem computes $F$ by maximizing the weight of a column basis after projecting the three vertices on one random vector. Call the projections $U,V,W$. Each difference has standard logistic law. The last two blocks span nested spaces of dimensions $r_1\ge r_m$, since $I-P^m=(I-P)(I+\cdots+P^{m-1})$. The maximum is
+\[
+ (D-r_1)U+(r_1-r_m)\max(U,V)+r_m\max(U,V,W).
+\]
+Indeed, the last block can occupy at most $r_m$ positions and both difference blocks together at most $r_1$. An independent selection in the smaller space can be extended in the larger, then by identity columns. This realizes the maximum in each order of the scores.
+
+The expected pair maximum is $\ln 2$ by integrating the positive logistic tail. By central symmetry, the expected triple maximum is half the expected range. The range equals half the sum of the three absolute pair differences, each of mean $2\ln 2$. This gives the announced formula without treating the projections as independent.
+
+\newpage
+\section{The same denominator with fresh inputs}
+
+On the finite group $G=\ZZ/D\ZZ$ take independent uniform inputs $z_0,\ldots,z_{K-1}$. Use the observations
+\[
+                u_i=q_i z_i-3z_{i+1},\qquad
+                Y=d\sum_i z_i .
+\]
+Write $H_J$ in bits for the conditional entropy of $Y$ given the $u_i$ with $i\notin J$. Thus the subscript lists the erased equations. If $dX$ is integral then $Y=\sum_i dX_{i+1}u_i$ even over the integers, hence $H_\varnothing=0$.
+
+\begin{proposition}[All deletions]\label{prop:all-cuts}
+For $J\ne\varnothing$ cut the directed circle at the edges in $J$. For each resulting path $A$ of $r$ vertices write
+\[
+ B_A=\sum_{j=0}^{r-1}3^{r-1-j}\prod_{l<j}q_{i_l},
+ \qquad A=(i_0,\ldots,i_{r-1}).
+\]
+Then, with the gcd taken over all the paths,
+\[
+ H_J=\log_2(D/g_J),\qquad g_J=\gcd(D,d B_A:A).
+\]
+For no deletion use $g_\varnothing=\gcd(D,dB)$. In particular $H_\varnothing=\log_2 b$ and deleting any single equation changes nothing.
+\end{proposition}
+\begin{proof}
+For fixed readings the residual inputs are uniform on a coset of their common kernel. On a path that kernel is generated by one free group coordinate, with multipliers $3^{r-1-j}\prod_{l<j}q_{i_l}$. These satisfy each retained equation and the first multiplier is a unit. The sum reads $d B_A$ times that free coordinate. Thus its image is $g_J G$ and the conditional law is uniform on a translate. With all equations retained the generator is $(W_i)_i$ since the endpoint mismatch is $D$. Any one deletion leaves the same kernel, as iterating the retained equations forces the missing equation modulo $D$.
+\end{proof}
+
+\heading{Why the modulus matters.}
+Over any cyclic group of order prime to $D$ the map $z\mapsto u$ is already invertible, so the cost of $Y$ is always zero there. At order $D$ the cost is precisely the reduced denominator in bits. That same denominator determines both ranks on the preceding page, since replacing $Y$ by $jY$ changes $b$ to $b_j$.
+
+\newpage
+\section{An exact finite-place measurement}
+
+Fix $p\mid D$ and $v=v_p(D)$. Use the normalization $k(p)=1$ in the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L8277-L8319}{joint capacity proposition in \emph{Simultaneous adelic comparison and arithmetic tensor geometry}, \S J.5}. Take the same integer forms $u_i,Y$ in $K$ fresh independent residue labels over a fixed field $\mathbb F_{p^a}$ with $p^a\ge u/l$ for a band $0<l<u$. Use one sector $I$ of positive weight. Tap all the inputs only at zero. On $l\le r<u$ give each retained form and $Y$ height $v/r$, with floor zero and height zero elsewhere.
+
+\heading{Incremental cost.}
+Subtract the cost with the retained forms alone from that with $Y$ appended. Under the hypotheses of the cited result, the difference is
+\[
+         \omega(I)(1/l-1/u)\,v_p(D/g_J).
+\]
+Thus the finite group answer follows by summing these normalized increments with weights $\log_2 p$. The two experiments have different input spaces. Equality in the manuscript's formula uses the fresh labels in this experiment.
+
+\begin{proof}
+Append all coordinate rows with height zero. At radius $r$ multiply the determinant maximum by $r$. The score of a basis is $v$ times the number of noncoordinate readings chosen, minus the valuation of its determinant. Determinants are taken before reduction. When $J\ne\varnothing$, there are $s=K-|J|$ path rows, with a unit minor of size $s$ over $\ZZ_p$. They give score $sv$ before appending $Y$.
+
+In a unimodular column basis over $\ZZ_p$ one can take those rows as the first $s$ coordinate forms and the path generators of Proposition~\ref{prop:all-cuts} as the last $K-s$ input directions. Therefore the minimum valuation among size $s+1$ minors after appending $Y$ is $w=\min_A v_p(dB_A)$. The minimum is invariant under these operations by expansion of minors in both directions. Each minor in the original coordinates can be completed using the complementary coordinate rows. The gain is $\max(0,v-w)$, as claimed.
+
+With no erasure the determinant of the $K$ original forms has absolute value $D$, so they score $(K-1)v$. Any $K-1$ suffice to reach that score by a unit minor. Adding $Y$ allows a gain only by replacing one original form. Each such replacement is the one-cut calculation. The gains agree because the group kernels agree. Finally integrate the gain divided by $r$ against $\omega(I)\,dr/r$ on the band.
+\end{proof}
+
+\newpage
+\section{Any two erased equations leave a large cost}
+
+\begin{theorem}[Uniform bound]\label{th:deleted}
+For every $K\ge2$, every word of powers of two with $D>0$ and every $J$ of at least two edges, at $d=1$,
+\[
+ H_J>\frac{2K}{5},\qquad
+ H_J>\frac K2+\log_2\big(2\sinh(\Delta/2)\big),
+ \qquad \Delta=S\ln2-K\ln3.
+\]
+In particular the second bound is $K/2-O(\log K)$ or better. With a general multiplier $d$ subtract at most $\log_2 d$ from the bounds.
+\end{theorem}
+\begin{proof}
+It suffices to erase two edges, since erasing more can only enlarge the kernel image. On an arc of $r$ vertices with total gap $r+a$ including the outgoing cut, each prefix clock of length $j$ is at most $a+j$. Therefore
+\[
+       B_A\le 2^a(3^r-2^r)<2^a3^r .
+\]
+The two arcs divide all the gaps between them. Their common divisor $g=g_J$ thus satisfies $g^2<2^{S-K}3^K$. It follows that
+\[
+       \frac Dg>2^{K/2}\frac{L-M}{\sqrt{LM}}
+              =2^{K/2}\,2\sinh(\Delta/2).
+\]
+Use the explicit two-logarithm estimate of Simons and de Weger from Rhin, as quoted in the \href{https://arxiv.org/pdf/math/0512006\#page=11}{proof of Lemma 2.2 in Lagarias},
+\[
+       |(K+l)\ln2-K\ln3|>\frac{1}{484K^{133/10}}
+            \quad(K\ge1,\ l\in\ZZ).
+\]
+This is the outside input in the uniform estimate. Take $l=S-K$. Since $2\sinh(\Delta/2)>\Delta$, the first inequality follows for $K\ge2048$. Indeed $2^{2048}>484^{10}2048^{133}$ and $2\cdot2048^{133}>2049^{133}$, so the comparison persists by consecutive ratios. The next page checks the finite remainder. Multiplication by $d$ can shrink the image order by at most a factor $d$.
+\end{proof}
+
+\heading{What is independent here.}
+No assumption on $B\bmod D$ enters either bound. Neither uses spacing of odd steps, a primitive period, an integer return, or a bound on the number of peaks. The argument with two arcs would give no lower of this size for a single arc. On a true return the single arc gives exactly zero.
+
+\newpage
+\section{Finite part of Theorem~\ref{th:deleted}}
+
+Here is the full reduction to small integers, reproducible in \code{erased_readings}{the exact companion check}. In particular one need not generate all words through any prescribed large length.
+
+\heading{Step 1.}
+For $2\le K<2048$ set $S_0=\lfloor\log_2(3^K)\rfloor+1$ using bit length. Test $S=S_0,S_0+1$. The product bound already suffices if
+\[
+                      D^{10}>2^{5S-K}3^{5K}.
+\]
+The ratio $D^2/L$ increases strictly with $S$ for $L>M$. All failures have $S=S_0$, and the list of $K$ is
+\[
+        2,3,4,5,6,8,9,10,11,13,15,17,20,22,27,29,34,41.
+\]
+
+\heading{Step 2.}
+A failure of the theorem needs a group order $n=D/g$ with $n^5\le2^{2K}$, $n\mid D$ and $D^2<n^2 2^{S-K}3^K$. Trying the indicated integers leaves the following possibilities.
+\[
+\begin{array}{r|rrrrrrr}
+ K&3&5&6&8&10&17&41\\
+ n&1&1&5&7&13&71&17021\\
+ g&5&13&59&233&499&71515&24704292946849
+\end{array}
+\]
+
+\heading{Step 3.}
+For each row index $K$ in this table take $1\le r\le\lfloor K/2\rfloor$ and $0\le a\le S-K$. Check the two lengths and surplus clocks
+\[
+             (r,a),\qquad (K-r,S-K-a).
+\]
+For a pair $(r,a)$ test the odd multiples of $g$ up to
+\[
+             3^{r-1}+2^a(2\cdot 3^{r-1}-2^r).
+\]
+This upper bound keeps the first term exact in the previous estimate. Given a candidate $b$, successively for $j=r-1,\ldots,1$ subtract $3^j$, reject a nonpositive result, then divide out all factors of two and record the exponent removed. Accept if the last odd quotient is 1 and the sum of removed exponents is at most $r+a-1$. Indeed $B_A=3^{r-1}+q_{i_0}B_{\rm tail}$ and the tail is odd. The final unused gap can take precisely the remaining clock. In none of the seven columns do both arcs accept for the same split. This completes the finite check.
+
+\newpage
+\section{Two diagonals forced by the word}
+
+\heading{A simultaneous phase test.}
+Suppose $D\mid B$ and put $c_i=\sum_{j<i}W_j\bmod D$ for $0\le i<K$. These are periodic partial sums. For a uniform $h\in G$ consider the matrix
+\[
+              T_h(i,j)=\ind_{\{h(c_i-c_j)=0\text{ in }G\}}.
+\]
+For $i\ne j$ cut the two edges immediately preceding $i,j$. The two arc sums of the original weights are opposite modulo $D$. Each is a unit multiple of its own $B_A$ since $W_{l+1}=q_l W_l/3$ modulo $D$, including the wrap. Hence
+\[
+ \PP(T_h(i,j)=1)=\frac{\gcd(D,c_i-c_j)}{D}
+             =2^{-H_J}<2^{-2K/5}.
+\]
+For every unit $h$ the matrix is the identity. Even with unrestricted $h$ the fraction of exceptions is less than $\binom K2 2^{-2K/5}$, by a union bound. On the proposed integral lap the labels also satisfy the exact identity before reduction
+\[
+                   \sum_{j<i}W_j=P_i3^{K-i}X_i-3^K X_0 .
+\]
+This follows by stopping the affine recurrence at $i$.
+
+\heading{A long prefix, without an integrality assumption.}
+Rotate to $X_0=x=\min_i X_i$. Put $t=\lceil\log_3(2x+1)\rceil$ and $r=K-t$. If $r>0$, on either prefix box from page 1 the map $a\mapsto\sigma(a)\bmod D$, with the last $t$ digits fixed, is injective. Thus its matrix of equality of labels is an identity of size $3^r$ or $P_r$.
+
+Indeed let $B_r=\sum_{i<r}3^{r-1-i}P_i$. Then $3^t B_r<B=Dx$. Also $P_r X_r=3^r x+B_r<Lx/3^t$, so $P_r<L/3^t$. In the shortened weights the trit box has diameter $2B_r$ and the block box has diameter $2B_r+P_r-3^r$ by telescoping. Both are strictly less than $(2x+1)D/3^t\le D$. The shortened values are distinct integers by page 1 and the omitted common factor $3^t$ is a unit modulo $D$.
+
+The price $t$ is $O(\log K)$ for every word. The product of the rational equations gives $\Delta=\sum_i\ln(1+1/(3X_i))\le K/(3x)$. Combine this with the two-logarithm bound. If $r\le0$ the assertion about the prefix is vacuous.
+
+\newpage
+
+\section{A false upper bound and a different experiment}
+
+Use $d=1$. Call a word a candidate if $K\ge2$, the gaps are positive integers, $D>0$, $5S<8K$ and $\min_i X_i>32$. Every additional cycle gives such a word by the product bound on page 4. A one-step return must solve $(2^g-3)x=1$, giving only $x=1$.
+
+\heading{Why a bound on each jump fails.}
+It would suffice to find in every candidate some pair with $H_{\{i,j\}}-H_{\{i\}}\le 2K/5$. Theorem~\ref{th:deleted} would force $H_{\{i\}}>0$. But this assertion is false. Start at 187 and 347 under the odd map for $3x+5$. Both resulting words are candidates with $K=17$, $S=27$, $D=5077565$.
+\[
+\begin{array}{r|r|r|r}
+ X_0 & B &\rank(C^3-C^4)&
+       \min_{i\ne j} 2^{H_{\{i,j\}}-H_{\{i\}}}\\\hline
+ 187/5 & 189900931 &4062052&1015513\\
+ 347/5 & 352383011 &4062052&14303
+\end{array}
+\]
+Both last entries exceed $2^{34/5}$. The group order with all readings is five. At multiplier $d=5$ both difference ranks become zero. The \code{erased_readings}{finite check} regenerates the words and tests every pair. The rational controls also pass the long prefix test.
+
+\heading{Repeat on independent inputs.}
+For a candidate $w$ let $p_J(w)$ be the probability, on a uniform input in the common kernel of the retained rows, that the sum of coordinates is zero. By Proposition~\ref{prop:all-cuts}, $p_J(w)=2^{-H_J}$. For $t$ independent trials the probability of $t$ zero readings is $p_J(w)^t$. In particular $p_\varnothing(w)$ is also the fraction of cycles of the permutation on the group factor per group element, by Theorem~\ref{th:ring}.
+
+Let $\mathcal W_K$ consist of the distinct candidate words of length $K$ starting at their minimum $X_0=x_w$. Include repetitions. Define
+\[
+       Z_J(K,t)=\sum_{w\in\mathcal W_K} x_w^{-2}p_J(w)^t .
+\]
+For any two deletions, even chosen separately on each word, and $t\ge5$,
+\[
+             Z_J(K,t)\le 32^{-2}\,2^{(8-2t)K/5}.
+\]
+Indeed the total number of compositions with $S<8K/5$ is less than $2^{8K/5}$ by summing $2^{S-1}$. Apply Theorem~\ref{th:deleted}. Now keep the same sum and restore both equations.
+
+\newpage
+\section{A sufficient upper for the complete readings}
+
+For $K\ge2$ write $Z(K,t)=Z_\varnothing(K,t)$. For $t\ge3$ put
+\[
+                 R(t)=\frac{1}{32}\sum_{b=5}^\infty b^{1-t}.
+\]
+\begin{proposition}[Uniform separation of nonintegral returns]\label{prop:tail}
+For each $K$ the total contribution to $Z(K,t)$ from all nonintegral candidates is at most $R(t)$. In particular $R(t)\to0$ independently of $K$.
+\end{proposition}
+\begin{proof}
+Write $x_w=a/b$ in lowest terms. The denominator divides $D$ and is prime to six, hence $b\ge5$ if nontrivial. The equations determine the word from $a/b$ and $K$. In fact each $X_i$ is a rational with odd denominator and odd numerator by the recurrence at $i$. Thus $g_i=v_2(3X_i+1)$ and the next state is determined. By the group formula $p_\varnothing(w)=1/b$. Even allowing all integers $a>32b$, their total weight for one $b$ is at most
+\[
+      b^{2-t}\sum_{a>32b}a^{-2}\le b^{1-t}/32 .
+\]
+Summation proves the claim.
+\end{proof}
+
+\target{C}{Uniform decay after the equations are restored}
+For every $\epsilon>0$ there is an integer $t\ge5$ such that for every $K\ge2$,
+\[
+                          Z(K,t)<\epsilon .
+\]
+\target{E}{Escape, if using C in place of S or M}
+For every positive odd integer $x$ there is $R<\infty$ such that for every $n_0$ some $n\ge n_0$ has $U^nx\le R$.
+
+\begin{corollary}
+C is equivalent to exclusion of all additional cycles. C and E together imply the full Collatz conjecture.
+\end{corollary}
+\begin{proof}
+An additional cycle at minimum $x$ contributes $x^{-2}$ for every $t$, contradicting C. Without one, Proposition~\ref{prop:tail} proves C. By E some odd state repeats along every orbit, which then enters a cycle.
+\end{proof}
+
+\status{The two-erasure upper and the tail bound leave C open. The remaining task is an independent upper on the sum with all equations present.}
+\sources{The two manuscript applications and the external logarithm estimate are cited at their uses. See \code{cyclic_algebra}{cyclic algebra} and \code{erased_readings}{erased readings} for the controls and finite part of Theorem~\ref{th:deleted}.}
 \end{document}
