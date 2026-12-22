@@ -455,4 +455,27 @@ Pages 18--21 use the weight $9^r4^{-D_r}$. A first moment in the preceding terna
 Page 9 states the alternative cycle obligations C, W and A, each sufficient with D for escape. A uses an amplified diagonal and the integral comparison from Paper 11. The arithmetic upper must control information carried by the main trajectory at the queried times. Counting only the auxiliary digits misses it.
 
 \status{The reviewers placed 12 fifth, fifth and fourth in their individual orders. The point score places it sixth. The scores precede the final convex statistic and the two-digit estimate.}
+
+\newpage
+\section{Can one parity bit decide the question?}
+
+\heading{The intuition.}
+Take a fine rational grid between zero and one. A step at an odd numerator removes a factor of three from the prescribed denominator. Once all $n$ factors are removed, we are following an integer. At time $2n$ about half the starts are still waiting and about half have landed. The time since landing has enough spread to average over a long stretch of each integer orbit. Any extra cycle or escaping orbit needs more odd than even steps in the long run.
+
+\heading{A finite test.}
+Take $u$ uniform on the positive odd integers through $3^n$. Start from $3^{-n}u\bmod 2^{2n+1}$ and evaluate the shortcut parity at position $2n$, indexing from zero. Let $H_n$ be the fraction of ones. Under the real input specified on page 27 of \articlelink{09-inverse-histories}{Paper 09},
+\[
+     \liminf H_n\le\tfrac12
+          \quad\Longleftrightarrow\quad
+     \text{every positive integer reaches 1}.
+\]
+For the proof see pages 34--36. Starts still waiting contribute $1/4+o(1)$. At the clearing time we land on an integer $x$ with a distribution positive at every odd $x$. Keeping the duration in the Fourier estimate for the real transfer lets us replace it by an independent sum of $n$ geometric gaps, even jointly with $x$. Every failed integer raises the resulting lower limit strictly.
+
+\heading{The alternative measurements.}
+On pages 26--33, the rank lower bound R asks about a single coefficient of a finite word polynomial. The power of three in the denominator matters. With an extra factor of $31$, the proposed ratio has lower limit at most $119/124$. On pages 37--38, a zero of a weighted polynomial within $O(n^{-1/2})$ of 1 at every large $n$ would be forced by a counterexample. The unweighted polynomials cannot have exclusively real roots for all large $n$, regardless of Collatz.
+
+\heading{What the geometric estimates miss.}
+The selected matrix is a partial permutation. The shared-label correlation inequality is sharp for every possible rank of this block. A permutation changing the last bit only at an exponentially small fraction of all labels can even set every selected bit to one. To prove W one must exploit the actual arithmetic placement of those labels.
+
+\status{The three reviews of this refinement scored promise $4,4,4$, barriers $5,5,4$ and a finish by calculation $2,1,2$ in arithmetic, dynamics and geometry order. The original ranking is unchanged. All four new tests remain open.}
 \end{document}

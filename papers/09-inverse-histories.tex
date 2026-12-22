@@ -7,7 +7,7 @@
 \newcommand{\forw}{\mathcal F}
 \begin{document}
 \paper{09}{Inverse histories}{Two readings of the same trajectories}
-\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. A final test packs one interval by rows and columns. The equality case fails on every additional cycle by an argument with binary denominators. All cycle tests apply to every least period.}
+\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. A geometric test packs one interval by rows and columns. The equality case fails on every additional cycle by an argument with binary denominators. All cycle tests apply to every least period. A further comparison with the real transfer reduces both problems to one parity bit, conditional on a real density estimate.}
 
 \section{Why the argument might work}
 
@@ -21,7 +21,7 @@ Group possible minima in $[Y,2Y)$ for a power of two $Y$. If their deep inverse 
 \heading{What is proved below.}
 The two complete averages are exact. The lower bound from a cycle is exact up to the displayed numerical slack. In particular, no assumption is made about few runs, repeated pieces, a return coding, a small height range or the distribution of the minimum. The comparison to actual positive targets is open.
 
-\status{Open obligation C on page 5 would exclude all nontrivial cycles. E on page 6 would exclude divergence. Together they suffice for full Collatz. Pages 20--25 give an alternative pair B and P using just one interval.}
+\status{Open obligation C on page 5 would exclude all nontrivial cycles. E on page 6 would exclude divergence. Together they suffice for full Collatz. Pages 20--25 give an alternative pair B and P using just one interval. Pages 26--40 give four new tests for full Collatz. See W on page 35 for the one-bit question.}
 
 \newpage
 \section{One incidence tensor}
@@ -810,4 +810,448 @@ The odd rational cycle beginning at $347/5$ in \articlelink{11-basin-tensors}{Pa
 The column sums are still exactly one. Thus the column identity and the two-clock formula alone cannot give either upper bound.
 
 \sources{The \code{annulus}{exact checks} verify the rational example, the binomial sums, the short base and ordinary arrivals. Neither B nor Q is proved.}
+
+\newpage
+\section{A single central coefficient}\label{sec:central}
+\newcommand{\noteurl}{https://principia-math.com/projects/21101d29c1c16bddbe4be7f9951c8db5/notes?note=}
+\newcommand{\rdpaper}{https://principia-math.com/api/ws/files/5d45c32303f744cb91057c850a98ccd9}
+\newcommand{\nab}{\mathcal N}
+\newcommand{\sel}{\mathcal S}
+
+Return to the word incidence on page 2. Allow every weight, fix the first departure to be odd, and take $2n$ bits. If the ones of $w$ occur at
+$0=t_1<t_2<\cdots<t_k<2n$, set
+\[
+    a(w)= -\sum_{i=1}^k 2^{t_i}3^{-i}\pmod {4^n}.
+\]
+The map to odd residues is bijective. For a fixed odd $q\ge1$, use the least nonnegative residue and select
+\[
+     \sel_n(q)=\{w: 1\le q3^n a(w)\bmod 4^n\le q3^n\}.
+\]
+Take $n$ large enough that $q3^n<4^n$. The selected fraction is $(q3^n+1)/4^n$. The matrix with columns $w$ and rows the odd integers $1\le u\le q3^n$, with entry $\ind\{u\equiv q3^na(w)\pmod{4^n}\}$, is a partial permutation. Thus the rank of its weight-$k$ block over \emph{every} field equals the number of selected words of weight $k$.
+
+\heading{The heuristic.}
+The location of a residue in a short interval might have little effect on the count of ones near the middle. There is a reason to be wary. The first $n$ ones remove the prescribed $n$ factors of three from the denominator. The next few ones read the gaps of a genuine integer orbit when $q=1$. One bad integer would bias these counts permanently.
+
+Set $j_n=\lfloor\log_2 n\rfloor$. For $1\le k\le2n$ write
+\[
+ R_{n,q}(k)=
+ \frac{\#\{w\in\sel_n(q):k(w)=k\}}
+      {\displaystyle\frac{q3^n+1}{4^n}\binom{2n-1}{k-1}} .
+\]
+\target{R}{One rank lower bound}
+Prove $\displaystyle\liminf_{n\to\infty}R_{n,1}(n+j_n)\ge1$.
+
+\target{N}{One alternative upper bound}
+For a uniform word in $\sel_n(1)$ prove
+\[
+ \liminf_{n\to\infty}\PP\{k(w)\ge n+1+\lfloor\sqrt n\rfloor\}
+           \le \Phi(-\sqrt2),
+\]
+where $\Phi$ denotes the standard normal distribution function.
+
+\status{With the real density input on the next page, each target separately is equivalent to full Collatz. Both inequalities are open. The proofs below include a control where both fail.}
+
+
+\newpage
+\section{A clock retained in the real transfer}\label{sec:realclock}
+
+Start at $u/(q3^n)$ with $u$ uniform on the odd integers in $[1,q3^n]$. Parity of a rational with odd denominator means parity of its numerator. At odd states use
+\[
+    Ux=(3x+1)/2^{d(x)},\qquad d(x)=v_2(3x+1),\qquad
+    D_i(x)=\sum_{0\le h<i} d(U^h x).
+\]
+Let $S_n=D_n(u/(q3^n))$ and $X_n=U^n(u/(q3^n))=v/q$ with $v$ odd. The shortcut parities through $2n$ departures give exactly the uniform law on $\sel_n(q)$. This follows by reduction modulo $4^n$ before any division.
+
+\heading{External real input.}
+Use Sections 3--6 and 11--12 of
+\href{\rdpaper}{\emph{A density for the real Collatz series}}
+(\href{\noteurl n-270b261250}{Principia n-270b261250}).
+With $g_0=\ind_{(0,1]}$, define
+\[
+ L f(y)=\frac13\sum_{a\ge1}f((2^a y-1)/3),\qquad g_n=L^n g_0
+\]
+for $y>0$, extending by zero elsewhere. We use the paper's pair estimate (4), and the conclusions that $g_n\to g$ uniformly with error $O_A(n^{-A})$ for every $A$, that $g>0$ on $(0,\infty)$, and that $g_n(y),g(y)\ll(1+y)^{-2}$ there. These are hypotheses here. The paper counts the same unmarked grid for $q=1$. The \href{\noteurl n-04ef1dd054}{prior grid argument} gives a law of large numbers for the clearing time with a different input weight. We need accuracy at individual times.
+
+Write $\nu_q(v/q)=2g(v/q)/q$ on odd $v>0$. Let $G(a)=2^{-a}$ for $a\ge1$, and let $\nab_n=G^{*n}$ be the mass function of $n$ independent gaps. It has mean $2n$ and variance $2n$.
+
+\begin{theorem}\label{th:clockgrid}
+For every fixed positive odd $q$, $\nu_q$ is a probability. Put
+$E_n(x,s)=\PP(X_n=x,S_n=s)-\nu_q(x)\nab_n(s)$. Then
+\[
+   \sum_{x,s}|E_n(x,s)|\ll_q n^{-1/2},\qquad
+   \sum_x\sup_s |E_n(x,s)|\ll_q n^{-1}.
+\]
+Here and below $x$ ranges over odd $v/q$, and mass functions are zero outside their indicated ranges.
+\end{theorem}
+
+The second estimate lets one sum a short interval of times chosen \emph{after} reading the terminal integer. This is what permits one exact coefficient in R.
+
+
+\newpage
+\subsection{Fourier decay with the clock}
+
+Let $F_{r,s}(y)$ be the part of $g_r(y)$ using words of total gap $s$. Its integral is $\nab_r(s)$. In a Fourier transform use $e(u)=\exp(2\pi i u)$ with positive sign. For $|z|=1$ set
+\[
+ f_r(y,z)=\sum_s z^s F_{r,s}(y),\qquad
+ \chi(z)=\sum_{a\ge1}2^{-a}z^a.
+\]
+We will prove, for each $A>0$,
+\begin{equation}\label{eq:cldiff}
+ \sum_s\int_0^\infty|F_{r,s}-(G*F_{r-1})_s|(y)\,dy\ll_A r^{-A},
+\end{equation}
+where convolution acts on the clock. First we extend equations (7)--(8) of the
+\href{\rdpaper\#page=4}{real density paper} to $f_r$ uniformly in $z$.
+
+Read independent gaps from the outside of the composition, in pairs of totals $b_i$. Write $l_i=\sum_{j\le i}b_j$, $v_i=9^i2^{-l_i}v$, with $l_0=0$, $v=|\xi|/4$. Count the indices $0\le i<m$ with $b_{i+1}=3$ and $\|v_i\|_{\RR/\ZZ}>1/1000$ by $N_m$. The external estimate used here is
+\[
+ (1+v)^{-1/2}\ll Q(v)=\EE e^{-\eta N_\infty}
+        \ll \exp[-c\log^2(2+\log^+ v)]
+\]
+with $\eta>0$ sufficiently small, and in the exponential $e$ is the natural base.
+Given the totals, a pair of total three has offsets $5/8,7/8$ with equal probabilities. Its factor has magnitude $|\cos(\pi v_i)|$ because the clock phase is identical on the two choices. Other pairs cost at most one.
+
+For $r=2m$ the seed has density $g_0$. For $r=2m+1$ the seed is
+\[
+     f_1(y,z)=\tfrac13\sum_{a\ge1} z^a\ind_{(2^{-a},4\cdot2^{-a}]}(y).
+\]
+Its transform at frequency $u$ is $O(\log(2+|u|)/(1+|u|))$, by summing the smaller of the interval length and $O(1/|u|)$. This suffices for the lower bound on $Q$ to dominate either seed transform at magnitude $4v_m$. The fresh pairs after $m$ therefore give
+\[
+          |\widehat f_r(\xi,z)|\ll\EE[e^{-\eta N_m}Q(v_m)]=Q(v).
+\]
+
+
+\newpage
+\subsection{An integral bound uniform in the clock phase}
+
+For $h\ge1$ we claim
+\[
+ \int_{2^h}^{2^{h+1}}|\widehat f_r(\xi,z)|^2\,d\xi\ll_A h^{-A}.
+\]
+Generate gaps by fair bits, stopping at the $r$th one. If the first $h$ bits contain $b<r$ ones, the contribution from this count is
+\[
+   z^h A_{h,b}(\xi)\widehat f_{r-b}(3^b2^{-h}\xi,z),\qquad
+   A_{h,b}(\xi)=2^{-h}\sum_{i_1<\cdots<i_b}
+      e\left(\xi\sum_{j=1}^b3^{j-1}2^{-i_j}\right)
+\]
+with positions in $[1,h]$. The factor $z^h$ includes all bits of an unfinished gap. After multiplication by $2^h$, the offsets are distinct integers. Their binary valuations determine the last position, then subtraction recovers the earlier positions. Orthogonality gives $\int|A_{h,b}|^2=2^{-h}\binom hb$ on this interval. For $b\ge h/4$ apply the preceding $Q$ bound at magnitude at least $3^{h/4}/4$. Smaller counts cost exponentially little in total.
+
+If the stop is at bit $s\le h$, the last position is prescribed. The same orthogonality over $2^{h-s}$ periods, with seed $g_0$, gives a squared integral at most
+\[
+        C\,2^{h-s}\nab_r(s)\,(3^r2^{h-s})^{-2}.
+\]
+For $r\ge h/8$ or $s\le h/2$ this is exponentially small. Otherwise $\nab_r(s)$ is exponentially small by the binomial tail. The case $r=0$ follows directly. The triangle inequality over $O(h)$ terms proves the claim.
+
+For the difference $f_r-\chi f_{r-1}$ the initial signed density before the last $r-1$ transfers is $f_1-\chi g_0$, of integral zero and bounded first absolute moment. Its transformed magnitude is $O(|\xi|^\alpha)$ for $0<\alpha<1$. Hence
+\[
+ |\widehat f_r-\chi\widehat f_{r-1}|\ll
+ |\xi|^\alpha\left(\frac{3^\alpha}{2^{1+\alpha}-1}\right)^{r-1}
+\]
+with base less than one. Use this through $2^{c_0r}$ for small $c_0>0$, then sum the preceding integral bounds on both signs of the frequency. Plancherel gives $O_A(r^{-A})$ in $L^2$. The same holds in $L^1$ by Cauchy--Schwarz on $[0,r^B]$ and the uniformly bounded $\alpha$th moments of $g_r$ beyond it, taking $B$ large. Those moments follow by subadditivity with the same base. Extract each coefficient by integration in $z$ through $s=4r$, then use the geometric sum's exponential tail. This proves \eqref{eq:cldiff}.
+
+
+\newpage
+\subsection{From an integral to the exact rational grid}
+
+Give each initial odd numerator $u$ mass $2/(q3^n)$. The resulting joint array is
+\[
+       P_n(x,s)=\tfrac2q F_{n,s}(x),\qquad
+       \sum_{x,s}P_n(x,s)=1+(q3^n)^{-1}.
+\]
+Indeed each backward step from an odd numerator at the present denominator produces an odd numerator at triple the denominator. Positivity at the seed ensures positivity at every later step. The prescribed valuations are exact, so all words at a grid endpoint correspond bijectively to the initial numerators counted. This includes $n=0$.
+
+\begin{lemma}\label{lem:grid}
+For every $A>0$,
+$\sum_{x,s}|P_n(x,s)-(G*P_{n-1})(x,s)|\ll_{A,q} n^{-A}$.
+\end{lemma}
+\begin{proof}
+Take $m=\lfloor n/16\rfloor$, $p=n-m$, $b=\lfloor n/2\rfloor$. In both arrays keep the same last $p$ physical gaps as an outer operator. Inside it compare $F_m$ with $G*F_{m-1}$, deleting terms of inner clock greater than $b$.
+
+The deleted mass summed over the grid is exponentially small. For either input grid the first $h\le b$ shortcut parities have probability at most $C2^{-h}$ per pattern, by counting a single residue modulo $2^h$. More than $b$ steps through $m$ gaps forces at most $m$ ones in $b$ steps. For the second term charge the independent additional gap if it exceeds $b/2$, then use at most $m$ ones in $\lfloor b/2\rfloor$ steps. Both binomial bounds are exponential. In the real integral the same deletion costs exponentially little by the geometric tail.
+
+Let $B(y)$ be the vector of remaining inner differences indexed by clock. By \eqref{eq:cldiff},
+\[
+ \int\|B(y)\|_1\,dy\ll_A n^{-A},\qquad
+ \operatorname{Var}_{\RR}(B)\ll 3^{1-m}2^b .
+\]
+Here variation is in the sum norm. Each retained word contributes an interval indicator with coefficient at most $3^{1-m}$. There are at most $2^b$ physical words of each length, by the subset of one positions. In the second term the retained extra gap probabilities sum to at most one per word.
+
+
+\newpage
+Fix a total $t$ of the outer gaps. The inverse points $y$ at which we sample $B$ are on the grid of odd numerators over $q3^p$. They are distinct even across different output points and different outer words at this total. Indeed at a positive inverse point the actual next $p$ gaps and their endpoint are forced. Thus the points are separated by at least $a=1/(q3^p)$. For any such set,
+\[
+ a\sum_y\|B(y)\|_1\le \int\|B(y)\|_1\,dy+a\operatorname{Var}_{\RR}(B)
+\]
+by integration over disjoint intervals of length $a$. The grid coefficient is $2/(q3^p)$. Shifting the vector by the outer time preserves its norm. The variation error is $O_q(3^{-n}2^b)$.
+
+Only $O_q(n^2)$ outer totals occur. With $i$ factors of three left in the denominator, one gap sends the odd numerator $v$ to $(v+q3^{i-1})/2^d$. All numerators along either grid path are at most $q3^n$, so $d\le\log_2(2q3^n)$. The independent extra gap is inside, never in the outer total. Summing completes the proof.
+\end{proof}
+
+\subsection{Smoothing by the independent clock}
+
+Set $C_0=P_0$ and $C_i=P_i-G*P_{i-1}$ for $i\ge1$. Then
+\begin{align}
+ P_n&=\sum_{i=0}^n\nab_{n-i}*C_i,\qquad
+ \nu_q(x)=\sum_{i\ge0}\sum_t C_i(x,t),\label{eq:clocksource}\\
+ &\hspace{3mm}\sum_{i,x,t}(1+i+t)|C_i(x,t)|<\infty.\notag
+\end{align}
+The second identity follows by telescoping the marginal and using $g_n\to g$. The mass is one by the grid normalization and summable differences. The moment follows from Lemma~\ref{lem:grid} and the quadratic clock bound just proved, with an exponentially small tail for the single additional geometric gap beyond a larger quadratic bound. The same argument works with every fixed power.
+
+For $r\ge1$ the negative binomial law
+\[
+      \nab_r(t)=\binom{t-1}{r-1}2^{-t}\quad(t\ge r)
+\]
+has maximum $O(r^{-1/2})$ by Stirling's formula. It is unimodal, so a translation by one changes it in sum norm by $O(r^{-1/2})$. The maximum pointwise change is $O(1/r)$ by writing it as a convolution of two nearly equal lengths and using the two preceding bounds on separate factors.
+
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:clockgrid}]
+For $i\le n/2$ compare $\nab_{n-i}(\cdot-t)$ with $\nab_n$ by translating the first factor by $t$ or by an independent $\nab_i$ clock. The sum norm cost is $O((t+2i)/\sqrt n)$, the supremum cost $O((t+2i)/n)$. Apply these bounds to each summand of \eqref{eq:clocksource}. Take the supremum in the local bound before summing over $x$. Terms $i>n/2$ cost $O_{A,q}(n^{-A})$ in either norm by Lemma~\ref{lem:grid}. Converting $P_n$ to probability costs $O_q(3^{-n})$.
+\end{proof}
+
+\section{Reading one gap from one coefficient}
+
+For $x=v/q$ write $d_j(x)=d(U^{j-1}x)$ for $j\ge1$. For $j=O(\log n)$, $j\ge1$, we claim
+\begin{equation}\label{eq:singlegap}
+     R_{n,q}(n+j)=\tfrac12\sum_x\nu_q(x)d_j(x)
+             +O_q\big((\log n)/\sqrt n\big),
+\end{equation}
+with the implied constant allowed to depend on the bound on $j/\log n$.
+
+The first $n$ odd departures take place at times $0,S_1,\ldots,S_{n-1}$. The next ones are at $S_n+D_i(X_n)$ for $i\ge0$. Consequently having exactly $n+j$ ones is equivalent to
+\[
+         D_{j-1}(X_n)<2n-S_n\le D_j(X_n).
+\]
+The integer window has length $d_j(X_n)$. For the numerator $v$,
+\[
+   2^{D_j(x)}\le v(3+q)^j ,
+\]
+by multiplying the step equations in numerators, all of which are positive. Discard $v>n^2$. The lost probability is $O_q(n^{-2})$ by the uniform envelope for $g_n$, and the lost sum weighted by $d_j$ on the right of \eqref{eq:singlegap} is $O_q(n^{-2}\log n)$.
+
+All remaining windows have length and distance from the center $O_q(\log n)$. The local clock comparison costs $O_q((\log n)/n)$ in probability. Uniformly on these windows Stirling's formula gives
+\[
+        \nab_n(s)=\frac{1+O_q((\log n)^2/n)}{2\sqrt{\pi n}}.
+\]
+The fraction of all odd words at weight $n+j$ is
+$2^{1-2n}\binom{2n-1}{n+j-1}=(1+O((\log n)^2/n))/\sqrt{\pi n}$.
+Dividing by this fraction proves \eqref{eq:singlegap}.
+
+
+\newpage
+\subsection{Why both kinds of failure give the required contradiction}
+
+For $q=1$ put $b=\log_2(10/3)<2$. If $x$ never reaches 1 then each odd state is at least 3. Thus
+\begin{equation}\label{eq:centralfail}
+   D_j(x)\le \log_2 x+bj.
+\end{equation}
+For all starts one has $D_j(x)\le\log_2 x+2j$. The logarithm is integrable against $\nu_1$. If $p$ is the $\nu_1$ mass of starts that never reach 1, it follows that
+\[
+   \frac1{2J}\sum_{j=1}^J\sum_x\nu_1(x)d_j(x)
+             \le 1-(1-b/2)p+O(J^{-1}).
+\]
+Every odd positive start has positive mass. Since $\lfloor\log_2 n\rfloor$ takes every large integer value, \eqref{eq:singlegap} gives
+\[
+             \liminf_n R_{n,1}(n+j_n)\le1-(1-b/2)p.
+\]
+Conversely, if all reach 1, each fixed $d_j(x)$ is eventually two. Fatou's lemma in \eqref{eq:singlegap} gives R. This proves the first equivalence. We have used a lower limit, without assuming uniform integrability of individual gaps in $j$.
+
+\heading{A band of any slowly growing width.}
+Let $h_n\to\infty$ be integers with $h_n=o(\sqrt n)$. Compare the probabilities of $n<k(w)\le n+h_n$ under selection and under the full uniform law on odd words. Their ratio is
+\[
+      \frac{\sum_x \nu_1(x)D_{h_n}(x)}{2h_n}+o(1).
+\]
+Indeed the consecutive windows join to $0<2n-S_n\le D_{h_n}(X_n)$. Discard $v>n^2$ as before. The remaining clocks are within $O(h_n+\log n)=o(\sqrt n)$ of the center. The local error divided by $h_n/\sqrt n$ tends to zero. The relative Stirling error is uniform and multiplies a bounded ratio by the all-start inequality. Now even a \emph{limsup} of the ratio at least one would suffice. If all converge, the ratio tends to one by dominated convergence applied to the cumulative clock.
+
+\heading{Scope.}
+An additional positive cycle of any length would violate R, even if no orbit escaped. Nothing here requires a prescribed count of rises, a high minimum, or a rate at which integer orbits settle down.
+
+
+\newpage
+\section{A Gaussian comparison and its direction}
+Write $K_n=k(w)$ for selection at $q=1$. For any $t>0$ put $h=\lfloor t\sqrt n\rfloor$. Then
+\[
+ \PP(K_n\ge n+1+h)
+   =\sum_x\nu_1(x)\,\PP\{B_n<2n-D_h(x)\}+o(1),\qquad B_n\sim\nab_n.
+\]
+Indeed the event reads the position of the $(n+1+h)$th one. Use the sum norm in Theorem~\ref{th:clockgrid}. For every fixed $x$ reaching 1, $D_h(x)=2h+O_x(1)$. For every other $x$ use \eqref{eq:centralfail}. The central limit theorem and Fatou's lemma give
+\begin{equation}\label{eq:normalexcess}
+ \liminf_n\PP(K_n\ge n+1+h)\ge
+ (1-p)\Phi(-\sqrt2 t)+p\Phi(-bt/\sqrt2).
+\end{equation}
+If $p=0$, dominated convergence gives equality and a limit. This proves the equivalence for N. Every fixed $t>0$ works.
+
+\heading{The lower half needs no orbit assumption.}
+For the marginal clock alone, the estimates
+\begin{equation}\label{eq:marginal}
+ \sum_s|\PP(S_m=s)-\nab_m(s)|\ll m^{-1/2},\qquad
+ \sup_s|\PP(S_m=s)-\nab_m(s)|\ll m^{-1}
+\end{equation}
+are uniform in the odd multiplier $q$. Here $S_m$ is measured on the grid of denominator $q3^m$.
+To see this, sum the signed differences $C_i$ over the endpoint first. When $q\le2^{10i}$, the proof of Lemma~\ref{lem:grid} is uniform. The only size dependence in the sampling bound was $i\log_2(2q3^i)=O(i^2)$.
+
+For $q>2^{10i}$ read $H=\lfloor(\log_2 q)/2\rfloor$ shortcut parities. Their distance in sum norm from fair bits with initial one is $O(2^H/(q3^i))$ by counting progressions. The clock exceeds $H$ with probability $O(q^{-c})$ by the binomial bound and this error. The deterministic clock bound $i\log_2(2q3^i)$ still costs only a polynomial in $\log q$. Thus in sum norm weighted by $1+i+s$ the clock marginal of $P_i$ differs from $\nab_i$ by $O(q^{-c'})$ for some $c'>0$. Here the independent tail uses the geometric exponential moment, and the mass correction is $(q3^i)^{-1}$.
+
+
+\newpage
+The same estimate applies at $i-1$, including the zero clock when $i=1$. Convolution by $G$ preserves this estimate up to a constant. The marginal differences therefore have the uniform summable moments used in \eqref{eq:clocksource}. This proves \eqref{eq:marginal} by the same smoothing argument.
+
+For $m\le n$, read the first $m$ gaps on the original grid of denominator $3^n$, using $q=3^{n-m}$ in \eqref{eq:marginal}. The event $K_n\le m$ is exactly $S_m\ge2n$. Thus for every $t\ge0$,
+\begin{equation}\label{eq:lefthalf}
+             \lim_n\PP(K_n\le n-\lceil t\sqrt n\rceil)=\Phi(-\sqrt2 t).
+\end{equation}
+The left half of the limiting distribution is fixed. The open comparison in N is on the other half.
+
+\section{One parity bit suffices}\label{sec:onebit}
+
+Use one more bit, at position $2n$ counting from zero. Write $\epsilon_j(y)\in\{0,1\}$ for parity after $j$ shortcut steps from $y$. Set
+\[
+       H_n=\frac{2}{3^n+1}\sum_{\substack{1\le u\le3^n\\u\ {\rm odd}}}
+                   \epsilon_{2n}(u/3^n).
+\]
+Everything in $H_n$ can be read on the residues $3^{-n}u\bmod 2^{2n+1}$.
+\target{W}{The last bit on one interval}
+Prove $\displaystyle\liminf_{n\to\infty}H_n\le\tfrac12$.
+
+\begin{theorem}\label{th:onebit}
+Under the real input on page~\pageref{sec:realclock},
+\[
+         \liminf_n H_n\ge \tfrac12+
+              \tfrac p2\left(\tfrac1b-\tfrac12\right).
+\]
+If all positive integers reach 1 then $H_n\to1/2$. Thus W is equivalent to full Collatz.
+\end{theorem}
+
+\heading{Why this bit.}
+At time $2n$ about half the starts have used up their first $n$ gaps. Those that have not contribute a quarter to the bit average. For the others the landing distribution selects actual integers, and the remaining time averages their parity against one side of the clock distribution. This light smoothing is enough to see any lasting excess of odd steps.
+
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:onebit}]
+Before the $n$th gap is complete, a one at $2n$ means $S_j=2n$ for some $1\le j<n$. These events are disjoint. On $n-L\sqrt n<j<n$ use \eqref{eq:marginal} with $q=3^{n-j}$. The cost is $O_L(n^{-1/2})$. All earlier events together require $S_{\lfloor n-L\sqrt n\rfloor}\ge2n$, of limiting probability $\Phi(-\sqrt2 L)$ by the same estimate. The independent clock has the same truncation bound. Taking $L\to\infty$ gives the contribution
+\[
+         \sum_{1\le j<n}\nab_j(2n)+o(1)
+    =\tfrac12\PP\{\operatorname{Bin}(2n-1,1/2)\le n-2\}+o(1)
+    \longrightarrow\tfrac14 .
+\]
+
+On $S_n\le2n$ the contribution is
+\[
+   \sum_x \nu_1(x)\sum_{r\ge0} a_{n,r}\epsilon_r(x)+o(1),
+                \qquad a_{n,r}=\nab_n(2n-r).
+\]
+This follows from the sum norm in Theorem~\ref{th:clockgrid}. The weights have total tending to $1/2$, maximum $O(n^{-1/2})$, and decrease weakly for $r\ge1$ by the binomial formula.
+
+At a fixed failed $x$, let $J$ be the count of odd departures up to but excluding time $R$. The shortcut formula gives $1\le\T^R x\le x(10/3)^J 2^{-R}$. Hence $J\ge(R-\log_2 x)/b$. At every successful $x$, $J=R/2+O_x(1)$. In either case the same prefix estimates from $r=1$ cost at most a further constant. Partial summation with the decreasing weights gives
+\[
+   \liminf_n\sum_{r\ge0}a_{n,r}\epsilon_r(x)
+    \ \ge\begin{cases}
+             1/(2b)&x\text{ fails},\\
+             1/4&x\text{ reaches }1 .
+          \end{cases}
+\]
+Indeed the constant in a prefix estimate costs at most that constant times the largest weight, and the omitted initial weight tends to zero. On successful inputs the limit is $1/4$. Apply Fatou's lemma to the positive sum, or dominated convergence if all succeed, then add the first quarter.
+\end{proof}
+
+
+\newpage
+\section{A polynomial test close to one}\label{sec:centralzero}
+
+One can replace the rank lower bound by a question about complex zeros. Keep $q=1$ and use the polynomial with positive weights on the selected words
+\[
+       \mathcal Z_n(Z)=\sum_{w\in\sel_n(1)}
+          \left(\frac{n}{n+1}\right)^{(k(w)-n)^2} Z^{k(w)}.
+\]
+The factor damps both tails so that we can use complex arguments without needing an exponential moment estimate for the unknown integer trajectories.
+
+\target{Z}{A shrinking neighborhood without a zero}
+For every fixed $C>0$ and arbitrarily large $n$, prove that $\mathcal Z_n$ has no zero in $|Z-1|\le C/\sqrt n$.
+
+\begin{proposition}
+With the external real input, Z is equivalent to full Collatz. In particular any counterexample forces a zero within $O(1/\sqrt n)$ of 1 for every sufficiently large $n$.
+\end{proposition}
+\begin{proof}
+Let $Y_n=(K_n-n)/\sqrt n$. These laws are tight. Equation~\eqref{eq:lefthalf} handles the left, and $K_n\ge n+1+h$ implies $S_n+h<2n$, which handles the right by the clock theorem. Put $c_n=n\log(1+1/n)\to1$. For complex $z$ consider
+\[
+     M_n(z)=\frac{e^{-z\sqrt n}\mathcal Z_n(e^{z/\sqrt n})}{|\sel_n(1)|}
+           =\EE\exp(zY_n-c_nY_n^2).
+\]
+
+Along any weak limit $\mu$ of the laws of $Y_n$ the functions converge uniformly on compact sets to
+$M(z)=\int e^{zy-y^2}\,d\mu(y)$. This follows by bounding the functions and their first derivatives uniformly there, then truncating at large $|y|$. In particular $M(0)>0$ and $|M(z)|\le e^{|z|^2/4}$.
+
+If Collatz holds, \eqref{eq:lefthalf} and equality in \eqref{eq:normalexcess} give the full density $\pi^{-1/2}e^{-y^2}$. Thus $M_n\to 2^{-1/2}e^{z^2/8}$, without passing to a subsequence. Every point of $|Z-1|\le C/\sqrt n$ can be written as $e^{z/\sqrt n}$ with $|z|\le 2C$ for large $n$. This proves Z.
+
+
+\newpage
+Conversely, apply Z successively with $C\to\infty$ and take a weakly convergent subsequence. The functions $M_n$ are eventually zero-free on every fixed disk. So is their limit, by the argument principle on a small circle around any proposed zero. Let $M=e^A$ with $A$ entire and $A(0)$ real. Then
+$\Re A(z)\le |z|^2/4$. On $|z|=r$, the nonnegative function $r^2/4-\Re A$ has mean $r^2/4-\Re A(0)$. Its Fourier coefficients have at most this magnitude. Thus for $k\ge1$,
+\[
+       \tfrac12 r^k |[z^k]A|\le r^2/4-\Re A(0).
+\]
+Let $r\to\infty$ to get $\deg A\le2$.
+
+The normalized measure proportional to $e^{-y^2}\,d\mu(y)$ therefore has a Gaussian characteristic function. Indeed the linear coefficient of $A$ is its mean and twice the quadratic coefficient is its variance. The variance is positive by \eqref{eq:lefthalf}. On $y<0$ the unnormalized density is already $\pi^{-1/2}e^{-2y^2}$. Equality of the quadratic logarithms there determines the Gaussian and its mass everywhere. Thus $\mu$ is the full centered normal law of variance $1/2$, contradicting \eqref{eq:normalexcess} if $p>0$.
+\end{proof}
+
+\heading{Even eventual real-rootedness fails without damping.}
+Let $N=(3^n+1)/2$. If the unweighted polynomial had only real roots, positivity of the coefficients and division by $N$ would give a monomial times a product of $h$ Bernoulli generating functions with parameters $0<p_i<1$. Both extreme nonempty probabilities are at least $1/N$. Thus
+\[
+       N^{-2}\le\prod_i p_i(1-p_i)\le4^{-h},
+       \qquad \operatorname{Var}(K_n)\le h/4\le(\log_2 N)/4.
+\]
+Along any infinite such sequence the tightness of $Y_n$ and this variance bound imply $|\EE K_n-n|\le C\sqrt n$. For $t>C$ the independent-sum lower tail is bounded by $\exp[-2(t-C)^2n/h]$, by the elementary Hoeffding bound. Since $h/n\le\log_2 3+o(1)<2$, this contradicts \eqref{eq:lefthalf} for large fixed $t$. At $n=9$ the selected counts at $k=11,12,13$ are $1755,464,625$. Log concavity fails at the exact coefficient tested by R.
+
+\heading{A second moment alternative.}
+Under selection put $\sigma_i=(-1)^{w_i}$ for $0\le i<2n$. Then
+\[
+ \EE Y_n^2=\tfrac12+\frac{1}{2n}\sum_{i<j}\EE[\sigma_i\sigma_j].
+\]
+Equations \eqref{eq:normalexcess} and \eqref{eq:lefthalf} give
+$\liminf\EE Y_n^2\ge1/2+p(1/b^2-1/4)$
+by integrating $2t$ times the two tail probabilities and using Fatou's lemma. Thus a nonpositive lower limit of the normalized correlation sum also suffices. No upper bound on the two tails is needed for this implication.
+
+
+\newpage
+\section{Which part of the arithmetic has to enter?}
+
+\heading{A rational control.}
+Change only the fixed odd multiplier to $q=31$. Then
+\[
+             \liminf_n R_{n,31}(n+j_n)\le119/124.
+\]
+Indeed the terminal numerator is divisible by 31 exactly when the initial numerator is. This has limiting mass $1/31$. On this part the all-integer clock bound applies. On the rest, the odd numerator map is $v\mapsto(3v+31)/2^{v_2(3v+31)}$. It has the cycle
+\[
+      17,\ 41,\ 77,\ 131,\ 53,\ 95,\ 79,\ 67,\ 29,\ 59,\ 13,\ 35
+\]
+with total clock $23$. Every odd numerator below $41$ other than $31$ enters it, by direct iteration. If all successive numerators are at least $41$, then $D_j\le\log_2 v+j\log_2(154/41)$, and $(154/41)^{12}<2^{23}$. Thus the upper limiting mean clock is at most $23/12$ on the entire nonmultiple part. Use $D_j/j\le\log_2 v+\log_2 34$ for domination. The same averaging as for R gives $1/31+(30/31)(23/24)=119/124$. The normal upper in N fails as well, by \eqref{eq:normalexcess} with $23/12$ on that part. This example uses the cycle in the \href{\noteurl n-bad7f28a11}{rational match test}.
+
+\heading{What the ATG correlation inequality reads.}
+On the weight-$k$ block order the two bases by the residue bijection, padding by zero rows. Compare the selected diagonal of size $a>0$ to the full diagonal of size $m=\binom{2n-1}{k-1}$. Their squared Frobenius cosine is $a/m$. With the common label placed at distance one, the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L2381-L2391}{correlation inequality and its sharpness example} give precisely
+\[
+        \log_2 a+\log_2(m/a)=\log_2 m.
+\]
+Every nonzero Smith factor is one. This calculation cannot distinguish the two choices of $q$. The comparison requires new information about the residue location within the weight block.
+
+
+\newpage
+\subsection{A signed comparison and a permutation control}
+
+The sign in W can be tested using the arithmetic at just one bit. For $M=4^n$, $m=(3^n+1)/2$, define, on $\ZZ/M$,
+\[
+    f_n(a)=(-1)^{\epsilon_{2n}((2a+1)/3^n)},\qquad
+    \widehat f_n(h)=M^{-1}\sum_{a=0}^{M-1} f_n(a)e(-ha/M).
+\]
+Increasing $a$ by $M/2$ preserves all earlier bits and reverses the last. Indeed the two inputs differ by $2^{2n}/3^n$. Before any step $i\le 2n$ the difference has valuation $2n-i$ by induction. Fourier inversion therefore gives
+\[
+       1-2H_n=\sum_{\substack{0\le h<M\\h\ {\rm odd}}}
+           \widehat f_n(h)\frac{1-e(hm/M)}{m(1-e(h/M))}.
+\]
+It suffices for the real sum on the right to have nonnegative upper limit. Removing the phases can lose the very information the estimate needs.
+
+\heading{What a small exceptional set can hide.}
+For large $n$, each of the $m$ selected inputs $0\le a<m$ has its partner $a+M/2$ outside the interval. By independently swapping pairs we can set every selected last bit to zero, or set every one to one. The modification preserves every earlier bit of every word. It moves a fraction at most $2m/M$ of the labels. On the $2n$-bit version, the same operation at its last bit removes every selected word of one prescribed weight by changing that weight by one. In both cases these are changes of the word assignment and violate the specified arithmetic.
+
+For a bounded-width capped state under the hypotheses of the
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L8976-L8990}{small-support permutation lemma}, the displacement bound for the first change is $O((2m/M)^c)$ with absolute $c>0$. The difference is fixed in the ambient label group. A continuity estimate of this size on the whole group must be used with care when restricting to an exponentially rare interval.
+
+\sources{The \code{central_grid}{integer replay} tests both readings, the clock convolution, the rational control and the sign of the last bit at finite lengths. The clock argument is conditional on the indicated real density estimates. None of R, N, W or Z has been proved.}
 \end{document}
