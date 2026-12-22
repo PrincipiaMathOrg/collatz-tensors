@@ -2,7 +2,7 @@
 \usepackage{collatzpaper}
 \begin{document}
 \paper{03}{Digit addition}{Digit addition with every carry set to zero}
-\abstracttext{Two choices of radix give a strict exponential separation on every prefix from a least failing integer. We give a precise budget for an injection in the opposite direction. A second approach reduces both kinds of failure to the sign of a sum using only residues modulo eight. Long rises and periodic digit patterns rule out potentials with a continuous leading dependence on the frequencies of binary blocks, even when their positions are retained. An appendix gives a conditional test at a single observation time.}
+\abstracttext{Two choices of radix give a strict exponential separation on every prefix from a least failing integer. We give a precise budget for an injection in the opposite direction. A second approach reduces both kinds of failure to the sign of a sum using only residues modulo eight. Long rises and periodic digit patterns rule out potentials with a continuous leading dependence on the frequencies of binary blocks, even when their positions are retained. We also study the exact carries of a proposed cycle. Two rigidity theorems limit what a monotone sum on short windows can prove.}
 
 \section{One tensor and two slices}
 Use the shortcut $\Tdef$ on positive integers. A \emph{failure} is a start that never reaches $1$. Reinstating the even steps omitted by $T$ preserves this property. An orbit in the failure set either enters another cycle or eventually leaves every finite set, since repetition forces periodicity.
@@ -407,4 +407,300 @@ Take any subsequence of trit units tending to infinity, then a further subsequen
 Consequently $V(x)/\log_2 x$ has a single finite limit on all trit units. This contradicts Corollary~\ref{cor:profile}.\hfill$\square$
 
 \status{The obstruction concerns the form of V. The signed average S and the original injection I remain open.}
+\newpage
+\section{What survives when the carries are retained?}
+\label{sec:vertical}
+
+\heading{The idea.}
+Page 1 forbids carries at every boundary. Here we keep the entire carry calculation of a proposed cycle. An integer lap runs out of binary digits. If a suitably chosen sum on the circle starts strictly above its value at zero and cannot decrease as the digits are removed, that lap is impossible. Two rigidity results below identify hypotheses under which such a sum cannot work.
+
+Let $e$ be a binary word on a circle of length $S$, with $K>0$ ones. Write $r_i=1+2e_i$, $D=2^S-3^K$ and
+\[
+       (Az)_i=2z_{i+1}-r_i z_i .
+\]
+For $D>0$, $Ax=e$ has a unique positive rational solution of odd denominator. Indeed at each rotation
+\[
+          D x_i=\sum_{a=1}^K 2^{p_a}3^{K-a}
+                  \le 2^{S-K}(3^K-2^K),
+\]
+where $p_1<\cdots<p_K$ are the positions of the ones starting from zero at that rotation. The bound places all ones last.
+
+Allow integer residuals $-1\le s_i\le r_i-1$. Put $b_i=s_i\bmod2\in\{0,1\}$ and
+\[
+ (\mathcal V s)_i=\frac{s_i+r_i b_i}{2}-b_{i+1},\qquad
+                 s_h(e)=\mathcal V^h e .
+\]
+These residuals stay in range. For $Az=s$ integral with $z$ integral, $b_i=z_i\bmod2$ and $\mathcal V s=A\lfloor z/2\rfloor$. Conversely $s=2\mathcal V s+Ab$ lifts any extinction to an integral solution by a finite binary expansion. Such a solution has exactly the prescribed parities.
+
+\target{Y}{A test at one height for each length and odd count}
+For every $S,K$ with $5S<8K$ and $D>0$, take the least $h\ge0$ with
+\[
+                  2^hD>2^{S-K}(3^K-2^K).
+\]
+Prove $s_h(e)\ne0$ for every word of this length and odd count.
+
+\begin{proposition}
+Y is equivalent to exclusion of all additional positive cycles. Together with boundedness of every positive trajectory it implies full Collatz.
+\end{proposition}
+\begin{proof}
+Extinction yields an integer lap, and repetitions of the ordinary one have $2K=S$. Conversely on any additional cycle the estimate on page 2 gives $5S<8K$, the return formula gives $D>0$, and all integer states are less than $2^h$. Hence $s_h=0$.
+\end{proof}
+
+\newpage
+\subsection{Two ways to test monotonicity}
+
+Write $s_{i:i+l}$ for a window of length $l$, with its right edge excluded. All indices wrap. In this section $F$ denotes a new local score. Its inputs may have both signs.
+
+\begin{theorem}[One prescribed period]\label{th:fixed}
+Fix any binary period $e$ with $K>0$. Allow a different real function $F_i$ of $l\ge1$ consecutive residuals at each phase, repeated modulo $S$. Put
+\[
+                   P(s)=\sum_i F_i(s_{i:i+l}) .
+\]
+If $P(\mathcal V s)\ge P(s)$ for every allowed state on every positive multiple of this period, then
+\[
+          P(s)\le P(0),\qquad
+          P(\mathcal V^h s)=P(0)
+              \quad\text{whenever}\quad 2^h>2(3^{l+1}-2^{l+1}).
+\]
+\end{theorem}
+
+This tests arbitrary initial residuals. The functions can depend on the entire parity pattern. The all-even case is exceptional here, since the evolution is just a cyclic shift.
+
+\begin{theorem}[Only the prescribed start]\label{th:prescribed}
+Use a single real function $F$ of $l\ge1$ successive pairs $(e_i,s_i)$ on every circle, with
+\[
+               P_e(s)=\sum_i F((e,s)_{i:i+l}) .
+\]
+Suppose that on an unbounded set of heights $h$, with $0\le\epsilon_h=o(h^{-2})$, every binary circle satisfies
+\begin{equation}\label{eq:mono}
+          P_e(s_{h+1}(e))\ge P_e(s_h(e))-\epsilon_h S .
+\end{equation}
+Then for every circle and \emph{every} allowed initial $s$,
+\[
+             P_e(\mathcal V^h s)=P_e(0)
+             \quad\text{whenever}\quad 2^h>2(3^l-2^l).
+\]
+It suffices to impose \eqref{eq:mono} on all words of a sequence of grades $(S,K)$ with $S\to\infty$ and $K/S\to\log_3 2$, for each of the indicated heights.
+\end{theorem}
+
+In particular, exact monotonicity at all heights and all words would imply $P_e(e)\le P_e(0)$. Testing just the actual intercept $e$ greatly weakens the hypothesis about residuals. The price is that a common function must work across words.
+
+\heading{How the proofs differ.}
+For a prescribed period, two dilations of one Fourier series force a telescoping identity. For a prescribed start, we first prove vanishing variance by testing all parity prefixes. Neither proof requires randomness on a Collatz cycle.
+
+\newpage
+\subsection{A real model of every short window after enough digits}
+
+Call a window of length $m$ homogeneous if it can be obtained from a real parameter by
+\[
+      t_0=t,\qquad t_{i+1}=r_i t_i/2,\qquad
+      s_i=2\lfloor t_{i+1}\rfloor-r_i\lfloor t_i\rfloor ,
+          \quad 0\le i<m .
+\]
+The values are allowed, since $s_i=r_i\{t_i\}-2\{t_{i+1}\}$ is an integer. On a window with one extra site, $\mathcal V$ replaces $t$ by $t/2$. The sample is periodic in $t$ of period $2^m$.
+
+\begin{lemma}\label{lem:window}
+After $h$ updates from any allowed state, every length $m$ window is homogeneous if $2^h>2(3^m-2^m)$.
+\end{lemma}
+\begin{proof}
+Unroll the window and $h$ extra sites to its right. On this finite interval one can choose integers $n_i$ with one extra right endpoint so that $An=s$ for the original residuals. At each successive site change $n_0$ by a multiple of the modulus $2^i$ fixed so far. The resulting change at $i$ is an arbitrary multiple of an odd product, so the next required parity is available. The updated window then has lift $z_i=\lfloor n_i/2^h\rfloor$.
+
+For $0\le i<j\le m$, let $d=j-i$ and $p=\prod_{i\le k<j}r_k$. Expanding the recursion with $|s_k|\le2$ gives
+\[
+  2^d n_j=p n_i+B,\qquad |B|\le2(3^d-2^d)<2^h.
+\]
+We claim
+\[
+       2^d z_j<p(z_i+1),\qquad pz_i<2^d(z_j+1).
+\]
+A strict reversal of the first or second inequality would force respectively $B>2^h$ or $B<-2^h$ by the floor bounds. In the first equality case $2^d\mid z_i+1$. Subtract the integral solution of $An=0$ starting at $2^h(z_i+1)$ through $j$. The difference would start negative and end nonnegative. This is impossible because $s_k\le r_k-1$. In the second equality case use the solution starting at $2^h z_i$. A nonnegative value cannot become negative since $s_k\ge-1$ and the next value is integral.
+
+Put $\lambda_i=\prod_{k<i}(r_k/2)$. The two strict inequalities say precisely that the intervals
+\[
+                    [z_i/\lambda_i,(z_i+1)/\lambda_i)
+\]
+meet pairwise. They have a common point, which gives the desired $t$.
+\end{proof}
+
+\newpage
+\subsection{Two dilations of the same step function}
+
+\heading{Proof of Theorem~\ref{th:fixed}.}
+Use a finite directed graph with vertices the allowed $l$-words with their phase. Each allowed $(l+1)$-word gives the edge joining its two consecutive windows. Give it weight
+\[
+           F_i((\mathcal V s)_{i:i+l})-F_i(s_{i:i+l}).
+\]
+Every closed walk has nonnegative weight by hypothesis. Add a source with zero-weight edges to all vertices and take shortest distances $G_i$ from that source. The edge weight is at least the terminal distance minus the initial one.
+
+Evaluate the functions on homogeneous windows starting at phase $i$, writing $F_i(t),G_i(t)$ for the resulting right-continuous step functions of period $2^l$. Their jumps have rational locations. With $T_a f(t)=f(at)$, the edge inequality reads
+\begin{equation}\label{eq:edge}
+           (T_{1/2}-1)F_i\ \ge\ T_{r_i/2}G_{i+1}-G_i .
+\end{equation}
+Take the mean over a common period and sum over $i$. The differences cancel, so equality holds separately at every phase and point, using right continuity. Starting at any $i$, sum through one lap after dilating each term by the product of preceding ratios $r_j/2$. This gives
+\begin{equation}\label{eq:twoscales}
+        (T_{1/2}-1)F=(T_\lambda-1)G_i,\qquad
+                          \lambda=3^K/2^S,
+\end{equation}
+where $F$ is a periodic step function of rational period.
+
+For such a function $g$ let $\widehat g(\xi)$ denote its mean Fourier coefficient at rational frequency $\xi$, zero off its frequency lattice. For $\xi\ne0$ put
+\[
+             L_\xi(g)=\sum_{n\in\ZZ}\widehat g(2^n\xi).
+\]
+The sum ends in the negative direction and converges absolutely in the positive direction by the $O_g(1/|\xi|)$ coefficient bound. Since $\widehat{T_a g}(\xi)=\widehat g(\xi/a)$ for rational $a>0$, equation~\eqref{eq:twoscales} implies
+\[
+                        L_\xi(G_i)=L_{\xi/\lambda}(G_i).
+\]
+Iteration puts arbitrarily large powers of three in the denominator, which doubling cannot remove. Thus $L_\xi(G_i)=0$ for every such $\xi$.
+
+\heading{Relation to the arithmetic comparison.}
+In \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L758-L804}{\emph{Absolute spectral height inequalities on the projective line}, \S E.1}, readings at $p^s u$ are made on successive kernels in a common lattice, with a correction for shared input. Here the dependence through one frequency class is exact. The sum $L_\xi$ eliminates an entire class of differences. No spectral height bound is assumed.
+
+\newpage
+\subsection{Recovering a function of the local states}
+
+Put $P_*=2^l$. Prescribe a zero-mean periodic function $H_i$ by the nonconstant coefficients
+\[
+           \widehat H_i(n/P_*)=
+            -\sum_{j\ge0}\widehat G_i(2^j n/P_*),\qquad n\in\ZZ\setminus\{0\}.
+\]
+This is a right-continuous step function. Indeed, if $c_a$ is the jump of $G_i$ at $a$ modulo $P_*$, its Fourier coefficient at $n/P_*$ for $n\ne0$ is
+\[
+           \frac{1}{2\pi\mathrm i n}
+                  \sum_a c_a \exp(-2\pi\mathrm i n a/P_*).
+\]
+Replace each jump by jumps $-2^{-j}c_a$ at $2^j a\bmod P_*$ for $j\ge0$. These locations form a finite set by rationality, and the jumps converge absolutely and sum to zero. This gives precisely the prescribed coefficients.
+
+For odd $n$ the coefficient of $H_i$ vanishes by $L_{n/P_*}(G_i)=0$. This eliminates the possible extra half frequencies of $T_{1/2}H_i$. Telescoping gives
+\[
+                G_i-\operatorname{mean}(G_i)=(T_{1/2}-1)H_i.
+\]
+Fourier uniqueness gives equality almost everywhere, hence everywhere by right continuity. Evaluating at zero shows the mean equals $G_i(0)$, independent of $i$ by \eqref{eq:edge}.
+
+All jumps of $G_i$ occur where one of the $l+1$ parameters of its sample is integral. This grid is closed under doubling. Thus $H_i$ has jumps only there too. For a fixed homogeneous $l$-word the starting floor is unique modulo $2^l$. Indeed, differences of two lists of floors giving the same word propagate by $r_j/2$, and all $r_j$ are odd. Once the first floor is chosen the others follow. The parameters giving this list form a half-open interval with no interior jump of $H_i$. Periodicity now makes $H_i$ a function of the local word itself.
+
+Substitution in the equality in \eqref{eq:edge} shows that
+\[
+                     F_i-T_{r_i/2}H_{i+1}+H_i
+\]
+is invariant under $T_{1/2}$. It is constant by iteration towards zero on the positive half-line and by periodicity. Subtract the value at zero. On every homogeneous $(l+1)$-word, $F_i-F_i(0)$ is now the difference between the two adjacent readings of $H-H(0)$. These differences telescope on the circle, even if no single real parameter works around the entire circle. Lemma~\ref{lem:window} gives eventual equality to the zero baseline. Monotonicity yields $P(s)\le P(0)$.\hfill$\square$
+
+\newpage
+\subsection{Only increments on the prescribed trajectory}
+
+\heading{Proof of Theorem~\ref{th:prescribed}.}
+First assume \eqref{eq:mono} on all circles. Give the one-sided test sequence $e$ independent fair bits and let $\sigma$ shift it to the left. Let $d_h(e)$ be the increment of the score at the origin from height $h$ to $h+1$. It uses $m=h+l+1$ bits. We claim
+\begin{equation}\label{eq:cov}
+ |\EE d_h|=O_F(2^{-h}),\qquad
+ |\operatorname{Cov}(d_h,d_h\circ\sigma^j)|\le C_F 2^{-j}.
+\end{equation}
+
+Take the integer $n$ representing the first $m$ parities modulo $2^m$, and follow its shortcuts $n_i$ through the first $l$ steps. Such representatives are uniform, since changing the start by $2^i$ changes the $i$th state by an odd product while retaining all earlier parities. For $t=n/2^h$ we have
+\[
+      n_i/2^h=\lambda_i t+c_i/2^h,\qquad
+      \lambda_i=\prod_{a<i}(r_a/2),\qquad 0\le i\le l,
+\]
+with $c_i$ determined by the first $l$ bits. Apply $A$ to the floors of these expressions and to the floors after division by two. By the local update identity this gives the two required residual windows.
+
+Conditional on the first $l$ parities the increment is thus sampled from a step function of $t$ of period $2^{l+1}$ and uniformly bounded variation on a period. Extend $F$ arbitrarily on any extra values between sample points. The samples form a grid of $2^{h+1}$ points. Removing the offsets moves finitely many cuts by $O_l(2^{-h})$. The resulting two means agree by scaling $t$ to $t/2$. The variation bound for a grid gives the first assertion of \eqref{eq:cov}.
+
+For $1\le j\le h+1$, condition on the first $m$ bits. At position $j$ there are $m-j\ge l$ specified bits. The remaining $j$ independent bits give all $2^j$ lifts in the shifted representative, hence a grid with mesh $2^{l+1-j}$. This bounds the conditional mean of the shifted increment by $O_F(2^{-j})$. For $h+1<j<m$ further condition on the first $l$ bits at the shifted position and use $O_F(2^{-h})=O_F(2^{-j})$. At $j\ge m$ the increments are independent, proving \eqref{eq:cov}.
+
+\heading{The role of the test distribution.}
+These conditional expectations hold on the set of all parity words. There is no assumption that the phases of any particular positive cycle are equidistributed.
+
+\newpage
+\subsection{Why monotonicity forces zero variance}
+
+Let $v_h$ be the limiting variance per position of long sums of $d_h$ under the shift. It is the variance at one site plus twice the sum of the covariances at positive shifts. Use the directed graph with vertices the $(m-1)$-bit words and edges the $m$-bit words. Give an edge weight $d_h+\epsilon_h$. By \eqref{eq:mono} every closed walk has nonnegative weight. As in the first proof, take shortest distances $G$ from an extra common source. Then
+\[
+         q_h=d_h+\epsilon_h+G(\text{initial})-G(\text{terminal})\ge0 .
+\]
+The oscillation of $G$ is $O_F(m)$ since any vertex can reach any other in $m-1$ steps. Thus $q_h=O_F(m)$ and $\EE q_h=O_F(2^{-h}+\epsilon_h)$. For fixed $h$ the bounded end terms do not affect the limiting variance per position. The $q_h$ are independent at distance at least $m$. Cauchy--Schwarz at shorter distances gives
+\[
+          0\le v_h\le (2m-1)\EE q_h^2
+                 =O_F\big(m^2(2^{-h}+\epsilon_h)\big)\longrightarrow0
+\]
+along the given heights. Here nonnegativity bounds the second moment by the supremum times the first moment.
+
+\heading{Passing to homogeneous samples.}
+Let $f(e,t)$ evaluate $F$ on a homogeneous $l$-window. Write $\bar f(e)$ for its mean in $t$ and $g=f-\bar f$. Use operators
+\[
+      U a(e,t)=a(\sigma e,r_0 t/2),\qquad R a(e,t)=a(e,t/2).
+\]
+Integrate over independent fair bits and a common period of $t$ for each expression. Both operators preserve this mean. In the limit the increment is $d=(R-1)g$.
+
+For each fixed $j$, the two-point mean of $d_h$ and its shift converges to $\EE(d\,U^j d)$. Condition on $l+j$ parities, sample the representative modulo $2^{h+l+j+1}$, and use the same grid argument as on the preceding page. The offsets at these finitely many positions again tend to zero. The summable bound in \eqref{eq:cov} passes this convergence to the entire covariance sum. Thus the limiting variance per position for $d$ under $U$ is zero.
+
+We will use this conclusion twice. The zero variance first gives a telescoping expression for $d$. Commutation with $R$ will give the corresponding expression for the score $g$ itself.
+
+\newpage
+\subsection{The trit average and the horizontal difference}
+
+On functions with period $P$ a power of two in $t$, the adjoint of $U$ is
+\[
+ La(e,t)=\frac12\sum_{b=0,1}\frac1{r(b)}
+             \sum_{u=0}^{r(b)-1}a\left(be,\frac{2(t+uP)}{r(b)}\right),
+           \qquad r(b)=1+2b .
+\]
+Here $be$ prepends $b$. Enlarging $P$ by powers of two has no effect since $r(b)$ is odd. To check the adjoint identity against a function of period $P$, change variables from the old argument to $r(b)$ times that argument divided by two, and average over the $r(b)$ copies of a period. This also gives $LU=1$. The operators $U,L$ both commute with $R$, using period $2P$ for $Ra$.
+
+For $a$ of zero mean in $t$ for each $e$ and uniformly bounded variation over its period,
+\[
+       \|L^n a\|_\infty
+           \le\left(\sup_e\operatorname{Var}_t(a)\right)(2/3)^n .
+\]
+Indeed, for a prepended $n$-word with $k$ ones the inverse evaluations average over $3^k$ equally spaced samples of the period. This follows by composition, since doubling permutes residues modulo powers of three. The grid error is at most the variation divided by $3^k$. Averaging $3^{-k}$ gives $(2/3)^n$.
+
+Consequently for $a=g,d$ the following sum converges uniformly to a right-continuous function of mean zero in $t$ for each $e$,
+\[
+         H_a=\sum_{n\ge1} L^n a,\qquad M_a=a+H_a-UH_a.
+\]
+We have $LM_a=0$, making $M_a,UM_a,U^2M_a,\ldots$ pairwise orthogonal. The variance per position for $a$ equals $\EE M_a^2$, since long sums differ from these orthogonal sums by bounded end terms. Thus $M_d=0$. This holds everywhere by right continuity and finite prefix dependence. Indeed each application of $L$ removes a bit of dependence until none remain.
+
+By commutation $M_d=(R-1)M_g$. Invariance under $t\mapsto t/2$ and right continuity at zero give constancy in $t$ by periodicity. Its mean is zero, so $M_g=0$. Writing $H=H_g$ gives
+\begin{equation}\label{eq:primitive}
+         f(e,t)=\bar f(e)+H(\sigma e,r_0t/2)-H(e,t).
+\end{equation}
+
+\newpage
+\subsection{Why the primitive really is local}
+
+The function $H$ depends on at most $l-1$ parities and has period $2^{l-1}$ in $t$, since $L$ halves a period. We need $H$ to depend just on the parities and residuals of that window.
+
+For $e=000\ldots$, equation~\eqref{eq:primitive} gives $g(e,t)=H(e,t/2)-H(e,t)$. We have $g(e,0)=0$. Iterate towards zero on a nonnegative compact interval. Only finitely many terms can be nonzero, since $g$ is constant near zero from the right. Thus $H$ there is a step function whose jumps can occur only at integers, by the all-even grid for $g$. Extend by periodicity.
+
+For general $e$, use $H(e,t)=g(0e,2t)+H(0e,2t)$ and prepend $l-1$ zeros. Thus $H$ is a finite step function with possible jumps only at dyadic rationals or where one of the original parameters $t_0,\ldots,t_{l-1}$ is integral. Indeed each added all-even prefix contributes the cuts of its own successive halvings and then the parameters from the original word. Nonintegral dyadic jumps are impossible. The reduced denominators of the $t_j$ starting at such a point contain strictly increasing powers of two. Then $g$ is continuous there, so a jump of $H$ forces a jump at $t_1$ for the shifted word by \eqref{eq:primitive}. Iteration requires unbounded denominators among finitely many step functions.
+
+As in the first proof, a homogeneous window of length $l-1$ fixes its initial floor modulo $2^{l-1}$. The possible parameters for a chosen list of floors form one half-open interval, on which $H$ is constant by the jump restriction. Thus $H$ is a function of the actual window. This includes $l=1$ with the empty window.
+
+Subtract \eqref{eq:primitive} at zero from the same equation on the sample. The difference of $F$ from its zero-state value telescopes on any circle where every $l$-window is homogeneous. Lemma~\ref{lem:window} now gives the claimed conclusion.
+
+\heading{Why this step is needed.}
+The real parameters obtained from Lemma~\ref{lem:window} can differ between overlapping windows. Equality on real samples alone would not justify cancellation of the terms at a shared boundary. Local dependence makes the two readings of $H$ at that boundary identical.
+
+\newpage
+\subsection{Restricting the tests to near-critical odd counts}
+
+To finish Theorem~\ref{th:prescribed}, suppose \eqref{eq:mono} holds only at the stated grades $(S,K)$. Fix an allowed $h\ge2$ and any test word of length $m$ with $k$ ones. In a circle of length $S$ put $N=\lfloor S/(20m)\rfloor$ repetitions of the test word, followed by $B$ copies of $10$ and then $C$ copies of $1$, where
+\[
+              B=S-K-N(m-k),\qquad C=2(K-Nk)-(S-Nm).
+\]
+Both are nonnegative for large $S$, since $K/S\to\log_3 2$. The length and count are exactly $S$ and $K$.
+
+The periodic $10$ block has reached zero by height two. The pure $1$ block is stationary from the beginning. Increments in the concatenation can differ from the separate periodic increments at only $O(h+l)$ sites near the three joins, since each update reads one more site to the right. Divide \eqref{eq:mono} by $N$ and let $S\to\infty$ at fixed $h$. This proves it for the arbitrary test word with error at most $20m\epsilon_h$ in total. The argument on the preceding pages applies.\hfill$\square$
+
+\heading{Even a large rational minimum does not help this test.}
+For example, choose grades with $\mu=2^S/3^K>1$ tending to one, using rational approximations to $\log_2 3$ from above. For each word the rational lap has an odd departure at its minimum in the sense that the prescribed bit there is one. A zero bit would halve the positive value. The first term of the numerator at that cut gives
+\[
+                        \min_i x_i\ge\frac{1}{3(\mu-1)}.
+\]
+Thus testing all such words can restrict the rational minima to be arbitrarily large without evading the obstruction.
+
+\heading{What remains possible.}
+Theorem~\ref{th:prescribed} takes arbitrarily large periods at each tested height. It does not address a single height tied to the period as in Y. It also allows no restriction to words passing an additional global arithmetic test. Such a restriction, a growing range of interaction, or a condition at a distinguished cut could change the conclusion.
+
+\sources{The \code{vertical}{finite checks} cover the update, the one-height criterion on short words and the real-window construction. The residual orbit for $11111000$ eventually has period 12, whereas $10$ reaches zero. The rigidity proofs above do not rely on the enumeration.}
+
+\status{Y is open. Both theorems are obstructions to specific ways of proving it. Neither decides extinction for all periods.}
 \end{document}

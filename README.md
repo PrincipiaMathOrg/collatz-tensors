@@ -27,6 +27,16 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 
 Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the four ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
 
+## A length test for every cycle
+
+[Paper 09, pages 20–25](papers/09-inverse-histories.pdf#page=20) measures the same intervals by starting and ending integer. At each odd endpoint the intervals from its own cycle tile the test interval exactly. If the total length in every starting row also fit, the last interior term would have the same binary denominator across the cycle. That would put every odd phase within a factor of $4/3$ of the others. Any growing step between odd phases exceeds a factor of $3/2$.
+
+The open upper bound **B** on page 24 would exclude all additional cycles. A different bound **Q** on page 25 allows up to 27 clock offsets in a row. Either suffices together with **P** for escape. The two upper bounds fail on a rational lap with denominator five.
+
+[Paper 03, pages 14–23](papers/03-digit-addition.pdf#page=14) asks whether the carries of a proposed lap vanish at a specified binary height. It proves two limitations of monotone scores on short windows. The test **Y** ties height to period and remains open.
+
+Both additions came after the ratings above.
+
 ## What one integer can reveal about an entire cycle
 
 [Paper 12](papers/12-inverse-clocks.pdf) counts inverse paths by total duration. At the minimum of a hypothetical cycle with $K$ odd positions, an auxiliary clock with fewer than $K$ labels recovers the addition table modulo $K$. The main path still carries the phase. [Two controls on page 4](papers/12-inverse-clocks.pdf#page=4) explain why the number of auxiliary labels alone cannot bound the rank.
@@ -118,6 +128,8 @@ The first command shows the first eight examples. The second runs those examples
 | [Cycle controls](checks/cycle_controls.py) | Entropy comparisons and exact rotations in the collision example |
 | [Survival checks](checks/survival.py) | Inverse probabilities, rational bounds for the three classes, a denominator-five control and simultaneous integer intervals |
 | [Basin tensors](checks/basin_tensors.py) | Concentration, dual codes, weighted inverse paths and the rational control |
+| [Interval packing](checks/annulus.py) | Exact binomial sums, variable times, odd endpoint addresses and a rational lap |
+| [Carry windows](checks/vertical.py) | Finite lift identities, tests at a single height and samples from a real parameter |
 | [Inverse clocks](checks/inverse_clocks.py) | Both controls, the diagonal on repeated turns, clock matrices, local ranks and the weighted transfer |
 
 To rebuild the twelve papers and the review, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.

@@ -7,7 +7,7 @@
 \newcommand{\forw}{\mathcal F}
 \begin{document}
 \paper{09}{Inverse histories}{Two readings of the same trajectories}
-\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. Every cycle argument applies to every possible least period.}
+\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. A final test packs one interval by rows and columns. The equality case fails on every additional cycle by an argument with binary denominators. All cycle tests apply to every least period.}
 
 \section{Why the argument might work}
 
@@ -21,7 +21,7 @@ Group possible minima in $[Y,2Y)$ for a power of two $Y$. If their deep inverse 
 \heading{What is proved below.}
 The two complete averages are exact. The lower bound from a cycle is exact up to the displayed numerical slack. In particular, no assumption is made about few runs, repeated pieces, a return coding, a small height range or the distribution of the minimum. The comparison to actual positive targets is open.
 
-\status{Open obligation C on page 5 would exclude all nontrivial cycles. E on page 6 would exclude divergence. Together they suffice for full Collatz. The reductions use elementary arguments.}
+\status{Open obligation C on page 5 would exclude all nontrivial cycles. E on page 6 would exclude divergence. Together they suffice for full Collatz. Pages 20--25 give an alternative pair B and P using just one interval.}
 
 \newpage
 \section{One incidence tensor}
@@ -583,4 +583,231 @@ eventually. Since $\gamma<8/5$, either conclusion gives $j=O_s(1+\lgx u)$. Bound
 \end{proof}
 
 \sources{The argument above uses only the elementary count in this paper. For a stronger power estimate on distinct images see Weaver, \href{https://rstation.ai/problems/collatz/papers/28/v2}{\emph{A power improvement for uniform Collatz interval compression}}, Theorem A. The \code{survival}{survival checks} test the trit averages and the exact clock weights.}
+\newpage
+\section{Packing one interval in two directions}
+\label{sec:packing}
+
+\heading{The idea.}
+Run a history backwards, fixing the last odd integer. The linear part of the history decreases at each inverse step. On a cycle the resulting intervals fit together exactly, at every scale. Now fix the \emph{first} odd integer instead. The same intervals may overlap. If their total length inside one short test interval never exceeds the available length, every cycle must pack it exactly in every row. We will rule out this equality by reading binary denominators.
+
+Write $U$ for the map from one odd integer to the next. From an odd $x>0$ define
+\[
+ d(x)=v_2(3x+1),\quad D_n(x)=\sum_{i=0}^{n-1}d(U^i x),\quad
+ F_n(x)=\frac{3^n x}{2^{D_n(x)}}=
+      U^n x\prod_{i=0}^{n-1}\frac{3U^i x}{3U^i x+1}.
+\]
+Take $c=2^{-8}$, $I=(3c/4,c]$. For $n\ge1$ the interval assigned to the history $x\to y=U^n x$ is
+\[
+ J_{x,n}=(F_n(x),F_{n-1}(Ux)]
+       =\frac{3^{n-1}}{2^{D_n(x)}}(3x,3x+1].
+\]
+Retain \emph{all} overlaps. With $s$ the shortcut length, form the nonnegative array and its row sum
+\begin{align*}
+ B(x,y,n,s)&=\ind\{U^n x=y,\ D_n(x)=s\}
+                  \frac{|I\cap J_{x,n}|}{|I|},\\
+ A(x)&=\sum_{y,n,s} B(x,y,n,s).
+\end{align*}
+This uses the same path condition as on page 2, now at odd endpoints, with no restriction on the proportion of odd steps. Every finite entry is a dyadic rational.
+
+\heading{How to read an entry arithmetically.}
+A binary word $w$ of length $s$ with $n$ ones, starting with a one, has an odd endpoint precisely on the class
+\[
+        3^n x\equiv 2^s-B_w\pmod{2^{s+1}},\qquad
+        y=(3^n x+B_w)/2^s .
+\]
+This follows by adding the endpoint bit to the bijection on page 2. The specified word and the odd endpoint force $s=D_n(x)$. For a positive contribution one needs
+\[
+           3c\,2^s/(4\cdot 3^n)-1/3<x<c\,2^s/3^n .
+\]
+The interval has length less than the modulus. Each word therefore offers at most one input. Repeated use of that input by different words is allowed.
+
+\begin{theorem}\label{th:band}
+The following assertions hold for positive odd inputs.
+\begin{enumerate}
+\item If $x$ reaches 1, then $0<A(x)\le 4/(3x+1)$, with $A(1)=1$.
+\item If $x$ escapes, then $A(x)=0$.
+\item On any other primitive cycle with odd set $C$,
+\[
+ \sum_{x\in C} A(x)=|C|,\qquad
+          \min_{x\in C}A(x)<1<\max_{x\in C}A(x).
+\]
+\end{enumerate}
+\end{theorem}
+
+The strict inequalities use only the arithmetic of a lap. For the other assertions we first control paths without repetition.
+
+\newpage
+\subsection{An injective choice of a different time for each input}
+
+Take a finite shortcut trajectory of distinct states ending at an odd integer, or one primitive lap, allowed to wrap. For each odd departure $v$ let $k=\lfloor\lgx v\rfloor$. If at least $k$ steps remain, put $z=\T^k v$ and let $j$ count the odd departures in those steps.
+
+\begin{lemma}\label{lem:injectk}
+The assignment $v\mapsto z$ is injective even when $k$ varies. Moreover
+\[
+             3^j\le z<2\cdot 3^j,\qquad
+             z\le\frac{3^j}{2^k}\left(v+\frac{2^k}{3}\right).
+\]
+\end{lemma}
+\begin{proof}
+If a second departure $v'$ with $k'>k$ gives the same $z$, going back $k$ steps on the list gives $\T^{k'-k}v'=v$. The first step there is odd, forcing $v\ge3v'/2^{k'-k}\ge 3\cdot 2^k$. This contradicts the choice of $k$. Equal times give equal departures.
+
+Let $p_i$ be the odd count through $i$ steps. The lower estimate is the linear term. For the strict upper estimate, induct on $i$ to get $\T^i v<2^{k+1-i}3^{p_i}$. At an odd step the deficit of at least one before multiplying by three absorbs the added one. For the last estimate the additive term before rescaling is
+\[
+         \sum_{0\le i<k:\,\T^iv\ {\rm odd}}2^i/3^{p_{i+1}}<2^k/3 .
+\]
+\end{proof}
+
+\heading{The exact image on a lap.}
+Every state $z$ on a lap lying in $[3^j,2\cdot3^j)$ for some $j\ge0$ occurs. For $j>0$ go back to the $j$th odd departure $v$, say $k$ steps. The linear lower estimate gives $v<2^{k+1}$. If $v<2^k$, the same strict upper induction with the initial bound $2^k$ gives $z<3^j$, impossible. For $j=0$ take $v=z=1$.
+
+\heading{Charging the endpoint.}
+For $v>1$ put $\lambda=3^j/2^k$. The last estimate gives $z\le4\lambda v/3$. Hence
+\[
+     \frac1v\le\frac1{6z}+
+                  2^{-k}\left(1-\frac1{8\lambda}\right)_+ .
+\]
+For each $k\ge1$ there are precisely $\binom{k-1}{j-1}$ odd $v$ in the bin with this value of $j$. Indeed the bin contains one representative of each parity word, with first bit one for odd $v$.
+
+\newpage
+\subsection{Why a first visit cannot reach this scale}
+
+The total second charge over bins $k\ge b$ is bounded by
+\[
+ V_b=\sum_{k\ge b}2^{-k}
+        \sum_{j=1}^k\binom{k-1}{j-1}
+               \left(1-\frac{2^k}{8\cdot3^j}\right)_+ .
+\]
+We use $V_1<46/5$. For later comparison $V_{71}<11/25$ as well. Here is a reproducible integer calculation. For each $k<400$ start at $a=0$. For $j=1,\ldots,k$ replace
+\[
+ a\ \longleftarrow\ 3a+\binom{k-1}{j-1}(8\cdot3^j-2^k)_+ .
+\]
+The bin costs $a/(8\cdot 2^k3^k)$. Round up on a grid of mesh $2^{-64}$ and sum. For $k\ge400$, bound the positive part in $V_b$ by $\sqrt{8\cdot3^j/2^k}$. The binomial sum is then at most
+\[
+ \sqrt8\,\left(\frac{1+\sqrt3}{2\sqrt2}\right)^k
+       <3(97/100)^k .
+\]
+Adding $100(97/100)^{400}$ to the finite sums gives the stated bounds. The \code{annulus}{integer checks} include this entire calculation.
+
+\begin{lemma}\label{lem:simple}
+If $x,Ux,\ldots,U^n x$ are distinct, then $F_n(x)>c$.
+\end{lemma}
+\begin{proof}
+All intervening shortcut states are distinct. Equal even states would force equal successive odd endpoints, and a single run of halvings is strictly decreasing. Let $W$ be the sum of reciprocals of odd departures. None is 1, since the next odd value would be 1 again.
+
+A departure with only $r<k$ steps remaining costs at most $2^{-r-1}$. These costs total at most $1/2$. Group each halving chain with its final odd value. The reciprocal sum over \emph{all} states including the endpoint is at most $2(W+1)$. By Lemma~\ref{lem:injectk} each can be charged at most once. Thus
+\[
+              W\le V_1+\tfrac12+(W+1)/3,\qquad W<16.
+\]
+The product formula gives $F_n(x)\ge\exp(-W/3)>2^{-8}$, using $\ln2>2/3$.
+\end{proof}
+
+On a nonordinary lap with minimum at least $2^b$, $b\ge1$, the same proof gives $W\le V_b+W/3$. There is no end loss. In particular for length $S$ and odd count $K$,
+\[
+        0<\Delta:=\ln(2^S/3^K)
+              =\sum_{v\in C}\ln(1+1/(3v))\le W/3\le V_b/2.
+\]
+
+\newpage
+\subsection{The same length measured by rows and by columns}
+
+\heading{Proof of Theorem~\ref{th:band}.}
+On an escaping row every prefix has distinct odd states, so the preceding lemma gives $A=0$. If the row first hits 1 after $m$ odd steps, the same lemma gives $F_n>c$ through $m$. After that the left endpoints fall geometrically with ratio $q=3/4$. Put $w=1/(3x)$, so each interval extends from $F_n$ to $(1+w)F_n$.
+
+Let $tc$ be the first left endpoint at most $c$. Then $q<t\le1$. Only this and the following interval can contribute, since $q(1+w)\le1$. The sum of their lengths in $I$, divided by $c$, is
+\[
+ \min(1,(1+w)t)-t+q\big((1+w)t-1\big)_+.
+\]
+It is positive and has maximum $w/(1+w)$ at $t=1/(1+w)$, giving the claimed bound. At $x=1$ the intervals tile $(0,1]$.
+
+Now restrict the starting rows to the odd set $C$ of any primitive lap. For each $y\in C$, take the unique predecessor $x_n$ on the lap $n$ odd steps back. Put $u_0=y$, $u_n=F_n(x_n)$. Then
+\begin{equation}\label{eq:tile}
+     u_n=u_{n-1}\frac{3x_n}{3x_n+1},\qquad
+                 J_{x_n,n}=(u_n,u_{n-1}].
+\end{equation}
+The ratio over a lap is $\exp(-\Delta)<1$. The intervals partition $(0,y]$, so the restricted column sum is exactly one. This gives the mean in the theorem. Thus $F_n(x)\to0$ for every row on the lap.
+
+Define the ramp $\theta(t)=|I\cap(0,t]|/|I|$ and set
+\[
+ H(x)=\sum_{n\ge0}\theta(F_n(x)),\qquad
+              A(x)=1+H(Ux)-H(x)\qquad (x\in C).
+\]
+The second identity follows by summing the differences of ramp values at the two ends of each interval. The sums on a lap have finite support.
+
+If every row had $A(x)=1$, then $H$ would be constant on the lap. Suppose it is nonordinary. All odd states exceed one. In the preceding decreasing sequence $u_n$ every ratio exceeds $3/4$. Thus some $F_n(x)$ lies strictly inside $I$.
+
+\heading{A related bound at each individual start.}
+If a trajectory enters this lap, the first visit to each odd phase has $F_n>c$ by Lemma~\ref{lem:simple}. Later visits to the same phase give a geometric sequence of ratio $e^{-\Delta}$. Hence for $G=\ln(4/3)$ and integral $L\ge1$ the number of dates with $c(3/4)^L<F_n\le c$ lies between
+\[
+                   K\lfloor LG/\Delta\rfloor
+              \quad\text{and}\quad K\lceil LG/\Delta\rceil .
+\]
+On an additional lap $\Delta/K<1/99$ by the base through 32. If $LG>\Delta$, the lower bound exceeds $12L$, since $\lfloor t\rfloor\ge t/2$ for $t\ge1$ and $G>1/4$. This works at $L=20$ by $V_1/2<23/5$, or at $L=1$ for minima at least $2^{71}$ by $V_{71}/2<11/50$. No large minimum is needed for strictness.
+
+\newpage
+\subsection{Why perfect packing fails on every other cycle}
+
+An interior term has the form
+\[
+     \theta(F_n(x))=2^{10}\frac{3^n x}{2^{s}}-3,\qquad s=D_n(x)>10 .
+\]
+Here $s>10$ follows because the open interval $(3,4)$ contains no integer. The reduced denominator is exactly $2^{s-10}$ since $x$ is odd. As $s$ increases strictly, the largest such denominator in a row survives addition. All other terms of $H$ are integers.
+
+Constancy would therefore give an interior term in \emph{every} row, with the very same last shortcut time $s_*$ in each. Then $\T^{s_*}$ sends the odd subset of the lap onto itself. Its action on the lap is a rotation preserving the entire parity word. Such a rotation fixes every state. Indeed the two starts would share arbitrarily long parity prefixes, so they agree modulo arbitrarily large powers of two. Hence $s_*$ is a multiple of the least period $S$.
+
+At time $s_*$ the odd count is the same in every row. The left endpoints at that time are a common multiple of the $x\in C$. As they all lie inside $I$, the ratio of the largest to the smallest is less than $4/3$. But some odd step increases on a nonordinary lap. Every such increase uses $d=1$ and has ratio greater than $3/2$. This contradiction proves strictness on both sides of the mean.\hfill$\square$
+
+\target{B}{An upper bound for overlapping intervals}
+For every odd integer $x>1$ and every $N\ge1$, prove
+\[
+  \sum_{n=1}^N
+   \left|\,I\cap\frac{3^{n-1}}{2^{D_n(x)}}(3x,3x+1]\,\right|
+                 \le |I|=2^{-10}.
+\]
+
+\target{P}{Reaching the scale}
+For every odd integer $x>1$ prove that some $n\ge1$ has $2^{D_n(x)}>256\cdot3^n x$.
+
+\begin{corollary}
+B is equivalent to exclusion of all additional cycles. P is equivalent to exclusion of escape. Together they are equivalent to full Collatz.
+\end{corollary}
+\begin{proof}
+An excess in a row is witnessed by a finite partial sum, so the theorem proves the claim for B. On entering any cycle $F_n$ tends to zero by the lap ratio. On escaping it stays above $c$ by Lemma~\ref{lem:simple}. This proves the claim for P. Initial even steps do not affect convergence.
+\end{proof}
+
+\newpage
+\subsection{A second test using just the two clocks}
+
+Instead of lengths, count left endpoints with multiplicity. An integer $j$ labels at most one visit to $I$ from a fixed $x$. Indeed with $G=\ln(4/3)$,
+\[
+ j=D_n(x)-2n,\qquad F_n(x)\in I
+ \quad\Longrightarrow\quad
+ n=\left\lceil\frac{\ln(x/c)-j\ln2}{G}\right\rceil .
+\]
+Conversely, for this $n$ it suffices to check $n\ge1$ and $D_n(x)=2n+j$. This tests a single grade and length per label.
+
+\begin{proposition}
+An escaping row uses no labels. An ordinary arrival uses exactly one. On any additional cycle some odd starting row uses at least $28$ different labels.
+\end{proposition}
+\begin{proof}
+The first two statements follow from Lemma~\ref{lem:simple} and the geometric progression after reaching 1. For each fixed odd endpoint $y$ on an extra cycle, use the decreasing sequence $u_n$ on page~\pageref{eq:tile}. Every odd phase exceeds 32 by direct iteration through 32. Thus
+\[
+  0<\ln u_{n-1}-\ln u_n
+      =\ln(1+1/(3x_n))<1/99 .
+\]
+Since $G>2/7>28/99$, the first date with $u_n\le c$ and the next 27 dates all lie in $I$. Summing over the $K$ odd endpoints gives at least $28K$ visits from the $K$ starting rows. Use the uniqueness of the label in each row.
+\end{proof}
+
+\target{Q}{At most twenty-seven labels}
+For every odd $x>1$, prove that at most $27$ integers $j$ pass the displayed test.
+
+Q also suffices with P. The constant $28$ in the proposition is a lower bound for the maximum over a lap. The proof does not assign this many labels to every row.
+
+\heading{Where the integer input matters.}
+The odd rational cycle beginning at $347/5$ in \articlelink{11-basin-tensors}{Paper 11} has 17 odd phases and 27 shortcut steps. Use the same intervals and count parity on the numerator. Its first row has 127 left endpoints in $I$ and
+\[
+              2.1157<A(347/5)<2.1158 .
+\]
+The column sums are still exactly one. Thus the column identity and the two-clock formula alone cannot give either upper bound.
+
+\sources{The \code{annulus}{exact checks} verify the rational example, the binomial sums, the short base and ordinary arrivals. Neither B nor Q is proved.}
 \end{document}
