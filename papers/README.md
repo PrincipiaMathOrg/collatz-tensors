@@ -1,10 +1,16 @@
-# Eight papers on arithmetic tensors and Collatz
+# Ten papers on arithmetic tensors and Collatz
 
 **[Comparative review · PDF](00-review.pdf)** · [LaTeX source](00-review.tex) · [Individual ratings as CSV](ratings.csv) · [Repository overview](../README.md)
 
 The conjecture remains open. These are research papers with explicit mathematical statements and paper proofs of the reductions. The unanswered statements are marked **Open obligation** and have PDF bookmarks. Each paper specifies a set of statements sufficient for the full conjecture. Some are equivalent to it. An equivalent formulation identifies the precise estimate that would be needed without implying it is easier to prove.
 
 We use the shortcut map $T(2a)=a$, $T(2a+1)=3a+2$ on positive integers. A trajectory avoiding 1 is either unbounded or eventually enters an additional cycle. Eliminating both possibilities gives convergence for the ordinary Collatz map by reinserting the omitted even steps.
+
+## For an argument that applies to every cycle
+
+All three reviewers put **[09, inverse histories](09-inverse-histories.pdf)** first on the universal cycle question. A single extra cycle can be followed backward from its minimum. Even after the initial dates and paths of low odd count are discarded, this one history has more mass than the proposed budget for an entire interval. See pages 5 and 12 for the open upper bounds, and pages 13–15 for the obstruction coming from repeated visits.
+
+The [comparative review, pages 2–6](00-review.pdf#page=2), starts with the intuition behind backward averaging, residue collisions, positive corrections, signed scores and cheaper companion paths. Each sketch identifies the unproved step. The collision estimate (*) in the review would exclude all extra cycles. For full Collatz it can be paired with E in 09.
 
 ## Read by proof obligation
 
@@ -20,8 +26,13 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 | 06 | [Signed path substitutions](06-signed-substitutions.pdf) | [TeX](06-signed-substitutions.tex) | G p. 8, D p. 9 **or** H p. 20 | R p. 9 covers cycles only. Combine with G for escape. |
 | 07 | [Weighted return incidence](07-return-incidence.pdf) | [TeX](07-return-incidence.tex) | Z+P p. 35, C+E p. 14, **or** N p. 24 with E p. 14 | These routes use the logarithmic estimate and finite calculation on pp. 2–4. The large base on p. 9 is optional. |
 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | [TeX](08-growing-repetitions.tex) | W p. 21 | The lift bound is equivalent to Collatz. The tests on p. 20 eliminate classes before computing the lift. |
+| 09 | [Inverse histories](09-inverse-histories.pdf) | [TeX](09-inverse-histories.tex) | C p. 5 **or** L p. 12, together with E p. 6 | C and L each cover all cycles. E is equivalent to boundedness. The discounted version on p. 13 also suffices with E. |
+| 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), **or** R p. 14 | Closed-path P suffices for cycles. The unrestricted form of P is equivalent to a uniform logarithmic bound on time to 1. The external theorem (ST) is on p. 6. |
 
 ## Where the strongest estimates stop
+
+- **09, inverse histories.** The forward and backward averages over complete residue systems are identical binomial tails. A separate argument on real intervals bounds one contribution per distinct initial and middle state pair, using a discount for near returns. The remaining terms form one geometric series per start. Its amplification can be large. The paper also bounds the joint sum of reciprocals over all cycles above a threshold.
+- **10, paired bases.** Observe the same trajectory by its states and by its successive increments. The product at two, three and infinity has an exact logarithm. A bound of 2.5 bits per correction up to a sublinear error would suffice. A bounded number of positive terms admits an estimate using the Subspace Theorem. No uniform result is proved when the number of terms grows with the path length.
 
 - **06, signed substitutions.** On a readable prefix above the cutoff, a 34-vertex graph produces a smaller iterate or a positive integer of lower weight. Infinite affine continuation transfers the same type of failure. For the residual inputs it suffices to find one lower-weight $y$ with $\liminf_n(p_n(m)-p_n(y))/n\le 1/8$, where $p_n$ counts odd departures. A lower-weight integer can be numerically larger. H uses a common weight for the graph and five additional classes, including every starting position in the four grouped families. The comparison on the remaining inputs is missing.
 - **05, first crossings.** The signed sums select infinitely many odd dates on each hypothetical failing orbit. Only a single gap of length one can grow between consecutive selected dates. The refined score gives a sharp bound of $7/8$ on the additive correction. Rounding alone admits a false cycle through 71. The remaining problem keeps the exact word numerator and asks for an obstruction to infinitely many jumps.
@@ -34,17 +45,42 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 
 ## How the ranking was made
 
-Three Astra agents each assessed the whole collection from an arithmetic, dynamical or geometric perspective. Their three rounds cover the [21 December snapshot](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/e1243aa4c16bd7be4cdebb45b9d1bc67a8e45d02), the [first seven papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers), and the [eight-paper collection](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers). The third round includes the extensions to 06 and 07 and the new determinant in 08. The agents submitted their scores separately. They use the same model and helped develop or check the mathematics. These correlated judgments measure research priority and carry no probabilistic interpretation.
+Three Astra agents each assessed the whole collection from an arithmetic, dynamical or geometric perspective. Their first three rounds cover the [21 December snapshot](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/e1243aa4c16bd7be4cdebb45b9d1bc67a8e45d02), the [first seven papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers), and the [eight-paper collection](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers). The third round includes the extensions to 06 and 07 and the new determinant in 08. The fourth round assesses [all ten papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) for the universal cycle question. The additional collision estimate in the review itself was written after the votes. The agents submitted their scores separately. They use the same model and helped develop or check the mathematics. These correlated judgments measure research priority and carry no probabilistic interpretation.
 
 Scores in every cell read **promise / barriers / calculation** on scales of 1 to 5.
 
-- **Promise** rates how directly the construction could yield a proof covering both kinds of failure. Higher is better.
+- **Promise** rates how directly the construction could yield a proof. The fourth round asks for coverage of every extra cycle. Earlier rounds asked about covering both kinds of failure. Higher is better.
 - **Barriers** rates the severity of the missing mathematics or inputs. A 5 signals a major unresolved structural obstacle. Lower is better.
 - **Calculation** rates how plausible it is that one calculation or parameter choice could finish the argument. A 5 would require an identified finite decision problem whose positive answer suffices. No reviewer went above 2.
 
-The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include all 66 assessments and all three rounds of individual rankings.
+The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include all 96 assessments and all four rounds of individual rankings.
 
-### Current assessments of all eight papers
+### Universal cycle assessments of all ten papers
+
+| Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
+|---:|---:|---|:---:|:---:|:---:|---:|
+| 1 | 09 | [Inverse histories](09-inverse-histories.pdf) | 4/5/2 | 4/4/2 | 4/4/2 | 23 |
+| 2 | 06 | [Signed path substitutions](06-signed-substitutions.pdf) | 3/4/2 | 4/5/2 | 4/4/2 | 22 |
+| 3 | 05 | [First crossings](05-first-crossings.pdf) | 3/4/2 | 4/4/2 | 3/4/2 | 22 |
+| 4 | 07 | [Weighted return incidence](07-return-incidence.pdf) | 3/5/1 | 4/4/2 | 4/4/2 | 21 |
+| 5 | 10 | [Paired bases](10-paired-bases.pdf) | 4/5/1 | 4/5/2 | 3/5/2 | 19 |
+| 6 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 3/5/2 | 2/5/2 | 18 |
+| 7 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
+| 8 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 9 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 10 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+
+| Reviewer | Preference from first to last |
+|---|---|
+| Arithmetic | 09 · 10 · 06 · 05 · 07 · 03 · 02 · 08 · 01 · 04 |
+| Dynamics | 09 · 07 · 10 · 05 · 06 · 08 · 03 · 04 · 01 · 02 |
+| Geometry | 09 · 07 · 06 · 10 · 05 · 08 · 01 · 03 · 04 · 02 |
+
+Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and all three put 08 above 01, resolving both ties.
+
+The direct majority order is **09 · 07 · 10 · 06 · 05 · 08 · 03 · 01 · 04 · 02**. Every earlier item beats each later item. These preferences measure research priorities separately from the three numerical scores. With any strictly positive weights on those three means, only 05 can overtake 09. It does so when the barrier weight is more than twice the promise weight.
+
+### Earlier assessments of all eight papers
 
 | Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
 |---:|---:|---|:---:|:---:|:---:|---:|

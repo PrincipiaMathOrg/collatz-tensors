@@ -1,46 +1,226 @@
 \documentclass[11pt]{article}
 \usepackage{collatzpaper}
 \begin{document}
-\paper{00}{Comparative review}{Eight tensor constructions for Collatz}
-\abstracttext{Three Astra reviewers each assessed all eight constructions. Signed path substitutions lead the comparison. They give a smaller positive integer in one common weight on several classes of inputs. Producing a cheaper comparison on the remaining inputs is open. Each reviewer placed the new Hankel argument among their first three choices. Its prospects for a finish by one calculation received lower scores.}
+\paper{00}{Comparative review}{Ten tensor constructions for Collatz}
+\abstracttext{Which argument could work for every possible positive cycle, regardless of its length or parity pattern? All three reviewers chose inverse histories first. At the least point of any extra cycle the repeated path has an exact total weight. A single upper bound on short intervals of endpoints would contradict it. We explain the intuition, the estimates that hold and the missing steps in this and several other arguments.}
 
-\section{Where to look first}
+\section{Ranking for the universal cycle question}
 
-The table ranks the \href{\repo/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers}{eight papers as reviewed}. Each name links to its paper. The three middle columns are means on a scale of 1 to 5. A higher barrier score means a more serious obstacle. Higher scores in the other two columns are better.
+Each reviewer assessed \href{\repo/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers}{all ten papers}. Scores run from 1 to 5. Columns show means. Higher promise and calculation scores are better. Higher barriers are worse.
+
 \begin{center}
-\renewcommand{\arraystretch}{1.17}
+\renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}rclrrrc@{}}
 \toprule
 Rank & ID & Construction & Promise & Barriers & Calculation & Points\\
 \midrule
-1 & 06 & \articlelink{06-signed-substitutions}{Signed path substitutions} & 4.00 & 4.00 & 2.00 & 24\\
-2 & 05 & \articlelink{05-first-crossings}{First crossings} & 3.33 & 4.00 & 2.00 & 22\\
-3 & 07 & \articlelink{07-return-incidence}{Weighted return incidence} & 3.67 & 4.33 & 1.67 & 21\\
-4 & 03 & \articlelink{03-digit-addition}{Digit addition} & 3.33 & 4.67 & 2.00 & 20\\
-5 & 08 & \articlelink{08-growing-repetitions}{Growing repetitions} & 3.67 & 4.67 & 1.33 & 19\\
-6 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.67 & 4.67 & 1.67 & 17\\
-7 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 4.67 & 1.33 & 16\\
-8 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.67 & 5.00 & 1.67 & 16\\
+1 & 09 & \articlelink{09-inverse-histories}{Inverse histories} & 4.00 & 4.33 & 2.00 & 23\\
+2 & 06 & \articlelink{06-signed-substitutions}{Signed path substitutions} & 3.67 & 4.33 & 2.00 & 22\\
+3 & 05 & \articlelink{05-first-crossings}{First crossings} & 3.33 & 4.00 & 2.00 & 22\\
+4 & 07 & \articlelink{07-return-incidence}{Weighted return incidence} & 3.67 & 4.33 & 1.67 & 21\\
+5 & 10 & \articlelink{10-paired-bases}{Paired bases} & 3.67 & 5.00 & 1.67 & 19\\
+6 & 03 & \articlelink{03-digit-addition}{Digit addition} & 2.67 & 4.67 & 2.00 & 18\\
+7 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.33 & 4.67 & 1.33 & 15\\
+8 & 08 & \articlelink{08-growing-repetitions}{Growing repetitions} & 2.67 & 5.00 & 1.00 & 14\\
+9 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 5.00 & 1.00 & 14\\
+10 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.33 & 5.00 & 1.00 & 13\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\noindent\textbf{Promise} measures how directly the method might reach both failure types. \textbf{Barriers} rates the difficulty of the missing ingredients, from local to structural. \textbf{Calculation} rates the prospect that one identified calculation or choice of parameters will suffice. A 5 would require a concrete finite problem with proof that a positive answer suffices. No reviewer went above 2 in that column.
+\heading{How to read this ranking.}
+Promise measures how directly the method might reach every cycle. Barriers measure the difficulty of the missing results. Calculation measures the chance that a single identified calculation or parameter choice could finish the argument. A 5 would require a concrete finite problem with a proof that a positive answer suffices. No reviewer went above 2 for calculation.
 
-We weight the factors and reviewers equally. The point total ranges from 9 to 45 and is given by
+We give equal weight to the three factors and the three reviewers, for a total between 9 and 45 given by
 \[
-       \sum_{\rm reviewers} \big(\text{promise}+6-\text{barriers}
-                                      +\text{calculation}\big).
+       \sum_{\rm reviewers}(\text{promise}+6-\text{barriers}
+                                      +\text{calculation}).
 \]
-A tie uses head-to-head preference. Arithmetic and geometry both put 01 above 04. Paper 06 leads under any strictly positive weighting of the three means, since it has the highest promise and ties for best on each other factor.
+A two-to-one preference puts 06 above 05. All three prefer 08 to 01. Page 7 gives the individual assessments. Earlier reviews asked about full Collatz and covered fewer papers. The change in question matters, particularly for 08, which needs a specific form of repetition.
 
-\heading{How to read the numbers.}
-The three reviewers scored separately. They use the same model and helped develop or audit these arguments. Their judgments are correlated and carry no probabilistic interpretation. Pages 5 and 6 compare the scores with the personal orders and earlier reviews.
-
-\status{All eight papers give explicit sufficient chains to full Collatz. Both unbounded trajectories and additional cycles remain open. The series contains paper proofs and reproducible finite checks, without Lean certification.}
+\status{Both open steps remain unresolved. Pages 2--6 begin with informal arguments, then identify their unproved inferences. Each paper gives a complete list of hypotheses for a sufficient route to full Collatz. These are paper arguments without Lean certification.}
 
 \newpage
-\section{Which assertions would finish the proof?}
+\section{Look backward from the least point}
+
+\heading{The picture.}
+Suppose an extra cycle exists. Stand at its smallest value $y$ and trace the cycle backward. A predecessor obtained by doubling is always available. The odd predecessor is available at only one residue out of three. Let it earn three times as much weight. On a typical target the extra reward just pays for the scarcity of the odd branch.
+
+But a cycle keeps bringing the same branch back. It needs many odd steps to avoid shrinking. Paths with that many odd steps should be rare, yet here they keep adding weight to a single target. If the ordinary averaging calculation held even very approximately in the interval containing $y$, there would be too much weight at this one point. This is the heuristic behind \articlelink{09-inverse-histories}{Paper 09}.
+
+\heading{The exact calculation.}
+Use the shortcut map $\Tdef$. On the backward history $x_0=y$, $T x_i=x_{i-1}$, let $W_i=3^{k_i}2^{-i}$ for the number $k_i$ of odd departures from $x_i$ to $y$. Then
+\[
+            \sum_{i=0}^{n-1}W_i=4y+2-2W_n(2x_n+1).
+\]
+On a cycle the product per lap is less than one, so the sum to infinity is $4y+2$. Each $W_i\le y/x_i\le1$. If $Y\le y<2Y$ for a power of two $Y\ge32$, deleting depths below $Y$ costs at most $Y$. Deleting terms with $5k_i<3i$ costs less than 31. A single path still contributes more than $2Y$.
+
+\heading{The missing comparison.}
+At depth $i$, the mean total weight over complete target residues is exactly $2^{-i}\sum_{5k\ge3i}\binom ik$, exponentially small. Obligation C would bound the accumulated weight over the actual targets $Y,\ldots,2Y-1$ by $2Y$ at every cutoff, counting only paths staying above or at their target. These targets occupy a tiny part of the complete residue system. A rare class may contain the entire obstruction.
+
+\heading{What happens if we count once?}
+The alternative on pp.~7--15 of 09 bounds the weight of distinct starts after an initial digit test. Discounting near returns also controls the sum for distinct pairs of initial and middle states. At a repeated middle state one geometric series per start remains. Its denominator is $1-Q$, with $Q$ the slope of a lap. The argument proves a small \emph{upper} bound on $1-Q$. That makes the troublesome factor $1/(1-Q)$ large.
+
+For the cycle conclusion, C on p.~5 or L on p.~12 of 09 suffices. To finish full Collatz add E on p.~6. That condition requires a lower limit below one for the normalized count of long distinct paths staying above their own initial values, in each fixed interval of starts. It is equivalent to boundedness.
+
+\newpage
+\section{How many words can afford a return?}
+
+\heading{The picture.}
+One lap is a binary message. The message has to contain so many ones that even the list of all eligible messages is short compared with the number of possible remainders of the return equation. If those remainders behaved like random addresses, even one zero would be surprising. An actual cycle gives a whole crowd of zeros by changing the starting point.
+
+\heading{The arithmetic.}
+Write $S$ for the least period, $K$ for the number of ones, $D=2^S-3^K$ and
+\[
+                  B_w=\sum_{i:\,w_i=1}2^i3^{\#\{j>i:w_j=1\}} .
+\]
+The state at a cut satisfies $D x=B_w$. Thus $D>0$. All states exceed 32, so $8K>5S$ by the multiplier calculation in \articlelink{10-paired-bases}{Paper 10}. The word is primitive since the affine return equation fixes a unique initial value. All $S$ rotations give distinct words with $B_w\equiv0\bmod D$.
+
+Fix $S,K$ in this range. Count all primitive words of that length and grade by $a=B_w\bmod D$, writing $n_a$ for the counts and $W=\sum_a n_a$. For the binary entropy $H(p)=-p\log_2p-(1-p)\log_2(1-p)$,
+\[
+           W\le\binom SK\le 2^{H(5/8)S},\qquad
+                     22H(5/8)<21 .
+\]
+For the second inequality on $W$, use the probability of this count in $S$ independent trials of success probability $5/8$. For the strict numerical inequality, $8^{8\cdot22}<2^{8\cdot21}(5^5 3^3)^{22}$.
+
+\heading{A sufficient collision bound.}
+It would suffice to prove that for every such integer pair
+\[
+                      \sum_{a=0}^{D-1}\binom{n_a}{22}
+                                     <\binom S{22}.                 \tag{*}
+\]
+There are no such pairs for $1\le S\le21$, by direct integer comparison. An extra cycle would contradict (*) from the term $a=0$ alone. This is an additional universal target suggested by \articlelink{07-return-incidence}{Paper 07}. No condition on the existence of a particular coding or repeated block is imposed.
+
+\newpage
+\subsection{Why 22 appears and why independence fails}
+
+\heading{The calculation in a model.}
+Place each of the $W$ words into one of $D$ boxes independently and uniformly. A specified set of 22 words occupies one box with probability $D^{-21}$. Thus the expected left side of (*) is
+\[
+                \binom W{22}D^{-21}
+                \le 2^{22H(5/8)S-21\log_2 D}/22! .
+\]
+The external logarithm estimate on p.~4 of 07 gives $\log_2 D=S-O(\log S)$, since $D/2^S=1-3^K/2^S$. Consequently this expectation tends to zero exponentially in $S$. The exponent has the desired sign already at 22. A calculation at 21 using the very same entropy bound has the other sign.
+
+\heading{What an actual rotation does.}
+For a shift moving the first bit $e$ to the end, let $w'$ be the new word. Directly,
+\[
+                  2B_{w'}=3^e B_w+ e D .
+\]
+In particular all rotations of a zero residue are linked. Counting them as independent trials would use the very assumption that has to be proved in a different form.
+
+There are concrete large groups away from zero. Change the odd step to $(3x+5)/2$, keeping the even step. The two cycles starting at 187 and 347 both have $S=27$, $K=17$. Here $D=5{,}077{,}565$ and $5 B_w=Dx$ at each cut. The first cycle gives ten distinct words with residue $2D/5$ and the second gives another nine. In the actual word list the same 19 words occupy one nonzero box. No modified map is used in forming $B_w$.
+
+This example does not violate (*). It shows why a proof would need to handle concentrations associated with a small denominator even in a box that contains no integral cycles. The \code{cycle_controls}{exact checks} verify the two lists of rotations, the small range and the entropy comparisons.
+
+\heading{An escape argument is still required.}
+A nonrepeating unbounded path has no last bit to move back to the beginning. Even a proof of (*) needs a separate estimate such as E in 09. Pages 5--6 give other ways one might try to handle both failures together.
+
+\newpage
+\section{How might one argument also stop escape?}
+
+\heading{First picture.}
+Every long path from a fixed small integer has to keep dividing exactly by two. Shift the states up by one. Odd steps then add nothing. Only even steps can introduce a carry. If too many divisions succeed with too few carries, where did the missing bits come from?
+
+\heading{Make it numerical.}
+For $D_t=T^t x+1$ and parity $e_t$ one has $2D_{t+1}=3^{e_t}D_t+1-e_t$. In $N$ dates let $d$ count the zeros and let $J_t$ count the ones before $t$. Observe $2^t3^{-J_t}D_t$ just before each correction and once at the end. At the prime two read these observations directly. At the real place and at three read the initial value and the successive differences. Multiplying the absolute values of the readings gives the product $\mathcal P$ of 10, with
+\[
+            -\log_2\mathcal P=N+v_2 D_N-\log_2(D_0/3^{v_3D_0}).
+\]
+The dates of the corrections cancel exactly. For fixed $D_0$ the deficit is at least $N-O(1)$.
+
+\heading{The argument if corrections cost at most $5/2$ bits each.}
+A counterexample could be restarted at its least state $x$, which exceeds 32. The product of real step ratios gives
+\[
+              1\le T^N x/x\le(100/33)^{N-d}2^{-N}.
+\]
+Thus $d<3N/8$. If $-\log_2\mathcal P\le(5/2)d+o(N)$, the right side is at most $15N/16+o(N)$. This contradicts the exact measurement on an escape and on any cycle read repeatedly. The proof has no need to distinguish their parity patterns.
+
+\heading{Which inference is open?}
+A bounded number of positive pieces admits a cost estimate from the Subspace Theorem. The number of corrections can grow linearly with time. Repeatedly using a fixed-dimensional estimate without a bound on accumulated losses would be invalid. Even a fixed odd denominator can change the product exponentially. Paper 10 gives a rational counterexample to the unscaled bound with minimum above 86.
+
+P on p.~4 of 10 permits varying starts and would give a uniform logarithmic bound on time to 1. Its closed-path restriction suffices for the cycle part. B on p.~10 and R on p.~14 give alternative sufficient approaches.
+
+\newpage
+\subsection{Two different ways to use the same drift}
+
+\heading{Second picture.}
+A run of odd steps drives the value up. Eventually a large power of two in $3x+1$ should pull it back down. Can we price a very short gap and a very long gap so the cost is negative for ordinary digits but positive for any path that avoids 1?
+
+In \articlelink{03-digit-addition}{Paper 03}, give $+4$ to $x\equiv3,7\bmod8$, $-9$ to $x\equiv5\bmod8$, and zero to everything else. The mean over eight residues is $-1/8$. The actual $1,2$ loop gets zero. Let $S_n(y)$ be the first $n$ scores added along the path from $y$. The proved inequality is
+\[
+             S_n(y)\ge\frac n{16}\ind_{\{y\text{ avoids }1\}}
+                                   -C(1+\log_2 y).
+\]
+Thus any one failure $m$ would force
+\[
+          \liminf_{n\to\infty}\sum_{y\le n}\frac{S_n(y)}{ny^2}
+                                    \ge\frac1{16m^2}>0.
+\]
+The heuristic predicts a nonpositive lower limit. That is precisely S on p.~4 of 03. The fixed residues do not follow the later states with independent samples, so their initial mean has yet to give this estimate.
+
+\heading{Third picture.}
+Take an exceptional path and try to build a cheaper companion that shares enough of its odd steps. If it shares enough of them indefinitely, it cannot have settled into the ordinary loop while the original escaped or circled elsewhere.
+
+More precisely, choose a failure $m$ of least positive weight as in \articlelink{06-signed-substitutions}{Paper 06}. Its limiting lower fraction of odd departures is strictly above $5/8$. Every point $y$ of smaller weight must reach 1, hence has limiting fraction $1/2$. With $p_n$ the odd count, it would suffice to find such a $y$ with
+\[
+                    \liminf_n\frac{p_n(m)-p_n(y)}n\le1/8 .
+\]
+A single subsequence suffices. The affine substitutions in 06 transfer failure exactly on certain families. They do not yet construct the required companion for every residual $m$. A long finite match could break before the companion settles into the ordinary loop.
+
+\status{Both pictures give conditional proofs of full Collatz. The two missing estimates concern actual trajectories with a fixed starting integer. Neither follows from a numerical sign in a reference distribution.}
+
+\newpage
+\section{The three assessments of the universal routes}
+
+The triples are promise, barrier severity and calculation. Each reviewer submitted both scores and a separate order of research preference.
+\begin{center}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}rc ccc r@{}}
+\toprule
+Rank & ID & Arithmetic & Dynamics & Geometry & Points\\
+\midrule
+1 & 09 & 4/5/2 & 4/4/2 & 4/4/2 & 23\\
+2 & 06 & 3/4/2 & 4/5/2 & 4/4/2 & 22\\
+3 & 05 & 3/4/2 & 4/4/2 & 3/4/2 & 22\\
+4 & 07 & 3/5/1 & 4/4/2 & 4/4/2 & 21\\
+5 & 10 & 4/5/1 & 4/5/2 & 3/5/2 & 19\\
+6 & 03 & 3/4/2 & 3/5/2 & 2/5/2 & 18\\
+7 & 02 & 3/4/2 & 2/5/1 & 2/5/1 & 15\\
+8 & 08 & 2/5/1 & 3/5/1 & 3/5/1 & 14\\
+9 & 01 & 2/5/1 & 3/5/1 & 3/5/1 & 14\\
+10 & 04 & 2/5/1 & 3/5/1 & 2/5/1 & 13\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}l cccccccccc@{}}
+\toprule
+&1&2&3&4&5&6&7&8&9&10\\ \midrule
+Arithmetic & 09 & 10 & 06 & 05 & 07 & 03 & 02 & 08 & 01 & 04\\
+Dynamics & 09 & 07 & 10 & 05 & 06 & 08 & 03 & 04 & 01 & 02\\
+Geometry & 09 & 07 & 06 & 10 & 05 & 08 & 01 & 03 & 04 & 02\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Agreement.}
+All three prefer 09. Each gave it 4 for promise and 2 for calculation. It forces a specific amount of mass on every hypothetical cycle. The estimate for distinct starts is already valid on real intervals. Repeated visits are precisely where one needs another idea.
+
+\heading{Disagreement.}
+Arithmetic places 10 second for the exact deficit and the possibility of compressing the positive numerator. Dynamics and geometry put 07 second because it constrains every circular shift and tests actual integer returns. The equal-weight rule favors 06 and 05 over either of those, largely for their lower combined barriers or higher calculation scores.
+
+\heading{Sensitivity.}
+The majority order has every earlier entry beating every later one in
+\[
+                  09\quad 07\quad 10\quad 06\quad 05\quad 08\quad 03\quad 01\quad 04\quad 02 .
+\]
+This uses the separate orders alone. For the point scores, only 05 can beat 09 under strictly positive weights on the three means. It does so if the weight on barriers exceeds twice the weight on promise. The calculation means of the pair coincide.
+
+Three Astra reviewers used the same underlying model and helped develop or audit these arguments. Their judgments are correlated. The point differences have no interpretation as probabilities of success. Pages 8--10 describe the older constructions in detail. Pages 11--12 preserve the assessments made before the universal cycle review.
+
+\newpage
+\section{Sufficient conditions in Papers 01--08}
 
 All papers use the shortcut map $\Tdef$ on positive integers. Every bounded trajectory repeats. Hence excluding unbounded trajectories and cycles disjoint from $1$ proves the conjecture, including for the usual map with its even steps restored. A \emph{failure} is a start whose orbit avoids $1$ forever.
 
@@ -74,7 +254,7 @@ Make an off-diagonal correlation average have nonpositive lower limit. The condi
 Several statements are equivalent to Collatz. They specify an exact estimate and the domain where a new argument is needed. For example the mean in 02 is negative on a complete residue system, but that calculation gives no bound on every individual orbit.
 
 \newpage
-\section{Why the first three stand out}
+\section{The three leaders of the eight-paper review}
 
 \subsection{Two ways to follow a single failure}
 
@@ -106,7 +286,7 @@ If a primitive extra integer cycle with minimum $m$ has a circular parsing by $A
 This result uses neither a computation of the conjecture up to a large base nor a linear form in logarithms. It reaches pairs beyond those reduced by the original determinant argument. The newer argument orders the cuts near a height maximum at \emph{every} shift, even when there is no useful parsing. Combining binary observations of the future with ternary observations of the past separates adjacent cuts. One must still force a violation for all surviving words. A path with no repeated state requires a separate argument.
 
 \newpage
-\section{Arithmetic tests that help explain the order}
+\section{Arithmetic tests in four other constructions}
 
 \heading{03. A regularity obstruction.}
 Genuine long rises can begin in any prescribed residue class and end in any prescribed class prime to three. They can carry a large positive score. Consequently a nonnegative potential for the score cannot even have a finite normalized logarithmic limit at a single profinite point whose ternary coordinate is a unit. The one-date alternative shifts the problem to an upper bound under specified sampling and transport hypotheses.
@@ -130,9 +310,9 @@ Rank for the affine observations is invariant under changes of intercept. Order 
 For $q$ time shifts the best attainable off-diagonal average lies within $2/q$ of the weighted squared temporal bias. Thus optimizing the shifts alone leaves this bias unresolved. In the conditional formulation, an artificial stopping test at 5 also gives the positive cost.
 
 \newpage
-\section{Individual ratings of the eight papers}
+\section{The earlier review of eight papers}
 
-Entries give promise, barrier severity and calculation, in that order. The rank at left follows the equal-weight rule on page 1.
+Entries give promise, barrier severity and calculation, in that order. This round assessed the \href{\repo/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers}{eight-paper snapshot} for prospects of full Collatz, using the scoring rule on page 1.
 \begin{center}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}rc ccc r@{}}
@@ -212,5 +392,5 @@ A single weight in 06 now supports comparisons at different clocks and from inte
 \heading{External inputs.}
 For the cycle argument in 07, the manuscript names the logarithmic estimate and gives a finite calculation. In other papers, some choices of sufficient conditions require outside results while alternative statements avoid them. The paper-specific bookmarks give the exact scope of each option.
 
-\sources{The \href{\repo/tree/main/papers}{paper index} gives all three rounds, links to the eight manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 66 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
+\sources{The \href{\repo/tree/main/papers}{paper index} gives all four rounds, links to the ten manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 96 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
 \end{document}
