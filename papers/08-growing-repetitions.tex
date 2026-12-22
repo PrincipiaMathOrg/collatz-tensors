@@ -31,7 +31,7 @@ For example, the panels $(1^j0)^2$ begin $00,1010,110110,11101110$. They have tw
 \heading{The comparison.}
 Sample the states at panel boundaries and use an affine change of coordinate to get integers $Z_j$. Form a matrix with entry $Z_{i+j}$ or a shifted version. Backward iteration makes it possible to certify a nonzero minor. Forward iteration forces another divisor of that same minor. Its ordinary absolute value constrains both readings at once.
 
-\status{The proof is elementary. An exact example on page 9 uses all three arithmetic estimates. The remaining obligations are on the last page. No general assertion that exceptional trajectories must contain these panels is assumed.}
+\status{The example on page 9 uses all three arithmetic estimates. W on page 21 is the remaining obligation. Pages 22--28 give a second argument that controls both endpoints at any fixed number of active terms and bounds the number of panels in a cycle.}
 
 \newpage
 \section{A finite recurrence at the panel boundaries}
@@ -665,4 +665,227 @@ W has the logical strength of the conjecture. If all starts converge, each of th
 The arithmetic issue is to force a large lift uniformly over the words that survive. Theorem~\ref{th:finite} gives a strict inequality in specific cases and Theorem~\ref{th:packing} restricts how many panels may be disturbed. No bound here shows that a general word with high prefix counts and small lift must have those patterns, or supplies the two observations of page 18 for an arbitrary failure.
 
 \status{W remains open. The finite calculations, including the base through 32, are in the \code{growing_repetitions}{checker}. The results here are paper proofs without Lean verification.}
+\newpage
+\section{An estimate at both endpoints}\label{sec:both}
+
+Here is a second way to exploit the recurrence. It gives a uniform restriction on \emph{all} numbers of active terms. We keep the dependence on $u$ explicit. The constants are intentionally generous.
+
+\begin{theorem}\label{th:both}
+Suppose $u\ge1$. Write $w=\min(K,S-K)$ and put
+\[
+   D=T+SN,\quad A=400u,\quad B=\min\{512^u,S(20w+1)\},\quad R_0=10^7 A B .
+\]
+If $N\ge16R_0^2$ and a positive path reads the panels of page 1, then
+\[
+          \lgx\big(1+\max\{X_0,X_N\}\big)>\frac{ND}{80R_0 A}.
+\]
+If $\lgx q\le S/(200u)$, then $\lgx(1+X_0)$ alone exceeds this bound. In particular this last conclusion holds for $q<1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:bothlap}
+If one least period of an extra positive cycle consists of these panels and $u\ge1$, then $N<16R_0^2$. When $q>1$ we have $N<10^9u^2$.
+\end{corollary}
+
+The conclusion for the entrance is stronger than an endpoint estimate. A large exit alone is compatible with escape. For $u\le2$ use Theorem~\ref{th:uniform} to obtain an entrance estimate without a slope restriction. A bound on either endpoint is enough for a concave profile on a cycle, because the two endpoints coincide and the cycle minimum bounds their common height.
+
+\heading{Two different uses of integrality.}
+First a nonzero minor at two forces a large boundary state somewhere. If both endpoints are small, the ordinary slopes must produce strong initial growth through the spacers. We exploit that growth to construct many \emph{zero} linear forms. We combine shifts of the sampled sequence with powers of a small set of rational multipliers. The coefficients of the linear forms cancel an entire list of exponentials in the backward expansion. A power of two divides what remains and exceeds its ordinary size.
+
+Finally the same forms viewed over the reals approximate a short sum of distinct exponentials. A single interpolation polynomial recovers a nonzero integer coefficient to better than unit precision and gives a contradiction. The multipliers allow enough variables for the first argument while keeping the number of terms in the last interpolation small.
+
+\status{Pages 23--28 give an elementary proof, independent of any outside Diophantine approximation theorem. W on page 21 remains open.}
+
+\newpage
+\subsection{A large boundary and a test for the entrance}
+
+Write $\lambda=\lgx C$ and $M_X=\max_{0\le j\le N}X_j$.
+
+\begin{lemma}\label{lem:explicitmax}
+If $N\ge1200u$ and $u\ge1$, then $\lgx(M_X+1)>ND/(100u)$.
+\end{lemma}
+\begin{proof}
+Use the parameters of page 11 with $h=0$, $n=u(\lfloor N/(5u)\rfloor-4)$, $r=n+4u$. Thus $n\ge19N/100$ and $n\ge200u$. There is a nonzero integer minor of size $n$. For its valuation use $w_a\ge(\lfloor a/u\rfloor+1)T$ and $\lambda_a\ge (a/u-1)S$. The former lower bounds are already sorted. This yields
+\[
+ V_2\ge \frac{T n^2}{2u}
+       + S\left(\frac{n(n-1)(n-2)}{3u}-n(n-1)\right).
+\]
+Each entry has absolute value at most $(M_X+1)2^{T+2\gamma S}$. Expanding the minor and using $n!\le n^n$ gives
+\begin{align*}
+ \lgx(M_X+1)&\ge
+ \frac{Tn}{2u}+\frac{Sn^2}{3u}-2Sn-T-4S-\lgx n\\
+ &\ge \frac{Tn}{3u}+\frac{3Sn^2}{10u}>\frac{ND}{100u}.
+\end{align*}
+For the second line use $\lgx n\le n$, $S\ge1$ and $n/u\ge200$.
+\end{proof}
+
+\begin{lemma}[Large spacer slope]\label{lem:space}
+Suppose $\lambda>0$, $u\ge1$ and there is an integer $n$ such that
+\begin{equation}
+ n\ge B,\qquad 3n\le N,\qquad
+ \lambda n\ge10^7 B H,\qquad H=T+n^2S.                     \label{eq:scale}
+\end{equation}
+Then $\lgx(X_0+1)>nT/10$. Either sign of $\lgx q$ is allowed.
+\end{lemma}
+
+We prove Lemma~\ref{lem:space} on pages 24--26. The hypothesis implies $n\ge10^7 B$ because $\lambda\le(\gamma-1)T<T\le H$. Both bounds defining $B$ are at least $u$, so $100u\le n/2$. We will use the elementary bounds from page 11 in the form
+\[
+ L\le2^{T+2S},\qquad |f_1|\le2^{2S},\qquad
+ |E_i|\le2^{6(S+T)},\qquad |\lgx q|\le S.
+\]
+The scale $H$ pays for the rational coefficients. The much larger scale $nT$ pays for the precision of the vanishing test.
+
+\newpage
+\subsection{Choosing the multipliers}
+
+Identify positive rationals whose ratio is an integral power of $q$. Normalize each class to its unique representative $z$ with $0\le v_2z<S$, using $v_2q=-S$. We seek a set $\Omega$ of normalized products of powers of two and three, with $M=|\Omega|\le B$ and $|v_3z|\le100uS$. The set $\Omega'$ of normalized products of an element of $\Omega$ with one active $H_i$ must satisfy $|\Omega'|\le1.1M$.
+
+For such a product write $zH_i=yq^\delta$. Since $-S<v_2(zH_i)<S$, we have $\delta=1$ if $v_2(zH_i)<0$ and $\delta=0$ otherwise. For fixed $z,y$ at most one $i$ works, as the orders $v_2H_i$ are distinct modulo $S$. The numbers $zq^r$ are distinct for distinct pairs $(z,r)\in\Omega\times\ZZ$.
+
+\heading{A bound in terms of the active count.}
+Let $\Omega_e$ consist of normalized products of at most $e$ active suffixes $H_i$, allowing repetitions. Commutativity gives $|\Omega_{100u}|\le\binom{101u}{u}\le(101\mathrm e)^u<512^u$. As $(11/10)^{100}>512$ and $|\Omega_0|=1$, some $e<100u$ has $|\Omega_{e+1}|\le1.1|\Omega_e|$. Set $\Omega=\Omega_e$, so $\Omega'\subseteq\Omega_{e+1}$. Before normalization the two orders lie in $[-100uS,0]$ and $[0,100uK]$. Normalization multiplies by $q^{-b}$ for some $0\le b\le100u$.
+
+\heading{A polynomial bound in the length.}
+Alternatively let $\nu=v_3$ if $K\le S-K$ and $\nu=v_2+v_3$ otherwise. Choose all $2^a3^b$ with $0\le a<S$ and $|\nu(2^a3^b)|\le10w$. Now $M=S(20w+1)$ and $|b|\le 10w+S$. We have $|\nu(y)-\nu(z)|=|\nu(H_i)-\delta\nu(q)|\le w$, since the suffix contributes either its count of ones or minus its count of zeros. Thus $|\Omega'|\le S(22w+1)\le1.1M$. Use the construction giving the smaller bound.
+
+\heading{Shifted linear forms.}
+Put $R=\lceil5n/4\rceil$. Seek integers $c_{z,r}$ for $z\in\Omega$, $0\le r<R$, and consider
+\[
+                   L_j=\sum_{z,r}c_{z,r}\,z^j Z_{j+r}.
+\]
+For $0\le j\le\lfloor n/20\rfloor$ we have $j+r+n<3n\le N$. Solve \eqref{eq:rec} backwards for exactly $n$ steps to get
+\begin{align*}
+ Z_{j+r}={}&C^{-n}q^{-n(j+r)-\bin n} Z_{j+r+n}\\
+   &-\sum_{a=1}^n\sum_i E_i C^{-a} H_i^{a-1}
+                                q^{-\bin a}(H_i q^{-a})^{j+r}.
+\end{align*}
+In the second line multiplication by $z^j$ produces the base $yq^{-b}$ in $j$, where $b=a-\delta$ belongs to $[0,n]$. Many terms now have the same base.
+
+\newpage
+\subsection{Exact vanishing on consecutive dates}
+
+For every pair $(y,b)$ set the coefficient of its base to zero. After multiplication by $C^b$ the equation is
+\begin{equation}
+ \sum_{\substack{z,i,a,r:\ zH_i=yq^\delta\\a-\delta=b}}
+        c_{z,r} E_i C^{-\delta} H_i^{a-1+r}
+                       q^{-\bin a-ar}=0,\qquad 1\le a\le n .    \label{eq:kill}
+\end{equation}
+For each variable there is at most one term per equation. The number of equations is at most $1.1M(n+1)\le0.9MR$. Multiplying by $C^b$ leaves at most one inverse power of $C$, even at the last level.
+
+\heading{A small integral solution.}
+The exponent on $H_i$ is between zero and $3n$, and $\bin a+ar\le2n^2$. Thus $2^{3nS}3^{T+2n^2S}$ clears every denominator and has logarithm at most $7H$. Before clearing, each coefficient has absolute value at most
+\[
+                  2^{6(S+T)+T+3nS+2n^2S}\le2^{12H}.
+\]
+The integral matrix therefore has entries at most $2^{20H}$ in absolute value. Set $D_*=MR\le2n^2$. Map all integer vectors in $[0,2^{300H}]^{D_*}$ by this matrix. Each image coordinate takes at most $3D_*2^{320H}\le2^{321H}$ values. As $0.9\cdot321<300$, two vectors have the same image. Subtract to obtain a nonzero solution with $|c_{z,r}|\le2^{300H}$.
+
+\heading{Using the small entrance.}
+Suppose $\lgx(X_0+1)\le nT/10$. Only the first line of the expansion on page 24 remains, hence $v_2 L_j\ge nT$. From the original definition $3^{100uSj}L_j$ is integral. For the ordinary bound, every panel through date $2n$ has intercept between zero and $2^{T+2nS}$. Any product of slopes on a subinterval before date $t\le2n$ is at most $2^{\lambda t+2n^2 S}$. Iterating gives
+\[
+ \lgx(X_t+1)\le\lgx(X_0+1)+\lambda t+5H,\qquad
+        |Z_t|\le (X_0+1)2^{\lambda t+10H}.
+\]
+Here the sum of the intercept contributions costs at most another factor $t+1$ after taking their common bound. Since $|\lgx z|\le3nS$, $j+r<1.3n$, $\lambda<0.6T$ and $\lgx D_*\le H$,
+\[
+          3^{100uSj}|L_j|\le 2^{0.9nT+316H}<2^{nT}.
+\]
+This integer is a multiple of $2^{nT}$. We have proved $L_j=0$ throughout $0\le j\le\lfloor n/20\rfloor$.
+
+\newpage
+\subsection{Recovering a nonzero coefficient}
+
+Let $r_*$ be the greatest shift with a nonzero coefficient. Put $l=\lfloor n/(100B)\rfloor$. By \eqref{eq:scale},
+\[
+           l\ge n/(200B),\qquad \lambda l\ge50000 H .
+\]
+Retain all pairs with $c_{z,r}\ne0$ and $r_*-l<r\le r_*$. Their number $m$ satisfies $1\le m\le Ml\le n/100$. Use the $m$ consecutive dates starting at $j_0=\lceil n/50\rceil$. These are in the vanishing interval.
+
+Positivity gives $X_j\ge C^j q^{\bin j}X_0\ge2^{\lambda j-H}$. Bounding the intercepts in the next $r$ panels as on page 25 gives
+\[
+        Z_{j+r}/L=C^r q^{rj+\bin r}X_j+E'_{jr},
+                 \qquad |E'_{jr}|\le C^r 2^{10H},
+\]
+including the offset $f_1$. Divide $L_j=0$ by $LX_j C^{r_*}$. The errors together cost at most $2^{315H-\lambda j}$ by the bounds on $D_*,c_{z,r}$ and $z^j$. The omitted main terms with $r\le r_*-l$ cost at most $2^{310H-\lambda l}$ since $q^{rj+\bin r}\le2^{2n^2S}$ and $|z^j|\le2^{3H}$. Thus at all selected dates
+\begin{equation}
+  \left|\sum_{\rm retained}
+       c_{z,r} C^{r-r_*} q^{\bin r}(zq^r)^j\right|
+                        \le2^{320H-\lambda l}.                  \label{eq:top}
+\end{equation}
+
+Pick a retained pair at shift $r_*$ and put $y_*=zq^{r_*}$. The retained bases $y=zq^r$ are distinct. Their reduced numerators and denominators are at most $2^{6nS}$ by the prime orders on page 24 and $100u\le n/2$. Thus $|y-y'|\ge2^{-12nS}$ for distinct bases, and $|y_*|\ge2^{-6nS}$. The polynomial
+\[
+                    \prod_{y\ne y_*}\frac{Y-y}{y_*-y}
+\]
+has sum of absolute coefficients at most $2^{20n^2S}$ by multiplying the separate bounds. Apply its coefficients to the consecutive sums in \eqref{eq:top} and divide by $y_*^{j_0}$. We obtain
+\[
+              |c_{z,r_*}q^{\bin{r_*}}|
+                    \le2^{346H-\lambda l}<2^{-2H}.
+\]
+This is impossible since the integer coefficient is nonzero and $|\lgx q|\le S$. This proves Lemma~\ref{lem:space}.\hfill$\square$
+
+\newpage
+\subsection{From the entrance to both endpoints}
+
+\begin{proof}[Proof of Theorem~\ref{th:both}]
+Let $g_j=j\lambda+\bin j\lgx q$. Every ordinary panel has nonnegative intercept at most $2^D$. Forward iteration, with $N+1\le2^D$, gives
+\begin{equation}
+ \lgx(M_X+1)\le\lgx(X_0+1)+2D+
+             \max_{0\le t\le j\le N}(g_j-g_t).                \label{eq:range}
+\end{equation}
+Suppose first that $\lgx q\le S/(200u)$. If $\lambda<D/A$ the last maximum is at most
+\[
+              ND/A+SN^2/(400u)\le ND/(200u).
+\]
+Since $N\ge1200u$, Lemma~\ref{lem:explicitmax} gives $\lgx(X_0+1)>ND/(400u)$.
+
+If $\lambda\ge D/A$, take $n=\lfloor N/(4R_0)\rfloor$. This choice works for either sign and every size of $\lgx q$. We have $3n\le N$, $n\ge2R_0\ge B$, $n\ge N/(8R_0)$ and
+\[
+ 10^7 B(T+n^2 S)
+      \le \lambda R_0(1+n^2/N)\le \tfrac34\lambda n .
+\]
+Here $R_0\le n/2$ and $R_0 n/N\le1/4$. Lemma~\ref{lem:space} gives
+\[
+       \lgx(X_0+1)>nT/10\ge ND/(80R_0 A)
+\]
+because $T\ge\lambda\ge D/A$.
+
+It remains to give the two-endpoint conclusion for $q>1$. In this case $g$ is convex. For $t\le j\le N$,
+\[
+            g_j-g_t\le\max(0,g_N-g_t)\le\lgx X_N .
+\]
+Indeed $X_N\ge2^{g_N-g_t} X_t$ and $X_t\ge1$. Apply Lemma~\ref{lem:explicitmax} and \eqref{eq:range} to conclude that at least one of $\lgx(X_0+1),\lgx(X_N+1)$ exceeds $ND/(400u)$. This suffices.
+\end{proof}
+
+\heading{Why the multipliers matter.}
+Taking only different powers of $q$ as multipliers makes the bases in \eqref{eq:top} coincide whenever two shifts compensate the change of power. The interpolation at the last step would then recover a sum of coefficients that can vanish. The choice on page 24 ensures both that the bases are distinct and that the number of equations \eqref{eq:kill} stays below the number of unknowns.
+
+\newpage
+\subsection{A bound on the number of panels in a cycle}
+
+\begin{proof}[Proof of Corollary~\ref{cor:bothlap}]
+It is enough to treat $N\ge1200u$. Use $D=T+SN$ as on page 22. Write $F=TN+S\bin N$ for the period length and $m$ for the least state. The common divisor argument on page 19 gives $2^{-F/d_0}\le F/(3m)$ with $d_0=N/\gcd(N,2)$. Since $F\le DN\le D^2$, we get $\lgx m\le4D$.
+
+The total log correction from replacing each actual step ratio by its slope is at most $\lgx(F+1)\le2D$. Indeed the product of the correction factors is at most $\prod_{i=1}^F(1+1/i)$ by distinctness of the departures. Hence
+\[
+      -2D\le g_N\le0,\qquad
+      0\le\lgx X_j-\lgx X_0-g_j\le2D .
+\]
+There is a boundary $j$ within $D$ forward steps of the minimum, giving $\lgx X_j\le5D$. When $q<1$ concavity yields $g_j\ge\min(0,g_N)$. Therefore $\lgx(X_0+1)\le8D$. This contradicts Theorem~\ref{th:both} for $N\ge16R_0^2$ since $N/(80R_0 A)\ge R_0/(5A)>8$.
+
+Now suppose $q>1$ and $N\ge10^9u^2$. Let $j_0=\lfloor N/2\rfloor$, $l=\lfloor N/(10^4u)\rfloor$. For $j_0\le k\le j_0+l$ use
+\[
+ g_k=(k/N)g_N-\tfrac12(\lgx q)k(N-k),
+ \qquad g_k-g_j\le 2D+\tfrac S2(l+1)^2 .
+\]
+It follows that $\lgx(X_k+1)\le10D+2DN/(10^8u^2)$. But the $l\ge1200u$ panels starting at $j_0$ have unchanged active list and spacer length $T+j_0S$, by the restart on page 16. Lemma~\ref{lem:explicitmax} on this interval gives a maximum log height exceeding
+\[
+              \frac{(T+j_0S)l}{100u}\ge\frac{DN}{6\cdot10^6 u^2},
+\]
+which is larger. This proves both claims.
+\end{proof}
+
+For $u=0$ a returning centered state must be zero since the lap slope is strictly below one. Every boundary then coincides, impossible in a least period with two nonempty panels. For $u\ge1$ the corollary excludes all sufficiently long lists at each fixed active count. An arbitrary circular word need not exhibit these patterns.
+
+\heading{A finite check of the identities.}
+Take $P_1=P_2=0$ and $Q_1=Q_2=11$. Then $q=1/4$, $C=81/16$ and the normalized classes form $\Omega=\{1,2\}$. The suffix $H_1=1/2$ gives the two products $1\cdot H_1=2q$ and $2\cdot H_1=1$, so both shifts $\delta$ occur. With $n=6$ we get $R=8$ and $13$ nonempty equations in $16$ unknowns. The \code{panel_multipliers}{checker} solves these equations, evaluates the exact remainder at actual integer lifts, and recovers a coefficient by interpolation. It also checks examples with nontrivial powers of three and with three active terms. These small cases test the identities only. They lie below the scale required in Lemma~\ref{lem:space}.
+
 \end{document}

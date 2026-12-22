@@ -28,6 +28,7 @@ The [reviewed papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a
 - [Paper 06](papers/06-signed-substitutions.pdf), pages 13–20, uses one weight for the original graph and five additional classes of trajectories. The paths can take different numbers of steps. **H on page 20** asks for a cheaper comparison on the remaining inputs.
 - [Paper 07](papers/07-return-incidence.pdf), pages 16–35, studies changes of order at an extremal cut and both time directions at every shift. The tests also apply when no initial return coding works. **Z and P on page 35** separate the residual cycle and escape questions.
 - [Paper 08](papers/08-growing-repetitions.pdf) uses three divisibility bounds on one matrix of sampled states. With one or two active terms, reading enough of the prescribed growing repetitions requires an initial integer with at least a fixed fraction as many bits as the pattern, apart from constant boundary states. **W on page 21** asks for a lower bound on the least positive lift of every surviving word with high prefix counts.
+- **After the review**, [Paper 08, pages 22–28](papers/08-growing-repetitions.pdf#page=22) gives an elementary bound at both endpoints for any fixed number of active terms. It bounds the number of panels in one least period of a hypothetical extra cycle. The bound is uniform in the spacers and polynomial in the repeated length. An arbitrary lap need not have the required form.
 
 ## Start with a crossing
 
@@ -82,6 +83,7 @@ The first command shows all eight examples. The second also runs the twelve fini
 | [Extremal cycles](checks/extremal_words.py) | Ordered shifts, simultaneous rearrangements, congruences and three grouped comparisons |
 | [Ordered cuts](checks/ordered_cuts.py) | Shifts, binary and ternary readings, alternations, local reversals and separating families |
 | [Growing repetitions](checks/growing_repetitions.py) | Negative indices, determinant bounds, twelve patterns and the three-factor obstruction |
+| [Panel multipliers](checks/panel_multipliers.py) | Normalized prime orders, shared cancellation equations and recovery of a nonzero coefficient |
 
 To rebuild all nine PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
