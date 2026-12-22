@@ -7,7 +7,7 @@
 \newcommand{\forw}{\mathcal F}
 \begin{document}
 \paper{09}{Inverse histories}{Two readings of the same trajectories}
-\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. A geometric test packs one interval by rows and columns. The equality case fails on every additional cycle by an argument with binary denominators. All cycle tests apply to every least period. A further comparison with the real transfer reduces both problems to one parity bit, conditional on a real density estimate.}
+\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. An alternative test stops at a specified number of divisions by three. A geometric test packs one interval by rows and columns. The equality case fails on every additional cycle by an argument with binary denominators. All cycle tests apply to every least period. A further comparison with the real transfer reduces both problems to one parity bit, conditional on a real density estimate. An elementary alternative uses two ranks. Their difference isolates cycles.}
 
 \section{Why the argument might work}
 
@@ -1254,4 +1254,144 @@ For a bounded-width capped state under the hypotheses of the
 \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex\#L8976-L8990}{small-support permutation lemma}, the displacement bound for the first change is $O((2m/M)^c)$ with absolute $c>0$. The difference is fixed in the ambient label group. A continuity estimate of this size on the whole group must be used with care when restricting to an exponentially rare interval.
 
 \sources{The \code{central_grid}{integer replay} tests both readings, the clock convolution, the rational control and the sign of the last bit at finite lengths. The clock argument is conditional on the indicated real density estimates. None of R, N, W or Z has been proved.}
+
+\newpage
+\section{Positive bridges at the critical slope}\label{sec:bridge}
+\newcommand{\ballotset}{\mathcal B}
+\newcommand{\ratec}{\gamma}
+\newcommand{\bcount}{\mathcal I}
+\newcommand{\brow}{\mathcal A}
+
+Here is an elementary alternative to the central comparison. It uses no real density theorem. It tests two finite ranks at slightly different lengths. One sees escape. The difference sees exactly the obstruction from cycles in the limit.
+
+\heading{Picture.}
+Choose a word whose multiplicative factor stays above one and returns close to one at the end. The corresponding path usually spends little time near its lower boundary. A bounded prefix can then set the additive part with enough accuracy to land at a specified odd integer. A failure at even one such integer affects a fixed positive fraction of the words, however long they become. The question is whether the arithmetic permits that fraction to continue with an unusually high count of ones.
+
+Write $\ratec=\lgx 3$, $a=1/\ratec$, $K=K(n)=\lfloor \ratec n\rfloor$,
+$\delta=\ratec n-K$, and $\theta=-a\lgx a-(1-a)\lgx(1-a)$. In a binary word, let $p_l$ count the ones in positions $0$ through $l-1$. Define
+\[
+ \ballotset_n=\{w\in\{0,1\}^K : p_K=n,\quad
+                  Z_l:=\ratec p_l-l\ge0\quad(0\le l\le K)\}.
+\]
+The first bit is 1. Write $0=S_0<\cdots<S_{n-1}$ for the positions of the ones and put $S_n=K$. Equivalently the gaps $d_i=S_i-S_{i-1}$ are positive, with $S_i\le \ratec i$ and total $K$. The test at $S_i$ is the hardest one during the preceding gap.
+
+\begin{lemma}\label{lem:bridgecount}
+For the uniform law on $\ballotset_n$, with an absolute $c>0$,
+\[
+ |\ballotset_n|\asymp \binom K n/K\asymp 2^{\theta K} K^{-3/2},
+ \qquad
+ \sup_n \EE\exp\left(c\sum_{l=0}^K 2^{-Z_l}\right)<\infty .
+\]
+\end{lemma}
+
+\heading{The lower count.}
+Use independent Bernoulli$(a)$ letters, so $Z_l$ is centered. Rotate each word with $n$ ones at a lowest partial sum. Since $\delta>0$, this produces a nonnegative path. At most $K$ words yield the same rotation. The binomial atom at $n$ is $\asymp K^{-1/2}$ by Stirling since $n-aK\in(0,1)$. Thus the event has probability $\gg K^{-3/2}$. Each of its words has probability $\asymp 2^{-\theta K}$.
+
+\newpage
+\subsection{How much time the walk spends near the boundary}
+
+\heading{Proof of the upper estimates in Lemma~\ref{lem:bridgecount}.}
+For either sign of the walk, survival above or at zero for $m$ steps from $y\ge0$ has probability $O((1+y)/\sqrt{1+m})$. Indeed take $m\ge1$, $y<b=\sqrt m$. Stop at the first exit from $[0,b)$ or at $m$, whichever comes first. The stopped position at time $\tau$ belongs to $[-1,b+1]$ and has expectation $y$. Thus an upper exit has probability at most $(1+y)/(1+b)$. The mean one-step change of $f(s)=(s+1)(b+1-s)$ is minus the variance $\sigma^2>0$ of one increment. Hence $\sigma^2\EE\tau\le f(y)$, bounding the chance of survival without an upper exit by $f(y)/(m\sigma^2)$.
+
+Split a walk of length $m$ into three nearly equal pieces. To survive from $y$ and end in $[h,h+1]$, the first third must survive from $y$ and the last third, read backwards with opposite sign, must survive from $h+1$. Given the two outside thirds the middle must hit an interval of length one. Its largest atom is $O((1+m)^{-1/2})$ by the binomial estimate, with spacing $\ratec>1$. For $y,h\ge0$ we have proved
+\[
+ \Pr\{y+Z_l\ge0\ (l\le m),\ y+Z_m\in[h,h+1]\}
+ \ll (1+y)(1+h)(1+m)^{-3/2}.
+\]
+At $y=h=0$ this proves the upper count. For the exponential moment put $L=\sum_{l=0}^K 2^{-Z_l}$. In the expansion of $L^k$ order the times at cost at most $k!$, allowing repetitions. Split the walk at these times into $k+1$ pieces of lengths $l_i$. Bin the intermediate heights in $[h_j,h_j+1)$ with nonnegative integral $h_j$. The probability including the bridge restriction is at most
+\[
+ C_0^{k+1}\prod_{j=1}^k(1+h_j)^2\prod_{i=0}^k(1+l_i)^{-3/2}.
+\]
+The bound also holds at zero length. Sum over the bins with weights $2^{-h_j}$. For the lengths use $(b*b)_m\ll b_m$ for $b_m=(1+m)^{-3/2}$, by splitting the sum at $m/2$. Dividing by the event probability gives $\EE_{\ballotset_n} L^k\le k!C_1^{k+1}$, proving the assertion.\hfill$\square$
+
+\newpage
+\subsection{Placing an atom at any prescribed odd integer}
+
+Fix a positive odd $q$. Start at $u/(q3^n)$ with $u$ odd and $0<u\le q3^n$. After $n$ odd steps the state is $y=v/q$ for some positive odd $v$. Put
+\[
+ A_i=2^{S_i}/3^i,\qquad C_i=\tfrac13\sum_{j=0}^{i-1}A_j.
+\]
+For $w\in\ballotset_n$, the condition on $v$ for exactly these gaps is
+\begin{equation}\label{eq:bplace}
+   0<2^{-\delta}y-C_n\le1,\qquad u=2^K v-q3^n C_n.
+\end{equation}
+Indeed, writing the successive states as $v_i/(q3^{n-i})$ gives $v_{i-1}=2^{d_i}v_i-q3^{n-i}$. Reversal from $v_n=v$ gives odd numerators with exact gaps. They are positive by forward iteration from $u>0$. The interval of eligible $v$ has length $2^\delta q<2q$, hence contains at most $q$ odd integers.
+
+\begin{proposition}\label{prop:batom}
+With absolute $c,C>0$, for $n\ge C$ and $3\le y=v/q\le n/12$,
+\[
+ c e^{-Cy}\le \Pr_{w\in\ballotset_n}\{\eqref{eq:bplace}\text{ at }v\}\le C e^{-cy}.
+\]
+The upper holds for all $n,y$. In particular the chance of \emph{any} eligible $y>R$ is $O(e^{-cR})$ uniformly in $q$.
+\end{proposition}
+\begin{proof}
+The upper follows from $y\le2(1+C_n)\le2(1+L/3)$. Put $z=2^{-\delta} y$. Begin with $S_i=\lfloor \ratec i\rfloor$. On this path $1/2<A_i\le1$. The sum $L_i=C_i+A_i$ starts at 1, is at least $i/6$, and has increments $A_i(2^{d_{i+1}}-2)/3$ in $[0,2/3]$. Take the first $p$ with $L_p\ge z-11/12$. Then $p\le\lceil6y\rceil$ and $1/4\le z-L_p\le11/12$, also for $p=0$ since $z>3/2$.
+
+Append $b$ unit gaps, a middle word in $\ballotset_\ell$ for $\ell=n-p-b-1$, and one gap of length $K-K(p)-b-K(\ell)$. This is positive since $\ratec(b+1)-b-1>0$. Heights stay nonnegative, including on the last gap which ends at $\delta$.
+
+\newpage
+Choose $M$ by Lemma~\ref{lem:bridgecount} so that at least half the middle words have $L\le M$. Use only these words. Writing $A'_i$ for the middle values gives
+\[
+ C_n=L_p+A_p(2/3)^b\left(\tfrac13\sum_{i=0}^{\ell} A'_i-1\right).
+\]
+Choose $b$ once so that $(2/3)^b(1+M/3)\le1/24$. This ensures \eqref{eq:bplace}. Distinct middle words give distinct full words. We have $\ell\ge n/2-b-2$ and $n-\ell\le6y+b+2$, so the ratio of the two counts in Lemma~\ref{lem:bridgecount} is at least $c e^{-Cy}$.
+\end{proof}
+
+\subsection{Two ranks of the word incidence tensor}
+
+Take $q=1$. Use lengths $P=K$ and $P=J:=\lfloor8n/5\rfloor$. For each $P$, put $M=K+P+1$ and use the following columns, indexed by words $w$ of length $M$.
+\begin{enumerate}
+\item The first $K$ bits belong to $\ballotset_n$.
+\item The bit at position $K$ is one. The last $P+1$ bits contain at least $n+1$ ones, counting this bit.
+\end{enumerate}
+The rows are the positive odd $u\le3^n$. The only entry allowed to be one in column $w$ is at
+\[
+ u\equiv 3^n a(w)\pmod{2^M},
+ \qquad a(w)=-\sum_{i=1}^{p_M} 2^{t_i}3^{-i}\pmod{2^M},
+\]
+where $t_i$ is the position of the $i$th one. Put a one there if present. Each row has at most one entry by parity inversion. Each column has at most one since $2^M>3^n$. The rank $\bcount_n(P)$ over any field therefore counts the entries.
+
+Write $D_j(y)$ for the total length of the first $j$ odd steps at the odd integer $y$. A prefix and $u$ place $y$ at time $K$ exactly by \eqref{eq:bplace}. The $(n+1)$st one in the continuation is at offset $D_n(y)$. Thus the next $n$ gaps finish by $P$ precisely when that one is observed, giving
+\[
+ \bcount_n(P)=\sum_{w\in\ballotset_n}\sum_{\substack{y\ge1\\ y\text{ odd}}}
+     {\bf1}_{\eqref{eq:bplace}\text{ at }y}\,{\bf1}_{D_n(y)\le P}.
+\]
+In particular $\bcount_n(J)\ge\bcount_n(K)$ even though the matrices have different widths.
+
+\newpage
+\subsection{A rank difference that tests every positive cycle}
+
+\begin{theorem}\label{th:bridge}
+For each of the following quantities $X_n$, the indicated assertion is equivalent to $\liminf_n X_n/|\ballotset_n|=0$.
+\[
+\begin{array}{ll}
+ X_n & \text{Assertion}\\[2pt]
+ \bcount_n(J)-\bcount_n(K)&\text{There is no nonordinary positive cycle.}\\
+ \bcount_n(K)&\text{There is no escaping orbit.}\\
+ \bcount_n(J)&\text{All positive integers reach 1.}
+\end{array}
+\]
+In each case the assertion implies convergence of the ratio to zero.
+\end{theorem}
+\begin{proof}
+At any fixed successful $y$, $D_n(y)/n\to2$. An eventually cyclic orbit has limiting mean gap strictly greater than $\ratec$, by multiplying the odd-step identities around a period. For escape, $2^{D_n(y)}/3^n\to0$ by the product in the proof of Lemma~\ref{lem:simple}, since $U^ny\to\infty$. Thus in the absence of the specified obstruction the corresponding event eventually fails for each fixed $y$. Truncate at $y\le R$, then apply Proposition~\ref{prop:batom} and let $R\to\infty$.
+
+Conversely, an escaping odd $y$ contributes to $\bcount_n(K)$ eventually. For any additional cycle choose its odd minimum $y$. The odd-step counts to 1 for $1,3,\ldots,31$ are
+$0,2,1,5,6,4,2,5,3,6,1,4,7,41,5,39$ by iteration. Thus $y\ge33$ and
+\[
+   2^{D_n(y)}=\frac{y}{U^n y}\prod_{i<n}(3+1/U^iy)
+       \le(100/33)^n<2^{8n/5}.
+\]
+The lower bound on the limiting mean gives $D_n(y)>K$ eventually. In either case Proposition~\ref{prop:batom} forces a fixed positive fraction in the relevant count.
+\end{proof}
+
+\target{V}{An elementary upper bound for full Collatz}
+Prove $\displaystyle\liminf_{n\to\infty} K\,\bcount_n(J)/\binom K n=0$.
+For cycles alone replace the rank by the difference above.
+
+\heading{A control.}
+For $q=5$, the point $347/5$ returns after gaps
+$(1,1,1,1,3,1,1,1,1,2,2,4,1,2,1,2,2)$.
+The mean $27/17$ lies strictly between $\ratec$ and $8/5$. The atom persists, so both the cycle and full bounds fail for this denominator.
+The \code{critical_bridges}{exact replay} tests placement, rank and this control.
 \end{document}

@@ -8,6 +8,8 @@ Twelve arithmetic constructions for the Collatz conjecture. Each has a standalon
 
 Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor and the inverse clocks in two follow-up rounds. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. This version needs a separate proof of boundedness.
 
+[Paper 09, pages 41–45](papers/09-inverse-histories.pdf#page=41) gives an elementary rank test. Select prefixes with $n$ ones whose multiplicative factor stays at least one, ending at length $K=\lfloor n\log_2 3\rfloor$. The two ranks count how many reach the next $n$ odd steps by $K$ or by $\lfloor8n/5\rfloor$ further steps. **Their difference tests all cycles.** The smaller rank tests escape. Proving that the larger rank is negligible compared with $\binom K n/K$ along a subsequence would prove full Collatz. This is [open obligation V](papers/09-inverse-histories.pdf#page=45). The reduction uses no density hypothesis.
+
 [Paper 09, pages 26–40](papers/09-inverse-histories.pdf#page=26), gives a different test that handles both questions together. Take all odd $u$ between 1 and $3^n$, start at $u\cdot 3^{-n}\bmod 2^{2n+1}$, and read parity after $2n$ shortcut steps. Under the stated real density input, Collatz is equivalent to the lower limit of the fraction of ones being at most $1/2$. The conditional proof is on [pages 34–36](papers/09-inverse-histories.pdf#page=34). **The upper bound is open.**
 
 Read the [comparative review](papers/00-review.pdf) for the intuition and missing steps in five approaches on pages 2–6. The [individual scores](papers/README.md#how-the-ranking-was-made) and [raw data](papers/ratings.csv) include the earlier reviews, which focused on both types of failure.
@@ -136,6 +138,7 @@ The first command shows the first eight examples. The second runs those examples
 | [Cycle controls](checks/cycle_controls.py) | Entropy comparisons and exact rotations in the collision example |
 | [Survival checks](checks/survival.py) | Inverse probabilities, rational bounds for the three classes, a denominator-five control and simultaneous integer intervals |
 | [Basin tensors](checks/basin_tensors.py) | Concentration, dual codes, weighted inverse paths and the rational control |
+| [Positive bridges](checks/critical_bridges.py) | Placement on the rational grid, both ranks by three exact readings and a cycle on fifths |
 | [One parity bit](checks/central_grid.py) | Weight blocks, exact durations, signed differences, the pre- and post-landing split and the denominator 31 control |
 | [Interval packing](checks/annulus.py) | Exact binomial sums, variable times, odd endpoint addresses and a rational lap |
 | [Carry windows](checks/vertical.py) | Finite lift identities, tests at a single height and samples from a real parameter |
