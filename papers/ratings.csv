@@ -98,3 +98,6 @@ universal,geometry,10,3,5,2,4
 basin,arithmetic,11,2,5,1,8
 basin,dynamics,11,3,5,1,6
 basin,geometry,11,2,5,1,10
+clocks,arithmetic,12,3,5,1,5
+clocks,dynamics,12,4,5,1,5
+clocks,geometry,12,3,4,2,4

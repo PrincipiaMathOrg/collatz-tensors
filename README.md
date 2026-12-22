@@ -1,12 +1,12 @@
 # Collatz tensors
 
-Eleven arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
+Twelve arithmetic constructions for the Collatz conjecture. Each has a standalone LaTeX paper, a compiled PDF and exact finite checks. The [paper index](papers/README.md) lists the statements in each paper that would imply full Collatz.
 
 **22 December 2026 · Open problem.** Both the exclusion of unbounded orbits and the exclusion of additional cycles remain open. The papers distinguish mathematical proofs of reductions, external inputs, finite evidence and unproved estimates. The papers have no Lean certification here.
 
 ## Which argument can reach every cycle?
 
-Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor in a follow-up round. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. Boundedness needs its own proof.
+Three Astra reviewers each assessed [the first ten constructions](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a93ede9a5846bac71359bbb24ea45892a80840cd/papers) and then inserted the basin tensor and the inverse clocks in two follow-up rounds. **All three put [inverse histories](papers/09-inverse-histories.pdf) first.** At the minimum of any hypothetical cycle, one backward path has a known total weight. A bound on repeated visits to a single state would complete the cycle argument. Boundedness needs its own proof.
 
 Read the [comparative review](papers/00-review.pdf) for the intuition and missing steps in five approaches on pages 2–6. The [individual scores](papers/README.md#how-the-ranking-was-made) and [raw data](papers/ratings.csv) include the earlier reviews, which focused on both types of failure.
 
@@ -17,14 +17,21 @@ Read the [comparative review](papers/00-review.pdf) for the intuition and missin
 | 3 | [05 · First crossings](papers/05-first-crossings.pdf) | 3.33 | 4.00 | 2.00 | 22 | Rule out infinite paths of admissible jumps with the exact numerator. |
 | 4 | [07 · Weighted return incidence](papers/07-return-incidence.pdf) | 3.67 | 4.33 | 1.67 | 21 | Exclude the remaining circular words and force structure on simple paths. |
 | 5 | [10 · Paired bases](papers/10-paired-bases.pdf) | 3.67 | 5.00 | 1.67 | 19 | Price divisibility on positive paths, or compress the correction numerator. |
-| 6 | [03 · Digit addition](papers/03-digit-addition.pdf) | 2.67 | 4.67 | 2.00 | 18 | Build an injection with all auxiliary data charged, or bound a signed score. |
-| 7 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.33 | 4.67 | 1.33 | 15 | Bound the signed average of the rank score on actual odd trajectories. |
-| 8 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 2.67 | 5.00 | 1.00 | 14 | Prove that surviving words with high odd counts have no small initial lift. |
-| 9 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 5.00 | 1.00 | 14 | Cover each dyadic interval by meetings with smaller positive starts. |
-| 10 | [11 · Basin heights](papers/11-basin-tensors.pdf) | 2.33 | 5.00 | 1.00 | 13 | Control the inverse count for each integer at exponent $3/2$ and prove D for simple paths. |
-| 11 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
+| 6 | [12 · Inverse clocks](papers/12-inverse-clocks.pdf) | 3.33 | 4.67 | 1.33 | 18 | Find a missing direction in a clock matrix, then prove D for simple paths. |
+| 7 | [03 · Digit addition](papers/03-digit-addition.pdf) | 2.67 | 4.67 | 2.00 | 18 | Build an injection with all auxiliary data charged, or bound a signed score. |
+| 8 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.33 | 4.67 | 1.33 | 15 | Bound the signed average of the rank score on actual odd trajectories. |
+| 9 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 2.67 | 5.00 | 1.00 | 14 | Prove that surviving words with high odd counts have no small initial lift. |
+| 10 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 5.00 | 1.00 | 14 | Cover each dyadic interval by meetings with smaller positive starts. |
+| 11 | [11 · Basin heights](papers/11-basin-tensors.pdf) | 2.33 | 5.00 | 1.00 | 13 | Control the inverse count for each integer at exponent $3/2$ and prove D for simple paths. |
+| 12 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.33 | 5.00 | 1.00 | 13 | Bound correlations for a growing set of distinct time shifts. |
 
-Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the three ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
+Each factor runs from 1 to 5. Scores are means. The points add promise, 6 minus barrier severity, and prospect of a finish by calculation for each reviewer. Their preference votes break the four ties. These judgments guide research priorities. **No reviewer rated any construction above 2 for a finish by one calculation or choice of parameters.**
+
+## What one integer can reveal about an entire cycle
+
+[Paper 12](papers/12-inverse-clocks.pdf) counts inverse paths by total duration. At the minimum of a hypothetical cycle with $K$ odd positions, an auxiliary clock with fewer than $K$ labels recovers the addition table modulo $K$. The main path still carries the phase. [Two controls on page 4](papers/12-inverse-clocks.pdf#page=4) explain why the number of auxiliary labels alone cannot bound the rank.
+
+The [amplified construction](papers/12-inverse-clocks.pdf#page=6) uses one endpoint test and a single sum of cumulative clocks to force a large diagonal. [Pages 18–21](papers/12-inverse-clocks.pdf#page=18) derive two ternary digits of precision per inverse step and a real estimate for the same rational determinant. Its required denominator is large. A contradictory upper bound is missing. [Page 9](papers/12-inverse-clocks.pdf#page=9) lists the three cycle tests and the separate condition for escape.
 
 ## What Paper 11 tests
 
@@ -110,8 +117,10 @@ The first command shows the first eight examples. The second runs those examples
 | [Paired bases](checks/paired_bases.py) | Products at three places, prescribed words, signed and rational returns and translated sums |
 | [Cycle controls](checks/cycle_controls.py) | Entropy comparisons and exact rotations in the collision example |
 | [Survival checks](checks/survival.py) | Inverse probabilities, rational bounds for the three classes, a denominator-five control and simultaneous integer intervals |
+| [Basin tensors](checks/basin_tensors.py) | Concentration, dual codes, weighted inverse paths and the rational control |
+| [Inverse clocks](checks/inverse_clocks.py) | Both controls, the diagonal on repeated turns, clock matrices, local ranks and the weighted transfer |
 
-To rebuild all eleven PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
+To rebuild the twelve papers and the review, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
 ## Sources and scope
 

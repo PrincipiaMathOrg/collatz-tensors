@@ -1,4 +1,4 @@
-# Eleven papers on arithmetic tensors and Collatz
+# Twelve papers on arithmetic tensors and Collatz
 
 **[Comparative review · PDF](00-review.pdf)** · [LaTeX source](00-review.tex) · [Individual ratings as CSV](ratings.csv) · [Repository overview](../README.md)
 
@@ -31,8 +31,11 @@ Letters are local to a paper. Pick one sufficient option within a row. Joint opt
 | 09 | [Inverse histories](09-inverse-histories.pdf) | [TeX](09-inverse-histories.tex) | C p. 5, L p. 12 **or** J p. 18, together with E p. 6 | Each cycle test covers every possible period. E is equivalent to boundedness. The discounted version on p. 13 also suffices with E. |
 | 10 | [Paired bases](10-paired-bases.pdf) | [TeX](10-paired-bases.tex) | P p. 4, B p. 10 with (ST), R p. 14, H p. 17 **or** U p. 20 | Closed-path P suffices for cycles. Unrestricted P is equivalent to a uniform logarithmic time bound. Only B uses (ST) on p. 6. H and U require no specified rate. |
 | 11 | [Basin heights and cyclic addition](11-basin-tensors.pdf) | [TeX](11-basin-tensors.tex) | D p. 10 plus any of C p. 10, P p. 16, F p. 18 or T p. 20 | C uses the stated ATG results. P, F and T are independent of them. The denominator-five example on p. 17 defeats an extension to rational inputs. |
+| 12 | [Inverse clocks](12-inverse-clocks.pdf) | [TeX](12-inverse-clocks.tex) | D plus one of C, W or A, all p. 9 | C is a rank test modulo three. W concerns the real transfer. A uses the cited ATG comparison. Page 21 gives the converses for the cycle tests. |
 
 ## Where the strongest estimates stop
+
+- **12, inverse clocks.** The minimum forces a full addition table with fewer final labels than odd positions. Reading one statistic of cumulative clocks also forces a large diagonal. Page 20 measures a single rational determinant at three and over the reals. The [checks](../checks/inverse_clocks.py) include a denominator-five orbit that survives even the two-digit test.
 
 - **09, inverse histories.** The forward and backward averages over complete residue systems are identical binomial tails. A separate argument on real intervals bounds one contribution per distinct initial and middle state pair, using a discount for near returns. The remaining terms form one geometric series per start. Its amplification can be large. The paper also bounds the joint sum of reciprocals over all cycles above a threshold.
 - **10, paired bases.** Observe the same trajectory by its states and by its successive increments. The product at two, three and infinity has an exact logarithm. A bound of 2.5 bits per correction up to a sublinear error would suffice. A bounded number of positive terms admits an estimate using the Subspace Theorem. No uniform result is proved when the number of terms grows with the path length.
@@ -58,9 +61,9 @@ Scores in every cell read **promise / barriers / calculation** on scales of 1 to
 - **Barriers** rates the severity of the missing mathematics or inputs. A 5 signals a major unresolved structural obstacle. Lower is better.
 - **Calculation** rates how plausible it is that one calculation or parameter choice could finish the argument. A 5 would require an identified finite decision problem whose positive answer suffices. No reviewer went above 2.
 
-The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include 96 assessments in four rounds and three follow-up assessments. Each `basin` row gives the rank at which the reviewer inserted 11 in their `universal` order. Every earlier pair retains its relative order. The basin scores were given for the geometric construction before the independent pressure estimate was added.
+The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over the three reviewers for a total from 9 to 45. Ties use the majority preference from their separate orders. The [raw data](ratings.csv) include 96 assessments in four rounds and six follow-up assessments. Each reviewer inserted 11 into their `universal` order in the `basin` round, then inserted 12 in the `clocks` round. Every earlier pair retains its relative order. The basin scores were given for the geometric construction before the independent pressure estimate was added. The clock scores cover the addition table and weighted construction before the final convex statistic and two-digit congruence.
 
-### Universal cycle assessments of all eleven papers
+### Universal cycle assessments of all twelve papers
 
 | Rank | ID | Construction | Arithmetic | Dynamics | Geometry | Total |
 |---:|---:|---|:---:|:---:|:---:|---:|
@@ -69,20 +72,21 @@ The aggregate weights the factors and reviewers equally. Add $P+(6-B)+C$ over th
 | 3 | 05 | [First crossings](05-first-crossings.pdf) | 3/4/2 | 4/4/2 | 3/4/2 | 22 |
 | 4 | 07 | [Weighted return incidence](07-return-incidence.pdf) | 3/5/1 | 4/4/2 | 4/4/2 | 21 |
 | 5 | 10 | [Paired bases](10-paired-bases.pdf) | 4/5/1 | 4/5/2 | 3/5/2 | 19 |
-| 6 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 3/5/2 | 2/5/2 | 18 |
-| 7 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
-| 8 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
-| 9 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
-| 10 | 11 | [Basin heights](11-basin-tensors.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
-| 11 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 6 | 12 | [Inverse clocks](12-inverse-clocks.pdf) | 3/5/1 | 4/5/1 | 3/4/2 | 18 |
+| 7 | 03 | [Digit addition](03-digit-addition.pdf) | 3/4/2 | 3/5/2 | 2/5/2 | 18 |
+| 8 | 02 | [Semigroup multiplication](02-semigroup-multiplication.pdf) | 3/4/2 | 2/5/1 | 2/5/1 | 15 |
+| 9 | 08 | [Growing repetitions](08-growing-repetitions.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 10 | 01 | [Affine residues](01-affine-residues.pdf) | 2/5/1 | 3/5/1 | 3/5/1 | 14 |
+| 11 | 11 | [Basin heights](11-basin-tensors.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
+| 12 | 04 | [Walsh parity probes](04-walsh-parity.pdf) | 2/5/1 | 3/5/1 | 2/5/1 | 13 |
 
 | Reviewer | Preference from first to last |
 |---|---|
-| Arithmetic | 09 · 10 · 06 · 05 · 07 · 03 · 02 · 11 · 08 · 01 · 04 |
-| Dynamics | 09 · 07 · 10 · 05 · 06 · 11 · 08 · 03 · 04 · 01 · 02 |
-| Geometry | 09 · 07 · 06 · 10 · 05 · 08 · 01 · 03 · 04 · 11 · 02 |
+| Arithmetic | 09 · 10 · 06 · 05 · 12 · 07 · 03 · 02 · 11 · 08 · 01 · 04 |
+| Dynamics | 09 · 07 · 10 · 05 · 12 · 06 · 11 · 08 · 03 · 04 · 01 · 02 |
+| Geometry | 09 · 07 · 06 · 12 · 10 · 05 · 08 · 01 · 03 · 04 · 11 · 02 |
 
-Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and two put 11 above 04. All three put 08 above 01. These preferences resolve the three ties.
+Arithmetic prefers 10 after 09 for its exact product and the possibility of combining corrections. Dynamics and geometry put 07 second for its tests at arbitrary circular shifts. The points put 06 and 05 ahead of 07 and 10. Two reviewers put 06 above 05 and two put 11 above 04. All three put 08 above 01 and 12 above 03. These preferences resolve the four ties.
 
 For the first ten papers the direct majority order is **09 · 07 · 10 · 06 · 05 · 08 · 03 · 01 · 04 · 02**. Every earlier item beats each later item in that list. After including 11, a majority prefers 11 to 08, 08 to 03 and 03 to 11. These preferences measure research priorities separately from the three numerical scores. With any strictly positive weights on those three means, only 05 can overtake 09. It does so when the barrier weight is more than twice the promise weight.
 

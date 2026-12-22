@@ -1,0 +1,647 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\newcommand{\ATG}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}
+\newcommand{\SIM}{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Ut}{\mathcal U}
+\newcommand{\digits}{\mathcal N}
+\newcommand{\val}{v_3}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\bits}{\log_2}
+\begin{document}
+\paper{12}{Inverse clocks and cyclic addition}{Reading cyclic addition from one integer with inverse Collatz clocks}
+
+\abstracttext{Count inverse trajectories by their number of odd steps and their total duration. At each ternary precision the first possible durations give a square matrix invertible modulo three. From just the smallest odd member of any hypothetical cycle, we recover the entire addition tensor on its $K$ odd positions. The auxiliary clock needs fewer than $K$ labels for $K>2$. We also recover tensor powers with a single final residue test and give a version using a single weighted transfer. A positive rational cycle passes the tensor test. Exclusion of positive integer cycles remains open.}
+
+\section{What would make a cycle expensive?}
+Start a clock at a point $y$ and run the odd Collatz map backwards. There may be many ways to spend a given amount of time. If we could pick out just the histories starting and ending at $y$, we would hear a pulse every $K$ odd steps on a cycle. Give three people control over successive lengths. Deciding whether their total meets a pulse is addition modulo $K$.
+
+There are two concerns with this picture. A test for a specific integer could consume as many digits as the longest path. And writing down the whole periodic word in advance could build the answer into the test. We avoid both issues for one copy. Partial clock inequalities keep the possible starting integers near $y$. Additional inverse counts then read their residues, with no prescribed inverse word.
+
+\heading{The prospective contradiction.}
+A short clock can still remember many phases. We calculate the price of those phases by the Gaussian cut formula of \href{\ATG\#L6991-L7033}{\emph{Arithmetic tensor geometry}}. We separately compute which linear readings of the auxiliary columns are free of valuation losses at three. An upper bound would have to use the arithmetic of the \emph{main} trajectory. Page~\pageref{sec:controls} gives two ways a proposed shortcut can fail.
+
+\status{The reductions and rank calculations are paper arguments. The spectral interpretations use the indicated outside results. Page~\pageref{sec:open} gives sufficient pairs of estimates for full Collatz.}
+
+\newpage
+\section{A narrow interval of possible starting integers}\label{sec:cone}
+The shortcut map is $\Tdef$. On positive odd integers set
+\[
+ d(x)=v_2(3x+1),\qquad Ux=(3x+1)/2^{d(x)}.
+\]
+An odd state on a cycle is a unit, meaning prime to three. Starting at an odd $y$, an inverse history of length $r$ consists of positive gaps $d_1,\ldots,d_r$ with
+\[
+ X_0=y,\qquad X_i=(2^{d_i}X_{i-1}-1)/3,\qquad
+ D_i=\sum_{j=1}^i d_j,\qquad A_i=2^{D_i}/3^i .
+\]
+The history is legal if all $X_i$ are integers. They are then positive and odd, and $d(X_i)=d_i$. Write $x=X_r$ for its forward start. Iteration gives
+\begin{equation}\label{eq:inverse}
+ X_i=A_i(y-C_i),\qquad C_i=\sum_{j=1}^i\frac1{3A_j}.
+\end{equation}
+Legality is equivalent to $y\equiv C_r\pmod{3^r}$. Reduce first modulo three and repeat after one step. Thus legality also makes sense on residue classes. The final start may be divisible by three.
+
+\begin{lemma}\label{lem:width}
+Keep only legal histories satisfying
+\begin{equation}\label{eq:cone}
+ A_i>1\quad(1\le i\le r),\qquad A_r\le1+\frac{r}{3y}.
+\end{equation}
+Then $|x-y|<r/3$. If $y$ is the minimum odd member of a cycle of least odd period $K\ge2$ and total duration $S$, these clock tests hold for one and for two full turns backwards.
+\end{lemma}
+\begin{proof}
+As $0<C_r<r/3$, we have $x>x/A_r>y-r/3$ and $x<A_r y\le y+r/3$. On the cycle $X_i\ge y$ gives the strict lower bounds for every prefix. Put $t=3y$ and sort the odd members as $v_0<\dots<v_{K-1}$. The step ratios give
+\begin{equation}\label{eq:mu}
+ 1<\mu=\frac{2^S}{3^K}=\prod_{i=0}^{K-1}\left(1+\frac1{3v_i}\right),
+ \qquad \mu^2\le\prod_{i=0}^{K-1}\left(1+\frac1{t+6i}\right)^2
+ \le1+\frac{2K}{t}.
+\end{equation}
+For the last inequality the first two squared factors together are at most $1+4/t$, since $t(t+4)(t+6)^2-(t+1)^2(t+7)^2=6t^2+32t-49>0$. For $i\ge2$ the squared factor is at most $1+2/(t+2i)$ by multiplication. Telescope. This gives the bound for two turns and implies $\mu\le1+K/t$ for one.
+\end{proof}
+
+\newpage
+\section{Recovering all cyclic additions from the minimum}\label{sec:read}
+Write $\Ut_h=(\ZZ/3^h\ZZ)^\times$ and $L_h=2\cdot3^{h-1}$. For $a$ modulo $3^h$, let $N_{h,j}(a)$ count legal histories of length $h$ and total clock $j$ from $a$. These counts vanish on nonunits. Here is the arithmetic fact used in the construction.
+
+\begin{theorem}[Chronological basis]\label{thm:basis}
+For each $h\ge1$ the square integer matrix
+\[
+ \digits_h=\bigl(N_{h,j}(a)\bigr)_{a\in\Ut_h,\ h\le j<h+L_h}
+\]
+has determinant prime to three.
+\end{theorem}
+
+The proof starts on page~\pageref{sec:series}. Thus for any unit $y$ there are unique coefficients $b_j(y)$ in $\ZZ_{(3)}$, the rationals with denominator prime to three, such that
+\begin{equation}\label{eq:dual}
+ \sum_{j=h}^{h+L_h-1} b_j(y)N_{h,j}(x)=\ind_{x\equiv y\ (3^h)}
+\end{equation}
+on \emph{all} integers. Choose $K\ge3$ and take the least positive $h$ with $2\cdot3^h\ge K$. Then $L_h<K$. For $1\le r\le3K-2$ form the integers
+\[
+ B_{r,j}(y)=\sum_{\substack{\text{legal histories from }y\\
+                        \text{of length }r\text{ satisfying }\eqref{eq:cone}}}
+                   N_{h,j}(X_r).
+\]
+These count longer histories with a separate clock for the last $h$ gaps. Put
+\begin{equation}\label{eq:main}
+ T(y,K)_{a b c}=\sum_{j=h}^{h+L_h-1} b_j(y)B_{a+b+c,j}(y),
+ \quad 0\le a,b<K,\quad 1\le c\le K .
+\end{equation}
+
+\begin{theorem}\label{thm:cyclic}
+If $y$ is the minimum on a cycle of least odd period $K$, the tensor \eqref{eq:main} is exactly
+$\cc_K(a,b,c)=\ind_{a+b+c\equiv0\ (K)}$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:width}, $|X_r-y|<K$. Congruent odd integers differ by a multiple of $2\cdot3^h$, so \eqref{eq:dual} leaves only $X_r=y$. Determinism of $U$ leaves at most one history. In this range only $r=K,2K$ can return, and both pass the clock tests.
+\end{proof}
+
+\heading{What costs less than $K$.}
+Only the number of auxiliary columns has this bound. The main clock still sees the sum of the three input lengths.
+
+\newpage
+\section{The price of one copy and two controls}\label{sec:controls}
+The slice $c=K$ of $\cc_K$ is a permutation matrix, hence has $K$ unit invariant factors at every prime. Every cut separating one argument from the other two has rank $K$, since its rows have disjoint nonempty supports. This statement holds even in characteristic dividing $K$.
+
+For a second measure, put the arguments at the vertices $p_i$ of a unit equilateral triangle. For the indicator of a subgroup of a product of finite abelian groups, \href{\ATG\#L6991-L7048}{ATG, Theorem A.1} gives every ordinary spectral value on the flat as
+\[
+ \frac{\sqrt{2\pi}}2\,\mathbb E_g
+ \int_{\RR}\bits\bigl(\rank_{\{i:g\cdot p_i>u\}} T\bigr)\,du,
+ \qquad g\sim N(0,I_2).
+\]
+The rank is that of the matrix obtained by grouping the indicated indices against their complement. The integral for $\cc_K$ is $\bits K$ times the range of the three projections. Twice that range is the sum of the three absolute pair differences. Each difference has expected absolute value $\sqrt{2/\pi}$. Thus the value is $3\bits K/2$.
+
+\subsection{An integer path without a return}
+Take $y=23$, $K=35$ and $h=3$. In \eqref{eq:main} change only the chosen residue in $b_j$ to $31$. By Lemma~\ref{lem:width}, $1\le x<23+103/3$ and the unique possible odd start congruent to $31$ modulo $27$ is $31$. It reaches $23$ in $35$ odd steps with total duration $56$. The reversed path passes \eqref{eq:cone}, and $23$ continues to $1$. The tensor is $\ind_{a+b+c=35}$. It has all three cut ranks $35$, even though $L_h=18$. A bound on the number of auxiliary labels alone cannot bound those ranks.
+
+\subsection{A return with the same starting and ending label}
+On odd numerators $u$ over denominator five the forward rule is
+$u\mapsto(3u+5)/2^{v_2(3u+5)}$. Take $y=347/5$, $K=17$, $S=27$. This time the prescribed $h$ is just two. The inequality $|x-y|<17$ and the congruence give exactly nine candidate numerators $347+18j$, $-4\le j\le4$. Through $49$ odd steps, the surviving pairs $(r,D_r)$ are $(17,27)$ and $(34,54)$, both from $347$. Thus the \emph{whole} addition tensor survives. Legality and the final linear test are unchanged since five is a unit at three.
+
+\sources{The two finite calculations are reproduced in \code{inverse_clocks}{the exact checks}. They test proposed inferences about clock counts. Neither case supplies a nontrivial positive integer cycle.}
+
+\newpage
+\section{Removing the clock restrictions by a weight}\label{sec:weight}
+Now keep every legal inverse history, dispensing with both inequalities in \eqref{eq:cone}. For $y,K,S$ as in Lemma~\ref{lem:width} put $\theta=2^{S/K}$, so $\mu=(\theta/3)^K$. Let $h$ be the least positive integer such that $P=2\cdot3^h\ge3(y+2K)$. Define
+\[
+ W_r(y,K,S)=\theta^{2r}
+       \sum_{\substack{\text{legal histories from }y\text{ of length }r\\
+                       X_r\equiv y\ (3^h)}}4^{-D_r}.
+\]
+The sum converges by comparison with $(\sum_{d\ge1}4^{-d})^r$. The endpoint condition can be applied by the same linear combination \eqref{eq:dual}. Thus we only need powers of the one operator
+\begin{equation}\label{eq:R}
+ (R_z f)(v)=\sum_{\substack{d\ge1\\ 2^dv\equiv1\ (3)}}z^d
+             f\bigl((2^dv-1)/3\bigr)
+\end{equation}
+at $z=1/4$, tested on the auxiliary columns.
+
+\begin{theorem}\label{thm:W}
+At a cyclic minimum with $K\ge3$,
+\[
+ \sum_{r=1}^{3K-2}\left|W_r(y,K,S)-\ind_{K\mid r}\right|<2/3 .
+\]
+Consequently every matrix slice of $\bigl(W_{a+b+c}\bigr)_{a,b,c}$ has smallest singular value greater than $1/3$.
+\end{theorem}
+\begin{proof}
+The term $x=y$ has weight one at each multiple of $K$ and is absent elsewhere. Each other source has $x=y+Pm$, $m\ge1$, since $P>y$. It can contribute at most three times in the \emph{entire} interval of lengths. Indeed the first arrival fixes the following visits at spacing $K$, and the forward history from a given source is unique.
+
+Equation~\eqref{eq:inverse} gives $3^r/2^{D_r}<y/x$. Using $v_i\ge y+2i$ and $(1+1/(3v))^3\le1+2/v$ for $v\ge1$ gives $\mu^3\le1+2K/y$ by telescoping. Each weight therefore satisfies
+\[
+ \theta^{2r}4^{-D_r}\le\mu^6(y/x)^2
+       \le\left(\frac{y+2K}{Pm}\right)^2\le\frac1{9m^2}.
+\]
+Sum over $m$ and use $\sum_{m\ge1}m^{-2}<2$. The error in each slice has row and column sums at most this total error, hence operator norm below $2/3$. The exact slice is a permutation.
+\end{proof}
+
+\heading{A possible test.}
+A single poorly transmitted vector in one slice would suffice. Controlling just the total mass of the unrestricted transfer does not exhibit such a vector.
+
+\newpage
+\section{Reading many copies with a single endpoint test}\label{sec:amp}
+The previous construction uses a fresh endpoint test for one addition. We next allow many inputs but keep a single starting point, one total clock and one linear statistic of the clocks along the path. We will force a diagonal tensor of size $K^n$ up to a polynomial factor. The proof works whether or not $K$ and $S$ are coprime.
+
+Fix $n\ge2$, $M=S-K$, $R=nK$. Take three words $\boldsymbol a,\boldsymbol b,\boldsymbol c$ in a largest common fiber $\mathcal A$ of
+\[
+ \{0,\ldots,K-1\}^n\longrightarrow\ZZ^2,\qquad
+ \boldsymbol a\longmapsto\left(\sum_i a_i,\sum_i a_i^2\right).
+\]
+To specify the construction uniquely break ties by the lexicographically first pair of moments. Put $m=|\mathcal A|$. By counting the possible pairs,
+\begin{equation}\label{eq:m}
+ m\ge \frac{K^n}{(1+n(K-1))(1+n(K-1)^2)} .
+\end{equation}
+The three words specify query times
+\[
+ s_j=jK+\sum_{i=1}^j(a_i+b_i-2c_i)\qquad(0\le j\le n).
+\]
+We have $s_0=0$ and $s_n=R$. We make no assumption that these times are ordered. The equations $s_j=jK$ for every $j$ already force the diagonal. Indeed they give $\boldsymbol a+\boldsymbol b=2\boldsymbol c$, so that
+\[
+ \|\boldsymbol a-\boldsymbol b\|^2=
+ 2\|\boldsymbol a\|^2+2\|\boldsymbol b\|^2-4\|\boldsymbol c\|^2=0 .
+\]
+
+\subsection{The readings from the path}
+Sum over all inverse histories of length $R$ at $y$ with $D_R=nS$. Choose the least positive $h$ with $2\cdot3^h>y\mu^n$ and retain $X_R\equiv y\pmod{3^h}$ by \eqref{eq:dual}. This singles out $X_R=y$ since $0<X_R<y\mu^n$. If $y$ is a cyclic minimum of period $K$ with total clock $S$, precisely one history survives.
+
+Record the accumulated number of even departures $E_i=D_i-i$. Define
+\[
+ F(s)=\sum_{i=1}^s E_i\quad(0\le s\le R).
+\]
+For $s<0$ use $F(s)=0$, and for $s>R$ use $F(R)+(s-R)(nM+1)$. These extensions allow all query times without another condition on the inputs.
+
+\newpage
+\subsection{One statistic of polynomial range}
+For a history of the specified total duration define the integer
+\begin{align}
+ \Delta={}&\sum_{j=1}^{n-1}\bigl[2F(s_j)-(2jM+1)(s_j-jK)\bigr]\notag\\
+           &\hspace{3em}-(n-1)F(R)+KM\,n(n^2-1)/6.                 \label{eq:delta}
+\end{align}
+For given inputs this is affine linear in the recorded clocks. It has absolute value $O(n^3 KS)$, since $|s_j|\le3nK$ and $0\le E_i\le nM$.
+
+\begin{theorem}\label{thm:amplified}
+Let $V_n$ be the sum of $2^\Delta$ over the retained histories, as a tensor on $\mathcal A^3$. Under the cycle hypothesis of Theorem~\ref{thm:cyclic}, with the indicated duration $S$, its entries are integers and
+\[
+                  V_n\equiv\ind_{\boldsymbol a=\boldsymbol b=\boldsymbol c}
+                    \pmod2 .
+\]
+Selecting $\Delta=0$ instead gives the exact diagonal over the integers.
+\end{theorem}
+\begin{proof}
+The surviving history consists of $n$ turns. Its first inverse gap has $d_1\ge2$ because $2^{d_1}y=3X_1+1>3y$. Hence $E_{jK}=jM$ and $E_{jK+1}\ge jM+1$. The increments of $F$ are nondecreasing. Looking to the left and right of $jK$, for every integer $s$ we obtain
+\[
+ 2(F(s)-F(jK))-(2jM+1)(s-jK)\ge |s-jK|.
+\]
+Also $F(jK)=jF(K)+KM\binom j2$ by periodicity of the gaps. Substitute this formula both at the internal cuts and at $R$. The terms involving $F(K)$ cancel, giving
+\[
+ \Delta=\sum_{j=1}^{n-1}
+     \bigl[2(F(s_j)-F(jK))-(2jM+1)(s_j-jK)\bigr]
+        \ \ge\sum_{j=1}^{n-1}|s_j-jK|.
+\]
+Equality with zero holds precisely at the diagonal by the two common moments. This proves both assertions.
+\end{proof}
+
+\heading{Where dependence enters.}
+Although the range of $\Delta$ grows polynomially, the coefficient of $E_i$ involves how many queries satisfy $s_j\ge i$. Moving any one of the input words can change this coefficient. Treating the statistic as a free local operation on the three axes would lose exactly the issue under study.
+
+\newpage
+\section{A lower bound over the reals from one bit}\label{sec:ATG}
+The diagonal in Theorem~\ref{thm:amplified} has $m$ terms and its coefficient tensor over $\mathbb F_2$ is a subgroup indicator after any common numbering of the words by $\ZZ/m\ZZ$. Its ordinary spectral value on the unit triangle is $3\bits(m)/2$ by the same Gaussian calculation. The modular assertion alone shows that the real matrix flattenings of $V_n$ have rank $m$. To pass the entire triangular price to the reals requires an additional step.
+
+\heading{The ATG input.}
+Let $\mathcal P$ be the supremum of the ordinary real spectral values on the whole Euclidean plane at the vertices of the unit triangle. We use the integral special case of the two-error theorem of \articlelink{11-basin-tensors}{Paper 11}, based on \href{\ATG\#L2000-L2369}{ATG, Section 8}. For a finite abelian code tensor $Y$ at these locations, if $Y=Z+G$ with $Z$ integral and $G$ even integral, the theorem gives
+\[
+                             \mathcal P(Z)\ge\mathcal P(Y).
+\]
+Indeed the denominator exponent is zero, the divisibility exponent is one, and the real error is zero. The coefficient of the possible excess price of $G$ then vanishes. This uses the comparison theorem and the additional inputs listed in Paper 11. It makes no estimate of the sizes of the entries of $G$.
+
+\begin{corollary}\label{cor:price}
+Subject to these inputs, on every hypothesized cycle as above we have
+\[
+             \mathcal P(V_n)\ge\tfrac32\bits m,\qquad
+ \liminf_{n\to\infty}\frac{\mathcal P(V_n)}n\ge\tfrac32\bits K.
+\]
+\end{corollary}
+\begin{proof}
+Apply the integral case with $Y$ the diagonal, $Z=V_n$, $G=Y-V_n$. Theorem~\ref{thm:amplified} checks the lattice hypotheses. Use \eqref{eq:m} with $K$ fixed.
+\end{proof}
+
+\heading{The two rates.}
+The final test takes $h=n\log_3\mu+O_y(1)$ ternary digits. The spectral price per copy is at least $3\bits K/2$. These two numbers measure different operations. In particular a small endpoint test does not supply the entries of the intervening clock sequence at the input-dependent times. An upper bound that charged only the terminal test would omit the main part of the construction.
+
+The proof used no assertion about a cheap description of the actual history. It also applies to a single prescribed periodic word with the same initial jump and total clock, if we replace the sum over histories by that one word. A useful estimate must use more arithmetic than the periodicity of the clocks.
+
+\newpage
+\section{What remains for full Collatz}\label{sec:open}
+In the following tests let $y\ge5$ be any positive odd unit and $K\ge3$. When a duration $S$ is used, quantify over positive integers $S$ with
+\[
+       1<\mu=2^S/3^K,\qquad \mu^2\le1+2K/(3y).
+\]
+The tests do not assume that $y$ returns. Empty sums give zero tensors. Set $\mathcal P(0)=-\infty$.
+
+\target{C}{A missing direction over the field of three elements}
+Prove that the matrix $\bigl(T(y,K)_{a b K}\bigr)_{0\le a,b<K}$ of \eqref{eq:main} has rank $<K$ over $\F$. The entries are in $\ZZ_{(3)}$, so reduction is defined.
+
+\target{W}{An alternative using the unrestricted operator}
+For each $y,K,S$ as above prove that at least one matrix
+$\bigl(W_{a+b+c}(y,K,S)\bigr)_{0\le a,b<K}$, $1\le c\le K$, has smallest singular value at most $1/3$ over the reals.
+
+\target{A}{An alternative for the amplified tensor}
+For every $y,K,S$ as above prove
+$\liminf_{n\to\infty}\mathcal P(V_n)/n<3\bits K/2$.
+Here $V_n$ is the specific sum of powers from Theorem~\ref{thm:amplified}, computed without knowing any of the gaps on a putative lap.
+
+\target{D}{The independent issue of divergence}
+For every $x\ge1$ whose shortcut iterates are pairwise distinct, let $p_t$ count their odd terms at times $0,\ldots,t-1$. Prove $\liminf_{t\to\infty}p_t/t<1/\bits3$.
+
+\begin{theorem}
+Any one of C, W or A excludes every nontrivial positive cycle. Together with D it implies the full Collatz conjecture. The A implication uses the ATG inputs on page~\pageref{sec:ATG}.
+\end{theorem}
+\begin{proof}
+An extra cycle has minimum $y\ge5$, since its points are units and $1$ is on the ordinary loop. For $K=1,2$ there is no power of two in $(3^K,(3+1/5)^K]$. Thus its least odd period satisfies $K\ge3$. Equation~\eqref{eq:mu} places it in the required range. Theorems~\ref{thm:cyclic} and~\ref{thm:W} and Corollary~\ref{cor:price} contradict C, W and A respectively.
+
+On a path of distinct positive integers,
+\[
+ -\ln x\le\ln(T^t x/x)\le p_t\ln3-t\ln2+(1+\ln t)/3,
+\]
+by summing the odd corrections $\ln(1+1/(3T^i x))$. This contradicts D. Hence every path repeats and enters the ordinary cycle. Reinsert the skipped even steps.
+\end{proof}
+
+\newpage
+\section{Proof of the chronological basis theorem}\label{sec:series}
+It is important here that the clocks start with the shortest possible values. We prove independence of whole power series over $\F$ and then bound their common denominator tightly enough to truncate. We use $r$ for the number of auxiliary gaps throughout this proof.
+
+\subsection{One period in the last ternary difference}
+Define $H_r(y,z)=\sum_D N_{r,D}(y)z^D=R_z^r1$ with $H_0=1$ and $R_z$ from \eqref{eq:R}. Each series is rational. In the congruence $y\equiv C_r$ of \eqref{eq:inverse}, changing $d_i$ by $L_{r-i+1}$ has no effect. Indeed $2$ has order $L_k$ modulo $3^k$, since
+\begin{equation}\label{eq:four}
+             4^{3^a}\equiv1+3^{a+1}\pmod{3^{a+2}}
+\end{equation}
+by successive cubing. Summing the geometric progressions gives denominators $\prod_{i=1}^r(1-z^{L_i})$ and also $H_r=O(1)$ at infinity, for each fixed $r$.
+
+Put $M_r=H_r/(1-z)$ and $C_r^*=3H_r-zM_{r-1}$ for $r\ge1$. The coefficients of $M_r$ count histories with total clock at most the specified time. Equivalently we may pad the inverse history by doublings of its last state.
+
+\begin{lemma}\label{lem:period}
+There are integral polynomials $P_r(y,z)$ with
+\[
+ C_r^*(y,z)=\frac{z^r P_r(y,z)}{1-z^{L_r}},\qquad
+ \deg P_r\le L_r-r .
+\]
+Their sum on the three lifts of each class modulo $3^{r-1}$ is zero.
+\end{lemma}
+\begin{proof}
+For $r=1$ the polynomials in the order $0,1,2$ are $-1-z,2z-1,2-z$. For $r\ge2$ we have $C_r^*=R_z C_{r-1}^*$. Set $L=L_{r-1}$. For $1\le d\le L$ with $2^dy\equiv1\pmod3$ the states $u_i=(2^{d+iL}y-1)/3$, $0\le i\le2$, are the three lifts of one parent class by \eqref{eq:four}. Set $B_i=P_{r-1}(u_i,z)$. Then
+\[
+ B_0+z^L B_1+z^{2L}B_2=(1-z^L)(B_0-z^L B_2).
+\]
+This cancels the old denominator. The new $P_r$ is the sum of $z^{d-1}(B_0-z^L B_2)$ over the eligible $d$, giving the degree bound. Varying $y$ over three lifts also varies each $u_i$ over three lifts, proving the zero sum.
+\end{proof}
+
+\newpage
+\subsection{A common denominator and a flag of functions}
+From $3H_r=zM_{r-1}+C_r^*$ and $L_{r-1}\mid L_r$, induction shows that
+\[
+            (1-z)^r(1-z^{L_r})M_r(y,z)
+\]
+is a polynomial over the rationals. Its coefficients are integers by expansion at zero. As $H_r$ is bounded at infinity and vanishes to order at least $r$ at zero, the polynomial has support inside $[r,r+L_r-1]$. This is an integral identity before reduction. It avoids division by three in characteristic three.
+
+We now work over $\F$. For a function on $\ZZ/3^k\ZZ$, use the basis
+\[
+        Q_i(x)=\binom{x}{i}\bmod3,\qquad 0\le i<3^k .
+\]
+It is triangular by the integer representatives. The degree of a function is the largest basis index used, with the zero function assigned degree $-\infty$. In the ternary digits $x_j$ this is the degree with weights $3^j$ on reduced monomials $x_j^{e_j}$, $0\le e_j\le2$. Indeed $(1+t)^x=\prod_j(1+t^{3^j})^{x_j}$ in characteristic three, giving the digit formula for $Q_i$.
+
+If a substitution has $j$th digit $\alpha x_j$ plus a function of the lower digits, for a common $\alpha\in\F^\times$, it preserves the degree filtration and takes $Q_i$ to $\alpha^i Q_i$ plus lower terms. A function of the lower digits has weight at most $3^j-1$. Also $\alpha^{3^j}=\alpha$. This applies to $x\mapsto x/2$ with $\alpha=-1$. For $x\mapsto(3x+1)/2$ the first digit is constant and digit $j\ge1$ depends only on digits through $j-1$ with linear leading part. Hence degree $i$ falls to at most $\lfloor i/3\rfloor$.
+
+\subsection{Two pole bounds}
+Put $T_k(P)=\sum_{y\bmod3^k}P(y)M_k(y,z)$. Separating the first inverse halving from an immediate odd preimage gives, for $k\ge1$,
+\[
+ T_k(P)=zT_k(P(x/2))+zT_{k-1}(P((3x+1)/2)).
+\]
+In particular $T_k(1)=z^k/(1-z)^{k+1}$ and $(1+z)T_k(x)=-zT_{k-1}(1)$. For degree at most $i$, the pole orders of $T_k(P)$ are at most
+\[
+     k+1+\lfloor i/2\rfloor\quad\text{at }1,\qquad
+            \lceil i/2\rceil\quad\text{at }-1 .
+\]
+To see this, induct on $i$ for all $k$, starting from the constant. In the identity for $Q_i$ move the highest term to the left. Dividing by $1-(-1)^i z$ adds one to the indicated bound for $i-1$ only at $1$ for even $i$, and only at $-1$ for odd $i$. The parent term has degree at most $\lfloor i/3\rfloor\le i-1$ for $i\ge1$.
+
+\newpage
+\subsection{Resolving the two parities of the discrete logarithm}\label{sec:minus}
+Let $q=3^{r-1}$, so $L_r=2q$. A basis of functions on $\Ut_r$ is
+\[
+ B_{\epsilon,i}(2^j)=\epsilon^j\binom ji,\qquad
+       \epsilon=\pm1,\quad 0\le i<q ,
+\]
+where the binomial is reduced modulo three. Indeed $j$ runs over the pair of residues modulo $2$ and $q$. Extend these functions by zero on nonunits and write $U_{\epsilon,i}=T_r(B_{\epsilon,i})$.
+
+The function $B_{\epsilon,i}((3x+1)/2)$ has degree at most $i$ on the parent ring. In fact $j=2s-1$ where $(4^s-1)/3=x$ modulo $q$. By \eqref{eq:four}, increasing $s$ by $3^a$ increases $(4^s-1)/3$ by $3^a$ modulo $3^{a+1}$. Hence the substitution and its inverse are triangular in the digits with leading coefficient one. The parity of $j$ is fixed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:basis}]
+Changing $j$ to $j-1$ in the preceding moment recurrence gives
+\[
+ (1-\epsilon z)U_{\epsilon,i}=
+ z\epsilon\sum_{d<i}(-1)^{i-d}U_{\epsilon,d}
+       +zT_{r-1}\bigl(B_{\epsilon,i}((3x+1)/2)\bigr).
+\]
+At $1$ the $U_{+,i}$ have exact pole order $r+1+i$. Start with $U_{+,0}=T_r(1)$ since $M_r$ vanishes on nonunits. For $i>0$ the previous highest pole has order $r+i$, strictly larger than the parent bound $r+\lfloor i/2\rfloor$. At $1$ the orders of $U_{-,i}$ are at most $r+\lfloor i/2\rfloor$.
+
+At $-1$ the orders of $U_{+,i}$ are at most $\lceil i/2\rceil$. Those of $U_{-,i}$ are exactly $1+i$. Indeed $U_{-,0}=-zT_{r-1}(1)/(1+z)$. When $i=1$ occurs, the pulled function is $x+1$ since $j\equiv2x-1$ modulo three. Thus
+\[
+ (1+z)U_{-,1}=zU_{-,0}+zT_{r-1}(x+1).
+\]
+Both terms on the right have the same nonzero coefficient of $(1+z)^{-1}$ at $-1$, so their sum retains the pole. For $i\ge2$ the parent bound $\lceil i/2\rceil$ is strictly below $i$.
+
+At the highest index in a dependence, the pole at $1$ first eliminates the plus term, then the pole at $-1$ eliminates the minus term. This proves independence of the unit rows of $M_r$ as series. By the common numerator support on the previous page, a dependence on the first $L_r$ allowed coefficients would extend to the whole series. Multiplying by $1-z$ is triangular with diagonal one on these coefficients and gives $H_r$.
+\end{proof}
+
+\newpage
+\section{Splitting the additional clock}\label{sec:split}
+Applying \eqref{eq:dual} with $h$ large can demand an exponentially long clock. A few internal cuts can shorten it. The price of these cuts is that the durations must be tracked separately.
+
+\begin{proposition}\label{prop:split}
+Partition $h=h_1+\dots+h_t$ with positive parts. For an inverse history of length $h$ record the total clock separately in each block. The count columns, as functions of the initial unit modulo $3^h$, span every function over $\F$ if block $i$ uses durations starting at $h_i$ with
+\[
+              L_{h_i+1}\ \text{choices for }i<t,\qquad
+              L_{h_t}\ \text{choices for }i=t .
+\]
+A spanning submatrix is invertible over $\ZZ_{(3)}$. With balanced parts the total duration in any such column is $O(t\,3^{\lceil h/t\rceil})$.
+\end{proposition}
+\begin{proof}
+The case $t=1$ is Theorem~\ref{thm:basis}. Suppose the next cut is after $u$ gaps leaving $v=h-u$ with a spanning family. For $b=1,2$ let $B_{D,b}(a)$ count legal $u$-gap histories from $a$ of clock $D$ ending at a backward state congruent to $b$ modulo three. On $\Ut_{u+1}$ these functions span, since appending one gap gives
+\[
+ N_{u+1,J}(a)=\sum_{d=1}^{J-u}B_{J-d,\,2^{-d}\bmod3}(a).
+\]
+The first $L_{u+1}$ allowed $J$ use only the stated choices of $D$.
+
+Write a unit as $a+3^{u+1}s$ using fixed representatives $a$ in $\Ut_{u+1}$, with $s$ modulo $3^{v-1}$. At clock $D$ a given first block takes that input to $z_0+3\cdot2^D s$, with $z_0$ the state from $a$. By the induction hypothesis use the remaining blocks to read
+\[
+         \ind_{z\equiv b\ (3)}\binom{(z-b)/3}{i},
+                \qquad 0\le i<3^{v-1},
+\]
+defined to be zero outside the indicated class. The degree-$i$ binomial coefficient in the variable $s$ after summation over the first block is $(-1)^{Di}B_{D,b}(a)$ by the digit filtration above. These leading coefficients span every function of $a$. Triangular elimination in $s$ proves the claim. Any nonzero full minor modulo three is a unit over $\ZZ_{(3)}$. The duration bound follows by summing the largest allowed clocks.
+\end{proof}
+
+This proves a statement about the freedom of the probes. It gives no corresponding bound on the number of terms needed in a linear combination, or on the rank in the three length indices.
+
+\newpage
+\section{Which readings lose a ternary digit?}\label{sec:local}
+Fix $r\ge2$. On the unit rows and clocks $D=r,\ldots,r+L_r-1$ consider the signed matrix of coefficients $c_{r,D}(y)=[z^D]C_r^*(y,z)$ of Lemma~\ref{lem:period}. For each group of three lifts of a given unit modulo $3^{r-1}$ we have
+\[
+              \sum_{\rm lifts} N_{r,D}(y)=[z^{D-1}]M_{r-1}(y,z).
+\]
+Indeed a history of $r-1$ gaps with clock at most $D-1$ specifies the positive last gap by subtraction. Its congruence at the higher precision selects one lift.
+
+Thus the signed matrix is $\digits_r$ multiplied on the left by blocks $3I_3-J_3$, where $J_3$ is all ones. The block has rank two, with entry gcd one and gcd of the two-row minors three. Theorem~\ref{thm:basis} gives the complete list of Smith valuations at three for the signed matrix,
+\[
+              0^{[L_r/3]},\qquad 1^{[L_r/3]},\qquad
+                      \infty^{[L_r/3]} .
+\]
+The first $L_r/3$ columns are independent modulo three by the same basis theorem applied to $M_{r-1}$.
+
+\subsection{Two distinct ATG quantities}
+Suppose there are $u$ unit factors and $v$ factors of valuation one, with all others zero. For a matrix at unit distance the \href{\SIM\#L90-L111}{simultaneous comparison paper} gives geometric value $\ln(u+v)$ and local value $\ln(u+v3^{-\lambda})$ at scale $\lambda>0$, in natural logs. The \href{\SIM\#L1031-L1042}{first-order loss} is $v\ln3/(u+v)$. Thus $\digits_r$ has no loss here and the signed matrix loses $(\ln3)/2$ to first order.
+
+For a different calculation give every coordinate a tap of height $d$ and read all the row forms at the same window $f$ on a band $E$ as in \href{\SIM\#L8267-L8337}{Section J.5 of that paper}. The joint increment is at most
+\[
+ \int_E\left[u(f-d)_++v\left(f-d-\frac{k(3)}{\rho}\right)_+\right]d\mu_* .
+\]
+Here $\rho$ is radius, $k$ is the rescaled valuation and $\mu_*$ the momentum measure. Choosing $j$ forms in the determinant maximum leaves $j$ coordinates to replace. Its best penalty is the minimum valuation of a $j$-minor divided by $\rho$, hence the sum of the $j$ smallest rescaled Smith valuations divided by $\rho$. Maximizing over $j$ gives the formula.
+
+Equality uses independent fresh residue variables with just their taps, in one sector and prime-power fields covering the band ratio as stipulated there. The formula concerns the increment above the taps. The actual single target $y$ does not supply independent fresh variables.
+
+\newpage
+\section{A translation of the signed clock}\label{sec:primitive}
+The signed counts offer a different way to flatten the readings. A shift by the previous period removes all earlier forcing from the one-step recursion. We compute what this shift costs, since counting only rationally independent directions would miss most of the loss.
+
+By Lemma~\ref{lem:period}, the $c_{r,D}$ for $D\ge1$ are periodic with period $L_r$ and vanish for $1\le D<r$. Extend them periodically to all integers. Put $b=3^{r-2}$, so $L_{r-1}=2b$ and $L_r=6b$. From $C_r^*=R_z C_{r-1}^*$ we obtain
+\[
+ c_{r,D}(y)-c_{r,D-1}(2y)=
+    \ind_{2y\equiv1\ (3)}c_{r-1,D-1}((2y-1)/3)
+\]
+first for $D\ge2$ and then by periodicity. Subtracting the formula $2b$ steps earlier shows that a single function $g$ on the units satisfies
+\[
+                   g(2^D y)=c_{r,D}(y)-c_{r,D-2b}(y).
+\]
+
+\begin{theorem}\label{thm:g}
+The matrix $\bigl(g(2^{i+D})\bigr)_{0\le i,D<6b}$ has Smith valuations at three
+\[
+              0^{[r-1]},\quad 1^{[4b-r+1]},\quad \infty^{[2b]} .
+\]
+\end{theorem}
+\begin{proof}
+Write $m_k(D)=[z^D]M_k(1,z)$ and use only sufficiently large $D$ for differences of these sequences. We claim
+$P_k(D)=m_k(D)-m_k(D-L_k)$ is a polynomial of degree $k-1$ with leading binomial coefficient one. For $k=1$ it is one. For $k\ge2$, using $\nabla f(D)=f(D)-f(D-1)$,
+\[
+ 3\nabla m_k(D)=m_{k-1}(D-1)+c_{k,D}(1),\qquad
+ 3\nabla P_k(D)=\sum_{i=0}^2 P_{k-1}(D-1-iL_{k-1}).
+\]
+This proves the claim by summation. The coefficients in the binomial basis are integral by taking differences at a sufficiently large integer and translating back.
+
+With $u_D=g(2^D)$ we have
+\begin{equation}\label{eq:useq}
+ u_D=3\big(N_{r,D}(1)-N_{r,D-2b}(1)\big)-P_{r-1}(D-1)
+\end{equation}
+for large $D$. Thus $\nabla^{r-1}u=0$ modulo three, while $\nabla^{r-2}u$ is a nonzero constant modulo three. Periodicity extends the statements to every $D$.
+
+
+\newpage
+Let $G(X)=\sum_{D<6b,\ D\ge0}u_D X^D$. The sum across three translates separated by $2b$ is zero by definition of $g$. Thus $G=(X^{2b}-1)H$ for an integer polynomial $H$. In characteristic three
+\[
+ X^{6b}-1=(X-1)^{3b}(X+1)^{3b}.
+\]
+Cyclic difference corresponds to multiplication by $1-X$. The exact order of annihilation gives multiplicity $3b-r+1$ at $1$ in $G$ modulo three and at least $3b$ at $-1$. Hence $H$ has order $2b-r+1$ at $1$ modulo three.
+
+Take a primitive $3b$th root $\zeta$ in an algebraic closure of $\QQ_3$. Its cyclotomic polynomial after translating by one is Eisenstein at three, of degree $2b$, so $\val(\zeta-1)=1/(2b)$. As $0\le2b-r+1<2b$, expansion at $1$ gives
+\[
+                     \val H(\zeta)=1-(r-1)/(2b).
+\]
+All terms of lower degree have coefficients divisible by three and the higher terms have strictly larger valuation.
+
+\heading{The sign at the other root.}
+By the pole calculation on page~\pageref{sec:minus}, $H_r(1,z)$ has exact pole order $3b$ at $-1$ over $\F$. Indeed in the moment basis only $U_{-,3b-1}$ reaches this order. Its coefficient in the point mass at $1$ is nonzero, since the top binomial coefficient of the indicator of $j=0\bmod 3b$ is $(-1)^{3b-1}$ by differences, and the even parity selector has nonzero minus component.
+
+Set $\gamma_D=(\nabla^{r-1}u)_D/3$ over the integers. By \eqref{eq:useq}, after changing finitely many coefficients its generating series is
+\[
+                (1-z)^{r-1}(1-z^{2b})H_r(1,z).
+\]
+The pole order modulo three at $-1$ is therefore $2b$. The period polynomial $\Gamma(X)=\sum_{D=0}^{6b-1}\gamma_D X^D$ has order $b$ there. It too is divisible by $X^{2b}-1$ over the integers, so its quotient is a unit at $-\zeta$. Evaluating the cyclic difference identity at $-\zeta$ gives
+\[
+    3\frac{\Gamma(-\zeta)}{(-\zeta)^{2b}-1}
+           =(1+\zeta)^{r-1}H(-\zeta),\qquad \val H(-\zeta)=1.
+\]
+The two valuation computations pertain to the quotient $H$. The removed factor has its own positive valuation at both roots.
+
+\newpage
+\heading{From valuations to integral matrices.}
+Up to a permutation the cyclic matrix is multiplication by $G$ on $\ZZ_3[X]/(X^{6b}-1)$. Factor it as the surjection onto
+\[
+         \mathcal B=\ZZ_3[X]/(1+X^{2b}+X^{4b}),
+\]
+multiplication by $H$ there, and the injection by $X^{2b}-1$ back into the cyclic module. The last map has free cokernel $\ZZ_3[X]/(X^{2b}-1)$. The two factors of the defining polynomial of $\mathcal B$, of primitive orders $3b$ and $6b$, reduce to powers of $X-1$ and $X+1$ and are coprime over $\ZZ_3$. Thus $\mathcal B$ is a product of two copies of $\ZZ_3[\zeta]$. Each is a discrete valuation ring of ramification degree $2b$ by the same Eisenstein calculation.
+
+In the two rings multiplication by $H$ has cokernel of lengths $2b-r+1$ and $2b$, both killed by three. The residue field is $\F$, so their dimensions over $\F$ sum to $4b-r+1$. The middle map has full rational rank $4b$, proving the stated list.
+\end{proof}
+
+\heading{Comparing the directions.}
+The calculations on page~\pageref{sec:local} give the following inputs to the simultaneous comparison. In the last column the loss is differentiated at scale zero, in natural logarithms.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Reading & Unit factors & Valuation one & First-order loss\\
+\midrule
+Chronological counts & $6b$ & $0$ & $0$\\
+Last ternary difference & $2b$ & $2b$ & $(\ln3)/2$\\
+Translated difference & $r-1$ & $4b-r+1$ & $(1-\frac{r-1}{4b})\ln3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example the last two matrices have the same rank in characteristic zero. Reduction keeps half the directions of the first difference, and only $r-1$ of the translated ones. Applying either operation to try to lower the cost on the main clock requires checking which part of the periodic signal survives the operation. In particular, replacing $\digits_h$ by a difference matrix in \eqref{eq:dual} would lose the freedom to specify arbitrary final residues.
+
+\status{This is a calculation of the full local price at one prime. The weighted minors give the capacity on independent labels under the specified hypotheses. Neither comparison gives an upper bound on the rank of \eqref{eq:main}.}
+
+\newpage
+\section{The weighted probe at the prime three}\label{sec:valued}
+Here the \emph{same} unrestricted sum used at the real place has a second estimate. Each inverse step puts a new ternary digit into the input. The geometric sum in \eqref{eq:R} has a denominator divisible by a growing power of three. A first moment on the previous ring accounts for the cancellation of that denominator.
+
+Take $z=1/4$, and write $R_z$ as in \eqref{eq:R}. On functions of a finite residue ring the sums below mean the rational values of geometric progressions, originally summed over the reals. No convergence of those sums in the $3$-adic metric is presumed.
+
+\begin{lemma}[An invariant lattice]\label{lem:lattice}
+Let $f$ on $\ZZ/3^k\ZZ$, $k\ge1$, take values in $\ZZ_{(3)}$. Suppose
+\begin{equation}\label{eq:lattice}
+ \sum_{x\equiv a\ (3^{k-1})} f(x)=0\quad\text{for every }a,\qquad
+                       \sum_{x\bmod 3^k}x f(x)\equiv0\pmod{3^k}.
+\end{equation}
+Then $G=R_z f$ takes values in $\ZZ_{(3)}$ on $\ZZ/3^{k+1}\ZZ$ and satisfies \eqref{eq:lattice} with $k+1$ in place of $k$.
+\end{lemma}
+\begin{proof}
+On nonunits $G$ vanishes. For a unit $y$ put $L=L_k$ and sum over $1\le d\le L$ such that $2^dy\equiv1\pmod3$. Set
+\[
+ u_{d,i}=(2^{d+iL}y-1)/3,\quad B_i=\sum_d z^d f(u_{d,i}),\quad w=z^L.
+\]
+By \eqref{eq:four}, $u_{d,i}\equiv u_{d,0}+i3^{k-1}\pmod{3^k}$. As $d$ varies the classes $u_{d,0}$ run once through the ring modulo $3^{k-1}$. Thus $B_0+B_1+B_2=0$ and
+\[
+ G(y)=\frac{B_0+wB_1+w^2B_2}{1-w^3}
+                  =\frac{B_0-wB_2}{1+w+w^2}.
+\]
+Since $w\equiv1\pmod3$, the remaining denominator has valuation exactly one.
+
+For $f_i=f(a+i3^{k-1})$ the relation $f_0+f_1+f_2=0$ implies that $f_0-f_2$ modulo three is unchanged by cyclic permutation. It equals $-(f_1+2f_2)$ modulo three. Consequently, using $z\equiv1\pmod3$,
+\[
+ B_0-wB_2\equiv-\sum_a(f_1+2f_2)
+    =-\frac{1}{3^{k-1}}\sum_{x\bmod 3^k} x f(x)\equiv0\pmod3
+\]
+with representatives $0\le a<3^{k-1}$. This proves integrality at three.
+
+\newpage
+Varying $y$ over its three lifts maps each eligible gap to the three parent lifts. Therefore the lift sums of $G$ are zero. For the other condition use
+\[
+ G(y)-zG(2y)=z\ind_{2y\equiv1\ (3)} f((2y-1)/3).
+\]
+Multiply by $y$ and sum over the new ring. In the second term change variables by doubling and on the right use $y=(3x+1)/2$ modulo $3^{k+1}$. Since $\sum f=0$,
+\[
+ (1-z/2)\sum_y yG(y)\equiv(3z/2)\sum_x x f(x)
+                                      \equiv0\pmod{3^{k+1}}.
+\]
+The factor $1-z/2$ is a unit at three.
+\end{proof}
+
+\subsection{Two ternary digits per step}
+For a unit $y$ and any class $t$ put
+\[
+ \eta_r=9^rH_r(y,z),\qquad
+ F_{r,h,t}=9^r(R_z^r\ind_{\,\cdot\,\equiv t\ (3^h)})(y),
+                \qquad z=1/4 .
+\]
+These use the same operator and endpoint condition as in Theorem~\ref{thm:W}. The normalization is $9^r$ in place of $\theta^{2r}$.
+
+\begin{theorem}\label{thm:localprobe}
+There is a $3$-adic limit $\eta_\infty(y)$ with $\eta_\infty(y)\equiv6\pmod9$ such that for every $r\ge1$, $h\ge0$ and $t$,
+\[
+     3^h F_{r,h,t}\equiv\eta_r\equiv\eta_\infty(y)\pmod{3^{2r}},
+             \qquad \val(F_{r,h,t})=1-h .
+\]
+\end{theorem}
+\begin{proof}
+Write $\delta_j$ for the indicator of the class of $t$ modulo $3^j$ and let $\psi_j=3\delta_j-\delta_{j-1}$. Each $\psi_j$ satisfies \eqref{eq:lattice}. On the selected group of lifts its values are $2,-1,-1$ in some order, all equal modulo three, and elsewhere zero. Since
+\[
+                 3^h\delta_h-1=\sum_{j=1}^h 3^{j-1}\psi_j ,
+\]
+iterating Lemma~\ref{lem:lattice} and multiplying by $9^r$ proves the first congruence.
+
+The function $9R_z1-1$ on the three classes has values $-1,-2/5,7/5$ in order. These sum to zero and are equal modulo three, so this function also satisfies \eqref{eq:lattice}. Thus $\eta_{r+1}-\eta_r=9^r(R_z^r(9R_z1-1))(y)$ has valuation at least $2r$. This proves convergence with the claimed precision. At units $\eta_1$ is $3/5$ or $12/5$, giving the residue and exact valuation.
+\end{proof}
+
+\newpage
+\section{A simultaneous estimate on the actual clock matrix}\label{sec:det}
+Use $h$ as in Theorem~\ref{thm:W} and set $G_r=3^{h-1}F_{r,h,y}$. For $1\le c\le K$ consider the rational matrix
+\[
+ A_c=(G_{a+b+c})_{0\le a,b<K},\qquad
+                    B_c=(K-1)(2K+2c-5).
+\]
+Its entries are units at three. The determinant has a different behavior.
+
+\begin{proposition}\label{prop:det}
+We have $\val(\det A_c)\ge B_c$. On a genuine lap of least odd period $K$ at its minimum $y$ the matrix is nonsingular. The positive denominator $d_c$ of its determinant in lowest terms then satisfies
+\[
+        d_c>3^{B_c-K(h-1)}\mu^{2(K-1+c)}(3/5)^K .
+\]
+\end{proposition}
+\begin{proof}
+Write $G_r=g+e_r$ with $g=\eta_\infty(y)/3$ a $3$-adic unit. Theorem~\ref{thm:localprobe} gives $\val(e_r)\ge2r-1$. Multilinearity uses at most one constant column in a nonzero term. In any minor selecting $K-1$ error entries in distinct rows and columns their valuations sum to at least
+\[
+               4\sum_{a=0}^{K-2}a+(K-1)(2c-1)=B_c.
+\]
+This proves the estimate even when the determinant is zero.
+
+At the real place, $G_r=3^{h-1}\mu^{-2r/K} W_r$. These factors separate across rows and columns. By Theorem~\ref{thm:W} all singular values of the $W$ slice lie strictly between $1/3$ and $5/3$. Hence
+\[
+       0<|\det A_c|<
+         3^{K(h-1)}\mu^{-2(K-1+c)}(5/3)^K .
+\]
+Its nonzero numerator has absolute value at least $3^{B_c}$. Combine the inequalities.
+\end{proof}
+
+\heading{Size of the restriction.}
+At $c=K$ the lower bound is at least $3^{3K^2-O(K\log K)}$ uniformly on candidate cycles. In fact $\mu-1\ge3^{-K}$ and $\mu\le1+K/(3y)$ give $y\le K3^{K-1}$, hence $h\le K+O(\log K)$. No estimate for a linear form in logarithms is needed.
+
+The geometric progressions entering $A_c$ admit very large denominators away from three. The proposition supplies a lower bound on what must remain after cancellation. It gives no small upper bound on that denominator.
+
+\newpage
+\section{What a truncation would have to preserve}
+Every finite sum $\sum_D a_D9^r4^{-D}$ with $a_D\in\ZZ_{(3)}$ has valuation at least $2r$. Its difference from $F_{r,h,t}$ has valuation exactly $1-h$. Even to make that difference have strictly higher valuation, some coefficient must have
+\[
+                         \val(a_D)\le-(2r+h-1).
+\]
+In particular a finite list of physical terms with the selection \eqref{eq:dual} cannot match the leading digit of the summed geometric progressions.
+
+\subsection{How little it takes to imitate the two estimates}
+Once a common scalar is allowed, the two-digit rate alone admits a simple synthetic example. On $1\le r\le3K-2$ set
+\[
+ Z_r=\begin{cases}
+  3^{h-1}9^r 4^{-Sr/K}, & K\mid r,\\
+  0,& K\nmid r .
+ \end{cases}
+\]
+This is just the prescribed pulse. Let $g=\eta_\infty(y)/3$. For arbitrarily large $T$ choose an integer $0\le m<3^{6K}$ representing $2^Tg$ modulo $3^{6K}$. Then $b=m/2^T$ is arbitrarily small over the reals and $Z_r+b\equiv g\bmod 3^{2r-1}$. After scaling back to the $W$ normalization, the resulting slices approach the exact permutation matrices. For $c=K$ the unperturbed determinant already has denominator $4^{S(2K-1)}$ because the sum of the clocks $r$ in its one nonzero term is $K(2K-1)$. Neither the precision nor the real conditioning alone can preclude that behavior. The actual transfer fixes the scalar and \emph{all} the remaining digits together.
+
+\subsection{Logical strength of the proposed estimates}
+If there is no extra cycle, $y\ge5$ in the tests on page~\pageref{sec:open} never returns, so the tensors in C and A vanish. For W take $c=1$. Over $1\le r\le2K-1$ each $x=y+Pm$ contributes at most once, always with $m\ge1$. The candidate bound $\mu^2\le1+2K/(3y)$ gives each weight at most $(\mu^2 y/(Pm))^2\le1/(9m^2)$. Thus the slice has norm below $2/9$. In this sense the three cycle criteria recover the full difficulty of cycle exclusion. D separately concerns unbounded orbits.
+
+\sources{The \code{inverse_clocks}{finite checks} compare the clock matrices, the translated differences, the diagonal statistic and both ternary digits per step of the weighted probe. The spectral inputs are linked where used. No proof of either open Collatz step is claimed.}
+\end{document}
