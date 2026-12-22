@@ -9,7 +9,8 @@ if __name__ == "__main__":
                  "atgd_substitution_tensor", "atgd_return_incidence",
                  "paper_cases", "signed_transfer", "expanded_transfer",
                  "seven_transfer", "return_paths", "extremal_words",
-                 "ordered_cuts", "growing_repetitions", "panel_multipliers"):
+                 "ordered_cuts", "growing_repetitions", "panel_multipliers",
+                 "inverse_histories", "paired_bases"):
         print(f"Running {name}", flush=True)
         subprocess.run([sys.executable, "-E", "-B", f"checks/{name}.py"],
                        cwd=root, check=True)

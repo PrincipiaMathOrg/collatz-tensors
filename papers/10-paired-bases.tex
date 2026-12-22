@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\newcommand{\lgx}{\log_2}
+\newcommand{\hs}{\operatorname{ht}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sect}{\mathcal S}
+\newcommand{\St}{\textup{(ST)}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cost}{\mathcal C}
+\begin{document}
+\paper{10}{Paired bases}{How many bits can a correction buy?}
+\abstracttext{Move the shortcut Collatz states up by one. Every odd step is now homogeneous. Every even step adds a positive term. A return of length $N$ requires at least $N$ bits of divisibility in their sum with the initial term. We construct a tensor that measures this requirement at two, three and infinity. A bound of $5/2$ bits per correction up to sublinear error would settle both cycles and escape. We obtain a fixed-dimensional estimate from the Subspace Theorem and explain precisely where it stops.}
+
+\section{The heuristic first}
+
+Use $\T(2a)=a$, $\T(2a+1)=3a+2$. Write $X_t=\T^t X_0$ and $D_t=X_t+1$. If $e_t$ is the parity of $X_t$, then
+\[
+                   2D_{t+1}=3^{e_t}D_t+(1-e_t).
+\]
+Imagine trying to make a long list of divisions by two come out exactly. With no corrections at all one must supply all the factors of two in $D_0$. With a correction one can arrange a carry, perhaps spanning several bits. How many such bits can be gained repeatedly from a small initial integer?
+
+One heuristic answer comes from counting the possible locations of the corrections. There are at most $2^{0.971N}$ ways to place at most $2N/5$ of them in $N$ slots. Each placement requires a particular starting residue modulo $2^N$. If these residues were spread evenly enough, they should all miss a prescribed short interval of positive integers. The counting model itself is exact for uniformly sampled residues. Its prediction at small starts is unproved.
+
+\heading{The payoff.}
+A trajectory that stays above its initial value $X_0\ge33$ has fewer than $3N/8$ corrections in every prefix of length $N$. Even a cost of $5/2$ bits for each would pay less than $15N/16$. An extra cycle can be read from its minimum for arbitrarily many turns, so this would exclude every possible extra period. A trajectory escaping to infinity would face the very same test.
+
+\status{Pages 2--5 give the elementary reduction. Pages 6--9 treat fixed dimension using an explicit external theorem. The needed bound with a growing number of corrections is open.}
+
+\newpage
+\section{A positive sum with a prescribed word}
+
+Take a binary word $w$ of length $N\ge1$, indexed from zero. Let $J_t$ count its ones before time $t$, let $K=J_N$, and let $d=N-K$. Write $t_0<\cdots<t_{d-1}$ for its zero positions. Let $D\ge2$ be an integer. Set
+\[
+       R_w=\sum_{i=0}^{d-1} 2^{t_i}3^{K-t_i+i},
+               \qquad \Lambda(D,w)=3^K D+R_w .
+\]
+Indeed $J_{t_i}=t_i-i$. If $w$ is the parity word from $X_0=D-1$, iterating the recurrence gives
+\begin{equation}
+                      \Lambda(D,w)=2^N D_N .                 \label{eq:num}
+\end{equation}
+We allow an arbitrary prescribed word in the definition of $\Lambda$.
+
+\begin{lemma}\label{lem:match}
+The first $m\le N$ bits of $w$ agree with the actual path from $D-1$ if and only if $2^m\mid\Lambda(D,w)$.
+\end{lemma}
+\begin{proof}
+Modulo $2^m$ the value of $\Lambda$ agrees with the numerator for the first $m$ steps times a power of three, hence an odd factor. At each step the prescribed numerator $3^{e_t}D_t+1-e_t$ is even exactly for the correct bit. Divide by two and proceed by induction, noting that the later corrections carry at least the corresponding power of two.
+\end{proof}
+
+\heading{The exact part of the heuristic.}
+For each placement, $3^K$ is odd, so \eqref{eq:num} requires exactly one class of $D$ modulo $2^N$. Different placements give different classes by the lemma. For $d\le2N/5$ the number of classes is at most
+\[
+            \sum_{j\le2N/5}\binom Nj
+               \le (5/3)^N(3/2)^{2N/5}<2^{0.971N}.
+\]
+The first inequality uses $(2/3)^j\ge(2/3)^{2N/5}$. The last can be checked by raising to the thousandth power.
+
+A uniformly random translate modulo $2^N$ of any interval of size $2^{o(N)}$ hits at least one of these classes with probability at most $2^{-0.029N+o(N)}$, by a union bound. The required interval begins at $2$ every time. It is perfectly possible for a rare set of classes to hit such a fixed interval for every $N$.
+
+\newpage
+\section{Three slices of the observation tensor}
+
+For an actual word put
+\[
+        W_0=D,\quad W_{i+1}=W_i+2^{t_i}3^{-J_{t_i}}
+                      \quad(0\le i<d).
+\]
+These observations are strictly positive. At each time $t$ the normalized value $2^t3^{-J_t}D_t$ stays constant through a one and jumps at a zero. Hence $W_i=2^{t_i}3^{-J_{t_i}}D_{t_i}$ for $i<d$, and $W_d=2^N3^{-K}D_N$.
+
+Use $\lgx$ for logarithms and $|u|_p=p^{-v_p u}$ for prime $p$. For a nonzero integer $z$ set $c_p(z)=\lgx(|z|/p^{v_p z})$. Define the matrix $\Delta$ by
+\[
+          \Delta W=(W_0,W_1-W_0,\ldots,W_d-W_{d-1})^{\mathsf T}.
+\]
+The tensor of three bases has slices $F_2=I$, $F_3=F_\infty=\Delta$. Both matrices are unimodular. The measurement is the product
+\[
+        \mathcal P(W)=\prod_{v\in\{\infty,2,3\}}
+                                \prod_{i=0}^d |(F_vW)_i|_v .
+\]
+
+\begin{proposition}\label{pr:exact}
+For every actual positive path,
+\[
+              \lgx\mathcal P(W)=c_3(D)-N-v_2 D_N .
+\]
+\end{proposition}
+\begin{proof}
+Immediately before a zero the shifted state is odd. Thus $v_2 W_i=t_i$ for $i<d$ and $v_2 W_d=N+v_2 D_N$. At infinity and three the initial coordinate contributes $c_3(D)$ to the logarithm. For each difference the two factors of three cancel, leaving $t_i$. These $d$ contributions cancel the first $d$ charges at two.
+\end{proof}
+
+\heading{Two ways to read a path.}
+The small product comes from the difference between observing states and observing increments at the same dates. Its logarithm records every bit of divisibility, even along a path with many repeated states. It does not yet bound how small the product can be as the number of coordinates grows.
+
+\newpage
+\section{One sufficient inequality for both open steps}
+
+In the next statements a bound with $o(N)$ means that along every sequence in its domain with $N\to\infty$ the upper limit of the excess divided by $N$ is at most zero. Use the product on page 3.
+
+\target{P}{A lower bound along positive paths}
+For every sequence of actual positive paths of length $N\to\infty$ with $\lgx D=o(N)$, prove
+\[
+                   -\lgx\mathcal P(W)\le\frac52\,d+o(N).
+\]
+There is no constraint on the patterns of bits or on where a path ends. For a cycle-only target it suffices to prove this under the additional assumption $D_N=D$. For a boundedness target alone it suffices to restrict to paths with all states distinct.
+
+\begin{theorem}\label{th:main}
+The closed-path restriction of P excludes all extra cycles. The distinct-path restriction excludes escape. In particular P implies the Collatz conjecture.
+\end{theorem}
+\begin{proof}
+Every starting integer from 1 through 32 reaches 1 by direct iteration. An extra cycle would have a minimum $X_0\ge33$. An unbounded positive path has no repeated state and can be started anew at its least state, also at least 33. In either case $X_t\ge X_0$ for every $t$. For cycles use arbitrarily many whole periods. In the other case use prefixes of arbitrary length.
+
+At an odd step the exact multiplier is $(3+1/X_t)/2$. At an even step it is $1/2$. Hence
+\[
+        1\le X_N/X_0\le(100/33)^K2^{-N},
+                   \qquad (100/33)^5<2^8 .
+\]
+Thus $8K>5N$ and $d<3N/8$. The initial $D$ is fixed. Proposition~\ref{pr:exact} and the relevant restriction of P would imply
+\[
+         N-O(1)\le-\lgx\mathcal P(W)
+                         \le (15/16)N+o(N),
+\]
+a contradiction. Every bounded orbit eventually repeats. Returning to the usual Collatz map inserts the even step after each odd departure, so the shortcut loop $1,2$ gives the usual loop $1,4,2$.
+\end{proof}
+
+Any fixed coefficient below $8/3$ works here. A single repeated period is sufficient to test P at every individual cycle. No assertion only about a sequence of \emph{different} primitive cycles would suffice in its place.
+
+\newpage
+\section{What the free sum would really prove}
+
+One can drop the matching condition from the problem of divisibility. Let $D\ge2$ be any integer and $w$ any prescribed word, and use $\Lambda$ on page 2.
+
+\begin{proposition}
+For arbitrary prescribed words, P is equivalent to the estimate along all sequences with $\lgx D=o(N)$ given by
+\[
+                  v_2\Lambda(D,w)\le\frac52\,d+o(N).
+\]
+It is also equivalent to the same asymptotic bound on the length of the initial match, namely $\min(N,v_2\Lambda(D,w))$.
+\end{proposition}
+\begin{proof}
+The free bound implies the bound on initial matches. Suppose that bound holds and take an actual path. Append $v_2D_N$ ones, which is possible since the next bit is one as long as the shifted state is even. Each such step removes exactly one factor of two. The new length is
+\[
+                     N'=N+v_2D_N=O(N)
+\]
+because $D_N\le2^ND$. The zero count is unchanged. Apply the bound at length $N'$ and use Proposition~\ref{pr:exact}.
+
+Conversely, suppose the free bound fails by $\epsilon N$ for some fixed $\epsilon>0$. Put $m=v_2\Lambda(D,w)$, so $m\ge\epsilon N$. We have $m=O(N)$ from the formula for this positive integer on page 2. If $m\le N$, the initial $m$ steps are actual and their zero count is at most $d$. If $m>N$, the entire word is actual, and we can append $m-N$ ones as above. In either case P at length $m$ gives
+\[
+              m\le c_3(D)+\frac52\,d+o(m)
+                        \le\frac52\,d+o(N),
+\]
+a contradiction.
+\end{proof}
+
+\heading{Quantifiers matter.}
+If one fixes $D$ separately and discards all uniformity, the estimate is equivalent to Collatz. The implication on page 4 uses only fixed starts. In the converse direction a path eventually in $1,2$ has $d=N/2+O_D(1)$ and bounded $v_2D_N$. P asks for more by allowing $D$ to vary with $N$. Rephrasing the fixed-start case as a valuation estimate would give no extra control by itself.
+
+\newpage
+\section{Three bases of a single vector space}
+
+Let $\gamma=\lgx 3$. Normalize $|x|_p=p^{-v_p x}$ for primes $p$, with $v_p(0)=+\infty$. All logarithms below are to base two. For a reduced rational $a/b$ put $\hs(a/b)=\lgx\max(|a|,|b|)$. The set of places used here is $\sect=\{\infty,2,3\}$. For each $v\in\sect$ take an invertible rational $r$ by $r$ matrix $F_v$. The auxiliary tensor and its measurement are
+\[
+     \mathcal F=(F_{vij})_{v\in\sect,\,1\le i,j\le r},
+       \qquad \mathcal P_{\mathcal F}(x)
+            =\prod_{v\in\sect}\prod_{i=1}^r |(F_v x)_i|_v .
+\]
+Each slice specifies a basis of linear forms. From here through page 9 the tensor is fixed on a subsequence. Its argument $x$ varies. The different slices allow a late observation, a first difference and an early observation to contribute to a single product.
+
+\heading{External hypothesis \St.}
+For fixed $r\ge2$, these three fixed rational bases and any $\delta>0$, the nonzero integer vectors $x$ with
+\[
+                  \mathcal P_{\mathcal F}(x)\le\|x\|_\infty^{-\delta}
+\]
+belong to a finite union of proper rational subspaces. This is the rational case of \href{https://arxiv.org/pdf/0907.2098\#page=4}{Schlickewei's Subspace Theorem, as stated by Bilu, Theorem 2.3}.
+
+\begin{lemma}\label{lem:st}
+Assume \St. Suppose $x=x(N)\in\QQ^r$ has entries of height $O(N)$ and admits a common positive denominator whose factor coprime to six has logarithm $o(N)$. Suppose no nonzero fixed rational linear form vanishes at $x$ infinitely often. For fixed $\mathcal F$,
+\[
+                      \lgx\mathcal P_{\mathcal F}(x)\ge-o(N).
+\]
+\end{lemma}
+\begin{proof}
+Use the least common denominator, which has logarithm $O(N)$ for fixed $r$. Scaling by its factors at two and three leaves the product unchanged. The rest costs $o(N)$ in the logarithm. A deficit $\epsilon N$ on a subsequence for fixed $\epsilon>0$ would thus give the hypothesis of \St\ with some fixed $\delta>0$. One proper rational subspace would contain infinitely many vectors, a contradiction. In dimension one use the product formula for a nonzero integer, allowing the fixed factors in the three forms.
+\end{proof}
+
+The estimates here use the usual form of the theorem in fixed dimension. There is no assertion about the exceptional subspaces being effective or uniform in that dimension.
+
+
+\newpage
+\subsection{Which observations survive linear dependence?}
+
+Suppose $W_1,\ldots,W_d$ are nonzero rational observations, varying with $N\to\infty$, with $d$ fixed. To disprove any of the estimates below one would have a sequence violating it by a fixed positive multiple of $N$. Pass to a subsequence on which every rational linear relation among the $W_i$ either holds eventually or fails eventually. To do so, enumerate the countably many relations, take nested infinite subsequences and then take a diagonal subsequence.
+
+Work over $\QQ$ with sequences identified up to eventual equality. A basis from the observations now satisfies the independence assumption of Lemma~\ref{lem:st}. Indeed any relation holding infinitely often would hold eventually. A single sample consists of rational numbers. Its rational rank need not reflect the dimension of this space of sequences.
+
+Let $l_1<\cdots<l_r$ be the indices kept by scanning from left to right and retaining each observation outside the previous span. Write $r_1<\cdots<r_r$ for the indices kept by the reverse scan, listed in increasing order. For every $i$,
+\[
+            \#\{j:l_j\le i\}>\#\{j:r_j<i\}.
+\]
+The prefix through $i$ and the suffix from $i$ span the whole space together. Both contain $W_i\ne0$. Hence their dimensions sum to at least $r+1$, which is the displayed inequality.
+
+\begin{lemma}[Coverage]\label{lem:cover}
+If $[a_i,b_i]$ are ordered intervals with $a_i\le b_i\le a_{i+1}$, then
+\[
+               \sum_{j=1}^r (b_{r_j}-a_{l_j})
+                          \ \ge\ \sum_{i=1}^d(b_i-a_i).
+\]
+\end{lemma}
+\begin{proof}
+For each $i$ the count inequality gives some $j$ with $l_j\le i\le r_j$. Also $l_j\le r_j$ for every $j$, by applying that inequality at $i=r_j$. The intervals on the left cover every interval on the right.
+\end{proof}
+
+Take $x=(W_{l_1},\ldots,W_{l_r})^{\mathsf T}$. Either list of retained observations is a fixed rational basis in these coordinates. So is the list of differences $W_{l_j}-W_{l_j-1}$, with $W_0=0$, by triangularity. The preceding observation belongs to the span already retained on the left. Similarly $W_{r_j}-W_{r_j+1}$, with $W_{d+1}=0$, gives a basis using the reverse scan.
+
+\heading{Example.}
+For the list $(A,B,A+B,A)$ with independent $A,B$, the two lists of indices are $(1,2)$ and $(3,4)$. The three slices can be the two lists of observations and the differences $(A,B-A)$. A dependence can make the intervals paid for by the two retained coordinates overlap.
+
+
+\newpage
+\section{A two-sided cost for affine recurrences}
+
+Recall the cost on page 3 and extend it to zero by setting
+\[
+             c_p(z)=\lgx\big(|z|/p^{v_p z}\big),\qquad c_p(0)=0.
+\]
+These costs are nonnegative. The value at zero allows an exact homogeneous step to cost nothing.
+
+\begin{theorem}\label{th:aff}
+Assume \St. Let $0=t_0\le\cdots\le t_d$ and $0=k_0\le\cdots\le k_d$ be integers, with $t_d+k_d=O(N)$ and $d$ bounded. Take nonzero integers $D_0,\ldots,D_d$ of height $O(N)$. Define $E_i$ by
+\[
+ 2^{t_i-t_{i-1}}D_i=3^{k_i-k_{i-1}}D_{i-1}+E_i,\qquad 1\le i\le d .
+\]
+Then
+\begin{align}
+           t_d &\le c_3(D_0)+\sum_{i=1}^d c_3(E_i)+o(N),\label{eq:two}\\
+     \gamma k_d&\le c_2(D_d)+\sum_{i=1}^d c_2(E_i)+o(N). \label{eq:three}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Use the observations $W_i=2^{t_i}3^{-k_i}D_i$ indexed here from $0$ through $d$. Take a putative violating subsequence with $d$ fixed, perform the extraction of page 7 and use its bases. The observations have only powers of three in their denominators and heights $O(N)$.
+
+For \eqref{eq:two} choose the reverse list at two. Each entry there contributes at most $-t_{r_j}$ to the log product. At infinity and three take the left differences, starting with $W_0$. This first entry contributes $c_3(D_0)$ in total. A retained difference at $i>0$ satisfies
+\[
+       W_i-W_{i-1}=2^{t_{i-1}}3^{-k_i}E_i .
+\]
+Its two contributions sum to $t_{i-1}+c_3(E_i)$. The retained differences are nonzero eventually. Apply Lemma~\ref{lem:cover} to $[t_{i-1},t_i]$ with $t_{-1}=0$. It pays at least $t_d$ in the difference of the date sums. Lemma~\ref{lem:st} now gives \eqref{eq:two}.
+
+For \eqref{eq:three} take the left list at three and the reverse differences at infinity and two. A nonterminal difference contributes $c_2(E_{i+1})-\gamma k_{i+1}$, the terminal entry $c_2(D_d)-\gamma k_d$. The left entries cost at most $\gamma k_i$. Use $[k_i,k_{i+1}]$ with $k_{d+1}=k_d$ in the same coverage argument.
+\end{proof}
+
+
+\newpage
+\section{Allowing arbitrary positive decompositions}
+
+Fixed dimension can be useful even for a very long sum when another short description of the same integer is available. Put
+\[
+            b(z)=\lgx\big(z/(2^{v_2 z}3^{v_3 z})\big)
+                         \qquad(z>0\text{ integral}).
+\]
+
+\begin{theorem}\label{th:sums}
+Assume \St. Let $Z=\sum_{i=1}^m Z_i$ be any decomposition into a bounded number of positive integers, with $\lgx Z=O(N)$. Then
+\[
+                   v_2 Z\le\min_i v_2 Z_i+\sum_i b(Z_i)+o(N).
+\]
+\end{theorem}
+\begin{proof}
+Sort in nondecreasing order of $a_i=v_2Z_i$. If a term has $a_i>v_2 Z$, remove it. This keeps the valuation of the sum unchanged and cannot increase the sum of costs. Write $m$ for the remaining count, $a_{m+1}=v_2 Z$, and $W_i=Z_1+\cdots+Z_i$. Then $v_2 W_i\ge a_{i+1}$ for every $i$. By positivity every $W_i$ is nonzero.
+
+If there were a violating sequence, pass to fixed $m$ and use the two scans on page 7. At two choose the reverse observations $W_{r_j}$, and at infinity and three the left differences $Z_{l_j}$. Their product has logarithm at most
+\[
+             \sum_j\big(a_{l_j}+b(Z_{l_j})-a_{r_j+1}\big)
+                    \le\sum_i b(Z_i)-(v_2 Z-a_1),
+\]
+by Lemma~\ref{lem:cover} for $[a_i,a_{i+1}]$. The vector of left observations has height $O(N)$ in each coordinate. Lemma~\ref{lem:st} gives the result.
+\end{proof}
+
+\heading{An immediate test.}
+Apply the theorem to $3^K D$ and the $d$ terms of $R_w$. When $d$ is bounded and $\lgx D=o(N)$, the result is $v_2\Lambda=o(N)$ for arbitrary prescribed words. The minimum is at most $v_2D$ and only $D$ contributes a possible nonzero $b$. Every actual path has $v_2\Lambda\ge N$. This argument gives no fixed positive lower bound on $d/N$.
+
+\newpage
+\section{How compression could use fixed dimension}
+
+We can separate an arithmetic construction from its measurement. The following condition is tailored to the positive correction numerator $R_w$, with no prescribed grouping of its natural terms.
+
+\target{B}{Positive representations at selected lengths}
+For each $X_0\ge33$ whose path never drops below $X_0$, find a fixed $m$ and $\epsilon>0$ and arbitrarily large $N$ for which the actual prefix satisfies
+\[
+         R_w=Z_1+\cdots+Z_j,\qquad 1\le j\le m,\quad
+         Z_i\in\NN_{>0},\qquad
+         \sum_{i=1}^j b(Z_i)\le(1-\epsilon)N .
+\]
+The constants may depend on $X_0$. A version for cycles alone can restrict to periodic starts. For that version one may even require $N$ to be a whole number of turns.
+
+\begin{corollary}
+Assume \St. Then B implies full Collatz. Its periodic restriction excludes every extra cycle.
+\end{corollary}
+\begin{proof}
+Use the same minimum as on page 4. To the decomposition in B add the term $3^K D$ with $D=X_0+1$. The sum is $\Lambda$, of logarithmic size $O(N)$, and the extra cost $b(D)$ and minimum valuation are bounded. By Theorem~\ref{th:sums},
+\[
+                   N\le v_2\Lambda\le (1-\epsilon)N+o(N).
+\]
+\end{proof}
+
+\heading{A test for a candidate construction.}
+A long sum may be cheap in one coordinate if a common power of two or three can be extracted. For a segment of zeros from date $a$ through date $a+l-1$, with $k$ ones after it, the raw terms combine to
+\[
+                            2^a3^k(2^l-1).
+\]
+The new cost is $b(2^l-1)\le l$. This merges any number of consecutive zeros. It gives no bound on the number of separated segments. A bounded list of pieces must describe the whole numerator and leave a linear saving. An existence argument that required boundedly many runs on the unknown cycle would fail this test on many turns through the same cycle.
+
+The condition B is a search for an auxiliary representation. No such construction for general integral returns is supplied here. The next page tests what happens if it uses only positivity and the real growth of the states.
+
+\newpage
+\section{A rational return that defeats the naive argument}
+
+Let $S=65$, $K=41$, $s=S-K=24$, and
+\[
+      x=\frac{3^K-2^K}{2^S-3^K}
+        =\frac{36472994178147530851}{420491770248316829}>86.
+\]
+Use the parity of a rational with odd denominator given by its numerator in reduced form. The word $1^K0^s$ returns $x$ to itself. In fact
+\[
+        x+1=2^K(2^s-1)/(2^S-3^K)
+\]
+has valuation $K$ at two. The first $K$ steps are odd and end at $2^sx$. The following $s$ steps halve back to $x$. The first part increases, the second decreases, so $x$ is the minimum. With $S=8$, $K=5$ the same construction gives $211/13$.
+
+Repeat the longer word $h$ times. Then $N=65h$, $d=24h$ and the endpoint has the initial valuation at two. With the unscaled rational observations and $D=x+1$, the proof of Proposition~\ref{pr:exact} gives
+\[
+                      -\lgx\mathcal P(W)=65h+O(1).
+\]
+Thus the proposed $60h+o(h)$ would fail for positive rationals even with one fixed denominator. The gap persists on allowing the minimum to be large.
+
+\heading{Why the denominator matters.}
+Let $q=420491770248316829$. It is coprime to six. Clearing the denominator multiplies the product by $q^{d+1}$, once per coordinate at infinity and with no compensating factor at two or three. This is a linear cost in the logarithm when $d$ is proportional to $N$. It is negligible on the scale $N$ at fixed dimension.
+
+The same example checks B more directly. If $R_w$ for these repeated words had the requested description, then the sum of $3^{hK}qD$ and the bounded list of $q Z_i$ would be an integer divisible by $2^{65h}$. The cost of the extra factors $q$ is at most $m\lgx q=O(1)$, and the initial valuation is fixed. This contradicts Theorem~\ref{th:sums} under \St. Thus a rule for finding the pieces in B must use information that distinguishes integral starts from such rational returns.
+
+\newpage
+\section{Which costs could conceivably suffice?}
+
+\heading{The ordinary loop.}
+Starting at 1 gives $w=(10)^h$, $N=2h$, $d=h$ and $D_N=D=2$. The product in Proposition~\ref{pr:exact} has logarithm $-2h$. Hence no uniform coefficient below two can work for P, even if the sublinear error is allowed to depend on the initial integer. The coefficient $5/2$ lies strictly between this obstruction and the sufficient threshold $8/3$ on page 4.
+
+\heading{The sign of the states.}
+If the map is extended to all integers, $-5,-7,-10$ repeat with word $110$. All shifted states are nonzero. Reading $h$ turns gives $N=3h$, $d=h$, $D_N=D=-4$. The same calculation with real absolute values gives $\lgx\mathcal P=-3h$. Thus allowing negative starts would invalidate P even on integers. Positivity also protects the partial sums used on page 9.
+
+\heading{Where dependence occurs.}
+For any fixed return word of length $S$ and grade $k$, let $d_0=S-k$. Along its repetitions the observation at the same phase one turn later satisfies
+\[
+                        W_{i+d_0}=(2^S/3^k)W_i
+\]
+whenever both indices occur. This follows directly from the normalized states, including the first and last observations. Merely choosing more dates need not give linearly independent values. The two scans remove dependencies when the number of dates is bounded. Comparing a fixed number of dates to all the corrections on an unbounded list of turns requires a new argument.
+
+\heading{The remaining alternatives.}
+Prove P, or construct the positive pieces in B and use \St. Either can be split between closed paths and paths with distinct states. A proof for closed paths alone would resolve the entire cycle question. The placement count, the exact product and the fixed-dimensional estimates do not establish either obligation.
+
+\sources{The \code{paired_bases}{finite checks} verify the recurrence, tensor product, elementary constants and the three controls. The sole external input is the form of the Subspace Theorem linked on page 6. It is used in Lemma~\ref{lem:st} and the consequences that invoke it. See also \articlelink{09-inverse-histories}{Paper 09} for a complementary estimate on collections of paths. No Lean certification is claimed.}
+\newpage
+\section{The price of uniformity}
+
+There is an exact interpretation of P with starts allowed to vary. It helps decide how much one should try to prove.
+
+\begin{theorem}\label{th:strength}
+Replace $5/2$ in P by any fixed $c$ with $2\le c<8/3$. The unrestricted assertion is equivalent to the existence of an absolute $A$ such that every $X_0\ge1$ reaches 1 within $A\lgx(X_0+1)$ shortcut steps.
+\end{theorem}
+\begin{proof}
+It suffices to bound the first time in $[1,32]$, since reaching 1 takes at most 70 more steps. If that time were not bounded by a constant times $\lgx D$, we could find $N\to\infty$ and starts with $\lgx D=o(N)$ still above 32 at every date through $N$. This includes the case of a single start that never enters. The starting state need no longer be the minimum. The argument on page 4 now gives
+\[
+            33\le X_N\le X_0(100/33)^K 2^{-N},
+                \qquad K\ge (5/8)N-o(N).
+\]
+The product has negative logarithm at least $N-o(N)$ by page 3. P would bound it by $(3c/8)N+o(N)$, which is impossible.
+
+Conversely, the stated time bound puts every path under consideration on the ordinary loop by time $o(N)$. The remaining states give $d=N/2+o(N)$ and the final $v_2D_N$ is bounded. The exact product yields P even with $c=2$.
+\end{proof}
+
+\heading{Weaker goals.}
+The closed-path version of P is equivalent to the absence of extra cycles, since the ordinary loop satisfies it. The fixed-start version is equivalent to full Collatz by page 5. The role of the product is to give a concrete quantity on which to try an independent estimate.
+
+There is a similar logical issue for B. Under \St, its requested positive representation is impossible along arbitrarily long prefixes from \emph{any} fixed positive start, by the proof on page 10. The proposed construction would need to exploit the premise that the path stays above its start. If that premise never holds for $X_0\ge33$, B holds vacuously.
+
+\newpage
+\section{A positive sum with a signed control}
+
+For any integer $s$, let $d_m(s)$ count zeros in the first $m$ steps from the unshifted state $s-1$. This depends only on $s\bmod 2^m$, by the parity recursion, which also works on negative integers. For $m\ge1$ define
+\[
+           R_m(u)=\sum_{D=2}^{2^m}
+                       \frac{2^{-d_m(D+u)}}{D/3^{v_3D}} .
+\]
+Here $u$ is a translation of the inputs, and the denominator keeps its original label. The occurrence of $D/3^{v_3D}$ reflects $c_3(D)$ in the exact product.
+
+\begin{proposition}
+The complete average is
+\[
+         2^{-m}\sum_{u=0}^{2^m-1}R_m(u)
+           =(3/4)^m\sum_{D=2}^{2^m}\frac{3^{v_3D}}{D}
+           =O\big(m^2(3/4)^m\big).
+\]
+\end{proposition}
+\begin{proof}
+For fixed $D$ the translated first $m$ bits run through all binary words, each once. The average weight per bit is $(1+1/2)/2$. Grouping the outer sum by $v_3D$ leaves at most $m+1$ harmonic sums, each at most $1+m\ln2$.
+\end{proof}
+
+\target{R}{One specified translation}
+Prove $\limsup_{m\to\infty}R_m(0)^{1/m}\le 2^{-2/5}$.
+
+\begin{corollary}
+R implies P and hence full Collatz.
+\end{corollary}
+\begin{proof}
+Take any sequence from P. Append $v_2D_N$ ones as on page 5 and put $m=N+v_2D_N=O(N)$. Eventually $D\le2^m$. Its term in the sum at zero gives $c_3(D)+d\ge(2/5)m-o(m)$. Rearrange and use $c_3(D)=o(N)$ to obtain P.
+\end{proof}
+
+Since $4\cdot 3^5<4^5$, the fraction of translates with $R_m(u)>2^{-2m/5}$ tends to zero exponentially. But for $u=-6$ the term $D=2$ starts at $-5$. Its contribution on $3h$ steps is $2^{-h-1}$. Thus a fixed nearby shift already violates the desired rate. Any use of the average must distinguish $u=0$ from this example.
+
+\status{The complete average has a numerical margin. The estimate for the specified positive representatives is open. There is no implication from the margin alone.}
+\end{document}

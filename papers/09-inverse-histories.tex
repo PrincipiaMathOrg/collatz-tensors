@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\newcommand{\lgx}{\log_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\mass}{\mathcal R}
+\newcommand{\forw}{\mathcal F}
+\begin{document}
+\paper{09}{Inverse histories}{Two readings of the same trajectories}
+\abstracttext{An integer cycle forces a large mass of paths arriving at its minimum. It suffices to count arrivals with at least three odd departures per five steps on average. Read in either direction over complete residue classes, the corresponding average is the same exponentially small binomial tail. The unsolved step is to bound the mass on a short interval of positive integers. We give explicit sufficient inequalities for cycles and escape. The cycle argument applies to every possible least period.}
+
+\section{Why the argument might work}
+
+Imagine looking backward from a positive integer $y$. Every step has the even predecessor $2y$. A second predecessor, $(2y-1)/3$, is available only when $y\equiv2\bmod 3$. Going backward through an odd branch therefore spends a ternary digit. It also increases our weight by a factor of three relative to the even branch. These two effects cancel exactly on average.
+
+What would make one target unusual? On a cycle the reverse history can circle back to the same point as often as needed. Each trip reduces the weight, but the total weight is fixed by the value of that point. At a minimum $y$ it is exactly $4y+2$. Even if we ignore the first $y$ dates and discard low odd counts, a single history still supplies more than $2y$ at an extra cycle minimum.
+
+\heading{The heuristic.}
+Group possible minima in $[Y,2Y)$ for a power of two $Y$. If their deep inverse histories behaved even roughly like histories at uniform residues, the average mass in this interval would be small. An average at most two would rule out every extra cycle. One exceptional target could defeat that estimate, even if all the other targets behaved typically. This is the central difficulty.
+
+\heading{What is proved below.}
+The two complete averages are exact. The lower bound from a cycle is exact up to the displayed numerical slack. In particular, no assumption is made about few runs, repeated pieces, a return coding, a small height range or the distribution of the minimum. The comparison to actual positive targets is open.
+
+\status{Open obligation C on page 5 would exclude all nontrivial cycles. E on page 6 would exclude divergence. Together they suffice for full Collatz. The reductions use elementary arguments.}
+
+\newpage
+\section{One incidence tensor}
+
+Use $\T(2a)=a$ and $\T(2a+1)=3a+2$. Record one parity bit at each departure. For length $n$ let $\W_n$ consist of the binary words $w$ whose number $k=k(w)$ of ones satisfies $5k\ge3n$. Define a nonnegative array, indexed by $n,w,x,y$, by
+\[
+ I(n,w,x,y)=
+ \ind\{x,y\in\ZZ_{>0},\ w\in\W_n,\
+             \operatorname{word}_n(x)=w,\ \T^n x=y\}.
+\]
+For fixed $n$ and a finite range at either end, the nonzero part is finite. Its two measurements use
+\[
+        1\quad\text{at the starting end},\qquad
+        W(w)=3^{k(w)}2^{-n}\quad\text{at the arriving end}.
+\]
+
+For each binary word, including words outside $\W_n$, the prescribed branch formula is
+\[
+         2^n y=3^k x+B_w,\qquad
+         B_w=\sum_{0\le j<n:\,w_j=1}2^j3^{\#\{\text{ones after }j\}}.
+\]
+For a proposed start $x$ the unique congruence is
+\[
+                 x\equiv -3^{-k}B_w\pmod{2^n}.
+\]
+It enforces the entire word. The first bit is forced modulo two. Apply that branch, divide by two and continue. Thus over all positive starts there is one starting class.
+
+For a proposed endpoint $y$ the corresponding condition is
+\[
+                 2^n y\equiv B_w\pmod{3^k}.
+\]
+It gives an integral $x$, and the same forward argument enforces the bits. For a positive integer $y$ all the resulting states are positive. Indeed, from a nonpositive integer neither branch on its correct parity reaches a positive integer. For $k=0$ the modulus is one.
+
+\heading{Two exact averages.}
+With no lower barrier or distinctness test, put
+\begin{align*}
+   f_n(x)&=\sum_{w,y} I(n,w,x,y),\\
+   r_n(y)&=\sum_{w,x} W(w) I(n,w,x,y).
+\end{align*}
+These are periodic with periods dividing $2^n$ and $3^n$ respectively. The first is zero or one. The second includes every admissible inverse history, each with its own weight.
+
+\newpage
+\section{The price of high odd counts}
+
+\begin{proposition}\label{pr:means}
+For every $n\ge1$,
+\begin{equation}
+    \frac1{2^n}\sum_{x=1}^{2^n} f_n(x)
+       =\frac1{3^n}\sum_{y=1}^{3^n} r_n(y)
+       =p_n,\qquad
+       p_n=2^{-n}\sum_{5k\ge3n}\binom nk .                    \label{eq:means}
+\end{equation}
+In particular $p_n\le\rho^n$ with
+\[
+          \rho=\frac54(2/3)^{3/5}<1.
+\]
+\end{proposition}
+\begin{proof}
+Each retained word contributes $2^{-n}$ on the left. On the right it is valid for a fraction $3^{-k}$ of the endpoints and has weight $3^k2^{-n}$. For the last estimate bound the indicator of $k\ge3n/5$ by $(3/2)^{k-3n/5}$ and apply the binomial theorem. The strict sign follows from $5^5\cdot 8<4^5\cdot27$.
+\end{proof}
+
+At any fixed scale $Y$ and finite final depth $M\ge Y$, the average of $\sum_{n=Y}^M r_n$ over $1\le y\le3^M$ is at most $\rho^Y/(1-\rho)$. The same upper bound holds for the forward sum over $1\le x\le2^M$. We can delete paths and keep both upper bounds. Neither complete average controls the first short interval of interest by itself.
+
+\heading{An alternative way to see what is counted.}
+Fix $y$. Begin a reverse path there and put $W_0=1$. On taking the even predecessor multiply by $1/2$. On taking the odd predecessor multiply by $3/2$. At depth $n$ the resulting $W_n$ is exactly the weight of the forward word from that ancestor to $y$. The sum $r_n(y)$ keeps the nodes of this tree with at least $3n/5$ odd steps.
+
+In particular the average calculation does not require independent choices on a single inverse path. It counts a whole word by one residue class. This distinction matters when comparing different depths and when the target is kept fixed. One cyclic history contributes simultaneously at many depths.
+
+\newpage
+\section{Exact weight along a backward branch}
+
+Write a backward history as $x_0=y$, $\T x_i=x_{i-1}$ for $1\le i\le n$. Let $b_i=x_i\bmod2$, $k_i=\sum_{j=1}^i b_j$, $W_i=3^{k_i}/2^i$ and $W_0=1$. For any positive step,
+\[
+   2\T x+1=\frac{3^{x\bmod 2}}{2}(2x+1)+\frac12 .
+\]
+Multiply this identity at $x_i$ by $2W_{i-1}$. Summation gives
+\begin{equation}
+               \sum_{i=0}^{n-1}W_i
+                      =4y+2-2W_n(2x_n+1).                    \label{eq:sat}
+\end{equation}
+
+\begin{theorem}\label{th:sat}
+At a minimum $y$ of any positive cycle take the backward history that follows the cycle indefinitely. Then
+\[
+                 0<W_i\le1,\qquad \sum_{i=0}^{\infty} W_i=4y+2.
+\]
+For any positive integer $Y$,
+\begin{equation}
+             \sum_{\substack{i\ge Y\\5k_i\ge3i}} W_i
+                             >4y+2-Y-31 .                    \label{eq:deep}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For every suffix the ordinary slope gives $y\ge W_i x_i$, so $W_i\le1$ by minimality. Over one lap of length $S$ with $K$ odd steps the slope is $Q=3^K/2^S<1$. There is at least one odd departure and its additive correction is positive. Thus $W_{i+S}=QW_i$ and $x_i$ is bounded. Equation~\eqref{eq:sat} gives the infinite sum.
+
+Discarding the terms with $i<Y$ costs at most $Y$. At every deleted low-grade date we have
+\[
+             W_i<(3^{3/5}/2)^i<(30/31)^i\quad(i\ge1).
+\]
+Indeed $27\cdot31^5<32\cdot30^5$. Even summing the last bound over all $i\ge1$ costs only $30$. This proves \eqref{eq:deep}.
+\end{proof}
+
+The theorem uses the single history inside the cycle. Other branches of the inverse tree contribute nonnegative terms. No upper bound on a possible period or on any state of the cycle is used.
+
+\newpage
+\section{A universal cycle test}
+
+Let $Y=2^b$ for an integer $b\ge5$. Write $[Y,2Y)$ for the $Y$ integers in that interval. For $M\ge Y$ define
+\[
+ \mass(Y,M)=\frac1Y\sum_{y=Y}^{2Y-1}
+   \sum_{n=Y}^{M}\sum_{w,x}
+ W(w)\,I(n,w,x,y)\,
+         \ind\{\T^j x\ge y\text{ for }0\le j\le n\}.
+\]
+Thus the path may return to the target any number of times. Removing repetitions would remove the very contributions that the test needs.
+
+\target{C}{A bound on short intervals of positive targets}
+Prove that for all integers $b\ge5$ and $M\ge 2^b$,
+\[
+                          \mass(2^b,M)\le2 .
+\]
+
+\begin{theorem}\label{th:cycle}
+C implies that $1,2$ is the only positive cycle of the shortcut map.
+\end{theorem}
+\begin{proof}
+Suppose an extra cycle exists and let $y$ be its minimum. Direct iteration through 32 rules out $y\le32$. Take $Y\le y<2Y$ as above. On the cyclic history the sum in \eqref{eq:deep} is strictly greater than
+\[
+                    3Y-29>2Y
+\]
+since $Y\ge32$. Hence some finite partial sum is greater than $2Y$. Each retained date contributes its term at the one target $y$ in the defining sum for $\mass$. Every state in that history is at least $y$. This contradicts C.
+\end{proof}
+
+\heading{What the heuristic must justify.}
+The complete average on page 3 decays exponentially in $Y$. Obligation C allows a constant average on the chosen interval. The loss allowed in passing from the former upper bound to the latter grows exponentially. Nevertheless a single returning history can consume more than the entire allowed mass. The uniform residues on page 3 do not supply the comparison.
+
+A simpler, pointwise variant would also suffice. For each $y\ge33$, start the depth sum at $n=y$, use just this one target with the same lower barrier, and prove an upper bound $2y$ on every finite partial sum. Equation~\eqref{eq:deep} with $Y=y$ would contradict it. Neither upper bound has been proved.
+
+\newpage
+\section{The distinct forward paths}
+
+Put
+\[
+ \forw(Y,M)=\sum_{x=Y}^{2Y-1}\sum_{n=Y}^M\sum_{w,y}
+      I(n,w,x,y)\,
+      \ind\{\T^0x,\ldots,\T^n x\text{ distinct and all at least }x\}.
+\]
+At fixed $x,n$ at most one word contributes. For a positive path beginning at $x\ge33$ that stays at least $x$ through time $n$, multiplication of its step ratios gives
+\[
+  1\le\frac{\T^n x}{x}\le \frac{(3+1/33)^k}{2^n}.
+\]
+Since $(100/33)^5<2^8$, one has $8k>5n$. Thus the grade test in $I$ is automatic for such paths.
+
+\target{E}{A bound on distinct forward paths}
+For each fixed integer $b\ge5$, prove
+\[
+             \liminf_{M\to\infty}\frac{\forw(2^b,M)}M<1 .
+\]
+
+\begin{theorem}
+E implies that every positive trajectory is bounded. C and E together imply the full Collatz conjecture.
+\end{theorem}
+\begin{proof}
+An unbounded trajectory consists of distinct states, since a repeated state would give a bounded tail. Start again at its least state $x$, which is greater than $32$. In the interval with $Y\le x<2Y$ this single start contributes one term at every $n\ge Y$. The lower limit in E would be at least one.
+
+Conversely, if every trajectory is bounded, then every one repeats a state. There are only finitely many starts in a fixed interval, so the count in E is eventually constant. This identifies the logical strength of E.
+
+Under C, a bounded trajectory must enter the loop $1,2$ by Theorem~\ref{th:cycle}. Reinserting the even step after each shortcut odd branch gives the usual Collatz iteration, including its loop $1,4,2$.
+\end{proof}
+
+\heading{Different remaining difficulties.}
+The forward condition E is equivalent to boundedness. It is included to identify a sufficient companion to C on the same tensor. In the reverse direction the proof uses the weight and contributions at many dates on one cycle. C also bounds histories outside cycles, so the argument gives no converse for C.
+
+\newpage
+\section{A single interval of depths}\label{sec:window}
+
+There is a more local alternative to C. It uses two pieces of one history and measures only the weight of the first piece. It will be enough to test starting integers at most four times a depth parameter. We also impose an early test at each start. This will let us bound the entire contribution of distinct starts on \emph{actual} positive intervals.
+
+Take $Y=2^b$, $b\ge5$, and an integer $T\ge2Y$. For $0\le r<T$ and $x\ge Y$ write
+\[
+ x \ \xrightarrow{\quad r\quad}\ z\ \xrightarrow{\quad T\quad}\ y,
+ \qquad z=\T^r x,\qquad y=\T^{r+T}x.
+\]
+Let $V=3^a/2^r$ and $U=3^k/2^T$ be the slopes on these two segments, using their respective odd counts $a,k$. Set
+\[
+                   q_{Y,T}=\left(\frac{3Y}{3Y+1}\right)^T.
+\]
+Retain the cell $(x,r)$ exactly when all of the following hold.
+\begin{enumerate}
+\item Both $y,z$ lie in $[Y,2Y)$ and every visited state, including $x$, is at least $y$.
+\item $U\ge q_{Y,T}$ and $V\ge Y/(2T)$.
+\item With $l=\lfloor\lgx x\rfloor$ and $j$ the number of odd steps in the first $l$ departures from $x$, one has $3^j\ge2^{l-7}$.
+\end{enumerate}
+The first two conditions imply $Vx\le z<2Y$, hence $x<4T$. Thus $l\le T$ and the third condition uses only the observed trajectory, even when $r<l$. Give a retained cell weight $V$ and write
+\[
+                  \mathcal L(Y,T)=\frac1Y\sum_{\rm retained} V.
+\]
+
+\heading{The idea.}
+Take $T$ to be a whole number of laps, long enough for the slope product to lose a fixed fraction of its initial value. At the cycle minimum we have $z=y$. Charging only $V$ preserves the mass along the earlier part even if the last part has a small slope. The proof needs no equality test between $z$ and $y$ and does not require the states to be different.
+
+\newpage
+\subsection{Why the same binomial comparison still applies}
+
+Every retained cell has $5(a+k)\ge3(r+T)$, as needed for $I$. Indeed $T\ge64$ and $q_{Y,T}\ge(96/97)^T$. With $s=485/496$ we have
+\[
+ s=\frac{30}{31}\frac{97}{96},\qquad
+  4\cdot485^{64}<496^{64},\qquad 65\cdot485<64\cdot496.
+\]
+It follows that $Ts^T$ decreases from a value below $16$ at $64$. Hence
+\[
+                 VU\ge\frac{Y}{2T}(96/97)^T
+                      >(30/31)^T .
+\]
+If $5(a+k)<3(r+T)$, the full slope would be less than $(30/31)^{r+T}$ by page 4, a contradiction.
+
+\heading{What is averaged.}
+For fixed $Y,T$ allow every positive terminal target, retaining only the full grade test and $U\ge q_{Y,T}$. Keep the same charge $V$. For each terminal target sum the retained $V$ at that target. The mean over $1\le y\le3^{2T}$ is at most
+\begin{equation}
+ \frac1{q_{Y,T}}\sum_{n=T}^{2T-1}p_n
+            \le \frac{\big((97/96)\rho\big)^T}{1-\rho}.       \label{eq:winmean}
+\end{equation}
+Indeed the charge $V$ is at most $VU/q_{Y,T}$. After this replacement one can drop every condition except membership in $I$ at that length, then apply \eqref{eq:means}. The ratio is strictly below one since
+\[
+                   \left(\frac{5\cdot97}{4\cdot96}\right)^5
+                           \left(\frac23\right)^3<1 .
+\]
+
+
+\heading{The sampling problem.}
+For a fixed retained word, one target residue modulo $3^{a+k}$ determines its contribution before the real restrictions. In an interval of $Y$ consecutive integers its frequency differs from $3^{-a-k}$ by at most $1/Y$. Summing the individual errors is too costly. The interval has length at most $T/2$ while the moduli have exponential size in $T$. The admissible weights are also tied to a single orbit segment whenever its initial integer is fixed.
+
+\newpage
+\subsection{Choosing the depth on an arbitrary cycle}
+
+Suppose an extra cycle has minimum $y$ with $Y\le y<2Y$. Use the notation of Theorem~\ref{th:sat}. For the least period $S$ and its slope $Q$ put
+\[
+             d=1-Q,\qquad h=\lfloor1/d\rfloor,\qquad T=hS.
+\]
+The floor lies between $1/(2d)$ and $1/d$. Since every $W_r\le1$,
+\[
+            4y+2=\frac{\sum_{r=0}^{S-1}W_r}{d}\le S/d,
+                    \qquad T\ge 2y+1 .
+\]
+At this depth, $x_T=y$. The last $T$ steps have slope $Q^h$, and
+\[
+       q_{Y,T}\le Q^h\le\exp(-dh)\le\exp(-1/2)<2/3.
+\]
+For the lower bound divide the actual multiplier over those steps, which is one, by the product of the corrections $1+1/(3X)$ on their odd steps. Every such $X$ is at least $Y$.
+
+For each $0\le r<T$ take the initial state $x_{T+r}=x_r$ at depth $T+r$. It reaches $z=y$ after $r$ steps and reaches $y$ again after another $T$ steps. Its charge is $V=W_r$. Consequently the mass before the two tests on the first part and the initial digits is
+\begin{equation}
+              M_*=\sum_{r=0}^{T-1}W_r
+                      =(1-Q^h)(4y+2)>(4y+2)/3 .             \label{eq:chunk}
+\end{equation}
+Omitting $V<Y/(2T)$ costs at most $Y/2$. It remains to check the early digit test. It would be incorrect to impose it separately as a hypothesis on the cycle.
+
+\heading{Which part of the argument uses the whole lap?}
+The length $T$ depends on the unknown period and slope, which is why the desired upper bound must hold for every $T\ge2Y$. The weights only depend on the words. The particular choice $hS$ makes the last segment start at the minimum and ensures that the first $T$ charges capture a positive fraction of the infinite sum. This works even when the slope loss during one lap is very small.
+
+\newpage
+\subsection{Why many of the charges pass the early test}
+
+Extend the cyclic notation $x_i$ for the $i$th ancestor of $y$ to all integer indices. For each $0\le r<T$ put $l_r=\lfloor\lgx x_r\rfloor$. Call $r$ rejected here if the initial $l_r$ steps from $x_r$ have $j$ ones with $3^j<2^{l_r-7}$. Test this even before imposing the cutoff on $V$.
+
+For a rejected $r$ set $i=r-l_r$. The ordinary intercept $B_w/2^l$ of a word of length $l$ and grade $j$ is less than $3^j$. In fact each summand of $B_w$ has the form $2^a3^c$ with $c$ ranging without repetition from $0$ to $j-1$, and $a<l$. Thus
+\[
+             x_i\le \frac{3^j}{2^{l_r}}x_r+3^j
+                        <x_r/64 ,
+\]
+using $2^{l_r}\le x_r$. In particular $l_r\ge l_i+6$, with the analogous definition of $l_i$.
+
+\heading{Rejections with $i\ge0$.}
+We have $W_r\le W_i x_i/x_r$. For any fixed $i$ there is at most one $r$ for each possible $l_r$ since $r=i+l_r$. Hence the total rejected there is at most
+\[
+         W_i\sum_{l\ge l_i+6}x_i2^{-l}\le W_i/16.
+\]
+Summing over $i$ bounds this loss by $M_*/16$.
+
+\heading{Rejections with $i<0$.}
+We have $l_r\ge r+1$ and $x_r>64y$ since $x_i\ge y$. Hence
+\[
+            W_r\le \min(1/64,\,y2^{-r-1}).
+\]
+Sum the first bound up to $r<\lceil\lgx y\rceil+6$ and the second thereafter. This costs at most $(\lceil\lgx y\rceil+7)/64\le y/64$ for $y\ge32$.
+
+Combining both estimates and the slope cutoff, the retained mass at this one target exceeds
+\[
+      \frac{15}{16}\frac{4y}{3}-\frac{y}{64}-\frac Y2
+                 \ \ge\ \frac{47Y}{64}.
+\]
+Thus \emph{every} extra cycle would give $\mathcal L(Y,T)>47/64$ for some admissible $Y,T$. The counting argument permits the same initial value at different dates. It has not assumed a lower bound for the number of distinct starting values.
+
+\newpage
+\subsection{The contribution from distinct starts}
+
+The third test on page 7 is useful in the opposite direction as well. Put
+\[
+       \lambda=\frac{1+\sqrt3}{2\sqrt2}<1 .
+\]
+For each initial integer $x$ occurring in the test, keep just its largest charge $V$ over all $r$ and all allowed $y,z$. Let $\mathcal L_1(Y,T)$ be this sum divided by $Y$, with zero for an absent start.
+
+\begin{theorem}\label{th:sparse}
+For every $Y=2^b$ with $b\ge5$ and every $T\ge2Y$,
+\[
+             \mathcal L_1(Y,T)
+                 \le 2^{9/2}\frac{\lambda^b}{1-\lambda}.
+\]
+\end{theorem}
+\begin{proof}
+If $2^l\le x<2^{l+1}$ then the first $l$ parities run through the binary words of length $l$ exactly once, by page 2. For a word with $j$ ones the indicator of $3^j\ge2^{l-7}$ is at most $3^{j/2}2^{(7-l)/2}$. The number of allowed $x$ in this interval is at most
+\[
+         2^{(7-l)/2}(1+\sqrt3)^l=2^{7/2}\,2^l\lambda^l.
+\]
+Each charge is at most $z/x\le2Y/2^l$. Use the largest one and sum over $l\ge b$. Finally $(1+\sqrt3)^2<8$.
+\end{proof}
+
+This is a bound on the actual positive intervals, uniform in the depth. A rate of growth for the multiplicity would suffice. For instance if each start contributed at most $2^{\eta b}$ times its largest charge, for some fixed $\eta<-\lgx\lambda$, the full average would tend to zero uniformly as $b$ grows. A separate bound would still be needed at smaller scales.
+
+\heading{Why multiplicity cannot be suppressed for free.}
+Two different retained dates at the same start need not have the same endpoint. If they do have the same endpoint, the path has returned. On the cyclic history from page 9 each state occurs exactly $h$ times in the initial list of $T=hS$ terms. Replacing the list by distinct starts before establishing the lower bound would discard the repetitions used in \eqref{eq:chunk}.
+
+\newpage
+\section{An alternative sufficient pair}
+
+\target{L}{A bound for one interval of depths}
+For every integer $b\ge5$ and $T\ge2^{b+1}$, prove
+\[
+                       \mathcal L(2^b,T)\le\frac12.
+\]
+The sum is finite. The precise tests on page 7 involve only starts less than $4T$ and fewer than $2T$ shortcut iterations per start.
+
+\begin{theorem}
+L excludes every nontrivial positive cycle. L and E together imply full Collatz.
+\end{theorem}
+\begin{proof}
+Given any extra cycle, pages 9--10 construct $Y,T$ with $\mathcal L(Y,T)>47/64$. This is incompatible with L. The implication for escape is the theorem on page 6.
+\end{proof}
+
+\heading{A sharper statement of the gap.}
+For a retained $x$ let $v_x$ be its largest charge and let $u_x$ be the sum of the other charges, counting a maximum only once. An alternative to L at sufficiently large $b$ is
+\[
+                \frac1Y\sum_x u_x\le\frac12 .
+\]
+Indeed Theorem~\ref{th:sparse} then gives $\mathcal L(Y,T)<47/64$ whenever $2^{9/2}\lambda^b/(1-\lambda)<15/64$. This would still require a finite range of smaller $b$ to be settled, with unbounded $T$ there unless an independent descent check is supplied. No such upper estimate on the other charges is established here.
+
+\heading{A check at the smallest scale.}
+At $Y=32$, every potential middle state $32\le z<64$ reaches a value below $32$ in at most $60$ steps. Since $T\ge64$, the required barrier would be broken. Thus the score vanishes at this one scale for all $T$.
+
+\status{C and L are alternative universal cycle obligations. E is the separate boundedness obligation. The equality of the complete means, the cyclic lower bounds and the one-charge upper bound do not prove C, L or E.}
+
+\sources{The \code{inverse_histories}{exact checks} verify the finite identities, bounds on constants and small examples. See also \articlelink{07-return-incidence}{Paper 07} for cyclic numerator tests and \articlelink{05-first-crossings}{Paper 05} for the contribution of affine corrections. No external theorem or Lean certification is assumed in this paper.}
+\newpage
+\section{Discounting near returns}
+
+Replace $V$ by $V/(1+z-y)$ in the definition of $\mathcal L$. Call the new average $\mathcal D$. This gives every near return a positive weight and preserves the full weight when $z=y$. The mean estimate on page 8 remains an upper bound by domination. Pages 9--10 still force $\mathcal D(Y,T)>47/64$ at the scale chosen for any extra cycle.
+
+Let $\mathcal D_1$ keep the largest discounted weight for each distinct pair $(x,z)$. With $H_Y=\sum_{j=1}^Y 1/j$ we have
+\[
+          \mathcal D_1\le H_Y\mathcal L_1
+             \le H_Y\,2^{9/2}\frac{\lambda^b}{1-\lambda}
+                     \longrightarrow0
+\]
+uniformly in $T$. Indeed, fix $x$ and let $a$ be the largest retained $y$ at that start. Every middle state $z$ comes before \emph{every} terminal date since $r<T$. The barrier at the date giving $a$ therefore implies $z\ge a$. As $y\le a$, the discount is at most $1/(1+z-a)$. Summing over distinct $z$ gives at most $H_Y$. The same argument works with distinct pairs $(x,y)$ by using $1/(1+a-y)$.
+
+\heading{The exact remainder.}
+Suppose two retained dates at the same $x$ have the same middle state. Then this state lies on a cycle of least period $S<T$. At every retained date on the cycle, the last $T$ steps see every cyclic state. The barrier makes the terminal state the minimum $y_*$. On this cycle $\T^T$ is a permutation. Thus just one middle state $z_*$ on the cycle is allowed.
+
+Starting with the first such date $r_0$, the retained cyclic dates are exactly
+\[
+             r_0,\ r_0+S,\ \ldots,\ r_0+(m-1)S
+\]
+for some $m\ge2$. Indeed $y_*,z_*,U$ are fixed, the initial digit test is fixed and the barrier persists. The dates stop when $r\ge T$ or when the cutoff on $V$ fails. If $V_0$ is the charge before discount at $r_0$, then the later charges are $V_0 Q^j$, where $Q<1$ is the slope per lap. All earlier middle states are distinct. Hence this start contributes to $\mathcal D-\mathcal D_1$ exactly
+\[
+             \frac{V_0}{Y(1+z_*-y_*)}
+                 \frac{Q(1-Q^{m-1})}{1-Q}.
+\]
+There is at most one such term per start. The denominator $1-Q$ is essential.
+
+\newpage
+\section{A common bound for all disjoint trajectories}
+
+The early test can now be used without any time horizon.
+
+\begin{theorem}\label{th:joint}
+Let $A\subseteq[2^b,\infty)\cap\NN$ for $b\ge5$. Suppose $\T A\subseteq A$ and $\T$ is injective on $A$. Then
+\[
+            \sum_{x\in A}\frac1x
+                    \le C_b:=\frac{16}{15}\,2^{7/2}
+                             \frac{\lambda^b}{1-\lambda}.
+\]
+\end{theorem}
+\begin{proof}
+First sum only over $x\le H$. For those passing the early test on page 7, the count on page 11 gives the asserted bound without $16/15$. For a failure set $l=\lfloor\lgx x\rfloor$ and $z=\T^l x$. Page 10 gives $z<x/64$, so $z\in A$ and $z<H$. For fixed $z,l$ there is at most one such $x$ by injectivity. With $a=\lfloor\lgx z\rfloor$, the cost of all failures assigned to $z$ is at most
+\[
+                   \sum_{l\ge a+6}2^{-l}\le\frac1{16z}.
+\]
+Thus at most one sixteenth of the truncated sum comes from failures. Absorb it and let $H\to\infty$.
+\end{proof}
+
+\heading{All cycles at once.}
+Take the union of every positive cycle with minimum at least $2^b$. On this union $\T$ is a permutation. For each such cycle $P$ let $S_P,K_P$ be its length and odd count and $Q_P=3^{K_P}/2^{S_P}$. Multiplying its real step ratios and using $\ln(1+t)\le t$ gives
+\[
+ \sum_P(1-Q_P)\le\sum_P(-\ln Q_P)
+    =\sum_P\sum_{\substack{x\in P\\x\ {\rm odd}}}
+            \ln\!\left(1+\frac1{3x}\right)\le C_b/3 .
+\]
+Every individual defect is therefore small for large $b$. This goes in the difficult direction for the remainder on page 13, since the number of turns used in the lower bound is $\lfloor1/(1-Q_P)\rfloor$.
+
+\heading{A ray of distinct states.}
+The theorem also applies to an injective forward path above the barrier, together with any disjoint cycles there. For such a path from $X$, with $k_n$ odd steps up to time $n$, the ratio $\T^n X/(X3^{k_n}2^{-n})$ increases weakly to a limit between $1$ and $\exp(C_b/3)$. It follows that $k_n\lgx3-n\to+\infty$, since distinct positive integers eventually leave every finite set.
+
+\newpage
+\section{Why more digit tests can fail}
+
+Fix $l$ and any list of nonempty intervals $I$ in the first $l$ bits. The list and real allowances $B_I\ge0$ are chosen before the bits are observed. Impose
+\[
+              3^{k(I)}\ge2^{|I|-B_I}
+\]
+on each, where $k(I)$ counts ones in $I$. Let $\alpha=1/\lgx3$ and $H(p)=-p\lgx p-(1-p)\lgx(1-p)$.
+
+\begin{proposition}
+If $\sum_I2^{-B_I}\le l^{o(1)}$, at least $2^{H(\alpha)l-o(l)}$ integers in $[2^l,2^{l+1})$ pass every test. A single whole-word test with $B_I=0$ already has this exponential rate.
+\end{proposition}
+\begin{proof}
+Split the word into consecutive blocks of length $m=\lfloor\sqrt{\lgx l}\rfloor$ and a possible final shorter block, considering large $l$. Require $\lceil\alpha m\rceil$ ones per full block and fill any short block with ones. Any interval loses at most $2m$ units of length in its two boundary blocks. Hence all tests with $B_I\ge2m$ pass.
+
+There are at most $2^{2m}l^{o(1)}=l^{o(1)}$ remaining tests. In every block containing an endpoint of one of these tests put all ones instead, so those intervals pass even with zero allowance. This fixes $o(l)$ digits. In all remaining full blocks every choice is free subject to the count. Since
+\[
+                \lgx\binom m{\lceil\alpha m\rceil}
+                          =mH(\alpha)+o(m)
+\]
+by Stirling's formula, the count follows from the bijection on page 2. For the whole-word test the same estimate bounds its binomial tail above, up to a factor at most $l+1$, since $\alpha>1/2$.
+\end{proof}
+
+\heading{What this rules out.}
+At a cycle minimum $y$ the first step is odd. Thus $1-Q\ge1/(3y+1)$ from that factor alone. A joint bound $o(1/Y)$ on the defects of all cycles above $Y$ would exclude one with $Y\le y<2Y$ for large $Y$. Counting all passing starts with charge $1/x$ leaves at least $2^{-(1-H(\alpha))l-o(l)}$ on one interval. Overlapping tests of the given kind cannot supply the needed bound by this direct count. The proof imposes no later trajectory constraint on the starts it counts.
+
+\status{The estimate $\mathcal D\le1/2$ on the domain of L would also suffice with E. The geometric remainder on page 13 is uncontrolled. The entropy obstruction only concerns tests fixed inside the initial digit window.}
+\end{document}
