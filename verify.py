@@ -8,7 +8,8 @@ if __name__ == "__main__":
     for name in ("examples", "crossings", "atgd_reversal_semigroup",
                  "atgd_substitution_tensor", "atgd_return_incidence",
                  "paper_cases", "signed_transfer", "expanded_transfer",
-                 "seven_transfer", "return_paths", "extremal_words"):
+                 "seven_transfer", "return_paths", "extremal_words",
+                 "ordered_cuts", "growing_repetitions"):
         print(f"Running {name}", flush=True)
         subprocess.run([sys.executable, "-E", "-B", f"checks/{name}.py"],
                        cwd=root, check=True)

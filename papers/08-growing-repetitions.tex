@@ -1,0 +1,668 @@
+\documentclass[11pt]{article}
+\usepackage{collatzpaper}
+\newcommand{\lgx}{\log_2}
+\newcommand{\ring}{\ZZ[1/6]}
+\newcommand{\bin}[1]{\tbinom{#1}{2}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\act}{\mathcal T}
+\begin{document}
+\paper{08}{Growing repetitions}{Growing repetitions and Hankel minors}
+\abstracttext{A prescribed pattern of growing repetitions on a Collatz path forces a large initial integer. With at most two active terms in an affine recurrence, the starting integer needs at least a fixed fraction as many bits as the pattern itself, apart from a constant boundary case. The fraction is independent of the words. The auxiliary matrix uses the actual states at selected cuts. Its minors are constrained by different expansions at two and three, and by a further common divisor away from these primes. The missing step is to produce such incompatible estimates for arbitrary failures.}
+
+\section{An obstruction on finite paths}
+
+Use $\act(2a)=a$, $\act(2a+1)=3a+2$ on positive integers. Record the parity at each departure. Fix $d\ge1$ nonempty binary words $P_i$ and $d$ possibly empty words $Q_i$. For each $j$ form the panel
+\[
+        W_j=P_1^jQ_1\,P_2^jQ_2\cdots P_d^jQ_d
+                 \qquad (0\le j<N).
+\]
+Here $P_i^0$ is empty. A path reads the panels from $X$ if its parity sequence begins with $W_0 W_1\cdots W_{N-1}$. Put $S=\sum|P_i|$, $T=\sum|Q_i|$. The total length is $S\bin{N}+TN$.
+
+\begin{theorem}\label{th:uniform}
+There are absolute constants $c>0$ and $N_0$ such that if $d\le2$ and a positive path reads these panels with $N\ge N_0$, then
+\[
+                \lgx(X+1)\ge c(SN^2+TN),
+\]
+unless every panel starts at the same state. More generally the bound holds for arbitrary $d$ with at most two active terms as defined on page 2, with the same exception. The constants are independent of the words and their lengths.
+\end{theorem}
+
+For example, the panels $(1^j0)^2$ begin $00,1010,110110,11101110$. They have two active terms. A comparison of individual repeated strings sees a length of order $j$ starting at a date of order $j^2$. The matrix below gives a lower bound proportional to the total length. Even the separating words $Q_i$ can be very long.
+
+\heading{The comparison.}
+Sample the states at panel boundaries and use an affine change of coordinate to get integers $Z_j$. Form a matrix with entry $Z_{i+j}$ or a shifted version. Backward iteration makes it possible to certify a nonzero minor. Forward iteration forces another divisor of that same minor. Its ordinary absolute value constrains both readings at once.
+
+\status{The proof is elementary. An exact example on page 9 uses all three arithmetic estimates. The remaining obligations are on the last page. No general assertion that exceptional trajectories must contain these panels is assumed.}
+
+\newpage
+\section{A finite recurrence at the panel boundaries}
+
+For a binary word $U$ compose the branches $x\mapsto x/2$ and $x\mapsto(3x+1)/2$ in chronological order. If $U$ has $s$ bits and $k$ ones, the resulting map is
+\[
+    x\longmapsto \frac{3^k x+B_U}{2^s},\qquad
+    B_U=\sum_{0\le r<s:\,U_r=1}2^r3^{\#\{\text{ones after }r\}} .
+\]
+This is a rational affine map, valid on actual states when the bits agree.
+
+Write the maps of $P_i,Q_i$ as $a_i x+b_i,c_i x+d_i$. Let $K,J$ be their respective totals of ones, so that
+\[
+ q=\prod_i a_i=3^K/2^S,\quad C=\prod_i c_i=3^J/2^T,\quad
+ H_i=\prod_{j>i}a_j,\quad R_i=\sum_{j\le i}|P_j|.
+\]
+No $a_i$ equals one. Put $f_i=b_i/(a_i-1)$, $f_{d+1}=f_1$. The map of $P_i$ multiplies $x+f_i$ by $a_i$. At $Q_i$ the next coordinate is
+\[
+           c_i(x+f_i)+(d_i+f_{i+1}-c_i f_i).
+\]
+Take $L$ the least positive integer such that $Lf_1$ and all
+\[
+           E_i=L(d_i+f_{i+1}-c_i f_i)\prod_{j>i}c_j
+\]
+are integers. Retain the $u$ active terms $E_i\ne0$ in the original order. All index sums over these terms below are restricted to that list.
+
+Let $X_m$ be the state after $m$ panels and $Z_m=L(X_m+f_1)$. Composition gives the exact integer recurrence
+\begin{equation}
+ Z_{m+1}=Cq^m Z_m+\sum_i E_i H_i^m,\qquad 0\le m<N.      \label{eq:rec}
+\end{equation}
+A term introduced at $Q_i$ only encounters the powers of the subsequent $P_j$, hence the suffix slope $H_i$.
+
+If $u=0$, either $Z_0=0$ and the boundary state is constant, or
+\[
+              |Z_0|\ge 2^{NT+S\bin{N}}.
+\]
+Indeed $Z_N=C^N q^{\bin{N}}Z_0$ is integral. We give the elementary bound on $L$ needed to conclude Theorem~\ref{th:uniform} on page 11. Until then suppose $u\ge1$.
+
+\newpage
+\section{The auxiliary matrix and the finite test}\label{sec:finite}
+
+Extend \eqref{eq:rec} to negative indices by solving backwards. These entries belong to $\ring$. They need not be physical predecessors. Choose integers $r\ge n\ge1$, $h\ge0$ with $2r-2-h\le N$ and put
+\[
+        A=(Z_{i+j-h})_{0\le i,j<r},\qquad I=[-h,2r-2-h]\cap\ZZ.
+\]
+The shift $h$ helps when the fixed spacers are long. Write $v_p$ for prime valuation, with $v_p(0)=+\infty$, and $\bin{m}=m(m-1)/2$ even for negative $m$.
+
+\heading{Quantities at two.}
+List all $(p,i)$ with $0\le p<N+h$ and $i$ active, first by $p$ then by $i$. Number these entries by $a$ starting at zero. Put
+\begin{align*}
+ \lambda_a&=Sp+R_i,\\
+ w_a&=v_2(E_i)+(p+1)T+pR_i+S\bin{p}-h\lambda_a,\\
+ D_2&=\min_{m\in I}\big((N-m)T+S(\bin{N}-\bin{m})\big).
+\end{align*}
+The $\lambda_a$ increase strictly. Assume $r\le u(N+h)$ and
+\begin{equation}
+ \max_{a<n}w_a<\min\left\{\min_{a\ge r}w_a,\quad
+                         D_2-2\sum_{a=0}^{r-2}\lambda_a\right\}. \label{eq:sep}
+\end{equation}
+An empty minimum is infinite. With $w_a^*$ the same list sorted increasingly, set
+\[
+          V_2=\sum_{a=0}^{n-1}\big(w_a^*+2(n-1-a)\lambda_a\big).
+\]
+
+\begin{theorem}[Finite test]\label{th:finite}
+Under \eqref{eq:sep}, choose any integer $\ell\ge0$ with $2(n-u\ell)-h\ge\ell$. Define $V_3$ by \eqref{eq:V3} on page 7, $\mathcal D$ by \eqref{eq:other} on page 8 and $\mathcal U$ by \eqref{eq:real} on page 9. Necessarily
+\begin{equation}
+                         2^{V_2}3^{V_3}\mathcal D\le\mathcal U .  \label{eq:test}
+\end{equation}
+\end{theorem}
+
+We will show that $A$ has a nonzero $n$-rowed minor. Every such minor satisfies all three divisibilities and the real upper bound. This permits selection of the minor at just one prime. Neither simplicity of the path nor a return to its starting state is needed.
+
+\newpage
+\section{Backward moments at two}
+
+For the entry indexed by $a=(p,i)$ define
+\[
+ z_a=H_i q^{-p-1},\qquad
+ \alpha_a=-E_i C^{-p-1}H_i^p q^{-\bin{p+1}},\qquad
+ \beta_a=\alpha_a z_a^{-h}.
+\]
+These are rational numbers. Since $v_2(H_i)=R_i-S$, one has $v_2(z_a)=\lambda_a$ and $v_2(\beta_a)=w_a$.
+
+\begin{lemma}\label{lem:moment}
+Writing $v(z)=(1,z,\ldots,z^{r-1})^{\mathsf T}$, the matrix satisfies
+\begin{equation}
+       A=\sum_a\beta_a v(z_a)v(z_a)^{\mathsf T}+F,\qquad
+                    v_2(F_{ij})\ge D_2 .                        \label{eq:mom}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Solve \eqref{eq:rec} from $m$ up to $N$. At each step the next value is multiplied by $C^{-1}q^{-m}$ at the current date $m$. Thus
+\[
+ Z_m=C^{m-N}q^{\bin{m}-\bin{N}} Z_N
+                 +\sum_{0\le p<N-m}\sum_i\alpha_{p,i} z_{p,i}^m .
+\]
+The endpoint term has valuation at least $D_2$ since $Z_N$ is integral. To make the list the same at every date, extend the sum to $p<N+h$. Each extra summand has valuation
+\[
+ v_2 E_i+(p+1)T+(p+m)R_i+
+                      S\left(\bin{p+m}-\bin{m}\right)\ge D_2
+\]
+because $p+m\ge N$. This proves \eqref{eq:mom} with a finite sum.
+\end{proof}
+
+\heading{Divisibility of the moment minors.}
+Let $M=A-F$. Every $b$-rowed minor of $M$ with $0\le b\le n$ has valuation at least
+\[
+          V_2(b)=\sum_{a=0}^{b-1}\big(w_a^*+2(b-1-a)\lambda_a\big).
+\]
+Indeed Cauchy--Binet selects $b$ distinct nodes and their masses. In either determinant of powers the exponents are distinct nonnegative integers. Assigning the largest exponent to the smallest valuation minimizes the sum in each permutation bound. Thus the $b$ masses cost at least the first $b$ sorted weights, and each determinant costs at least $\sum_{a<b}(b-1-a)\lambda_a$.
+
+\newpage
+\subsection{Why a minor survives}\label{sec:proj}
+
+To pass from $M$ to $A$ expand a minor by the rows taken from $F$ and then by the corresponding columns. Using $n-b$ error entries costs at least $(n-b)D_2$ besides $V_2(b)$. But
+\[
+           V_2(b+1)-V_2(b)= w_b^*+2\sum_{a<b}\lambda_a<D_2
+                    \qquad (b<n)
+\]
+by \eqref{eq:sep}. Thus $v_2$ of every $n$-rowed minor of $A$ is at least $V_2$.
+
+\begin{lemma}\label{lem:projection}
+Under \eqref{eq:sep}, $\rank_{\QQ} A\ge n$.
+\end{lemma}
+\begin{proof}
+For $b<n$ use the interpolation polynomial of degree $r-1$
+\[
+        L_b(x)=\prod_{\substack{a<r\\a\ne b}}\frac{x-z_a}{z_b-z_a}.
+\]
+Since distinct valuations give $v_2(z_b-z_a)=\min(\lambda_b,\lambda_a)$, every coefficient has valuation at least $-\sum_{a=0}^{r-2}\lambda_a$. Also $v_2(L_b(z_c))\ge0$ when $c\ge r$, because the numerator then contributes $\lambda_a$ in each factor.
+
+Let $U$ have the coefficient vectors of the $L_b$ as rows, in increasing power order. By \eqref{eq:mom},
+\[
+         U A U^{\mathsf T}=\operatorname{diag}(\beta_0,\ldots,\beta_{n-1})+G .
+\]
+In each entry the later nodes contribute valuation at least $\min_{a\ge r}w_a$, and the projected error costs at least $D_2-2\sum_{a=0}^{r-2}\lambda_a$. Thus $v_2(G_{ij})>\max_{a<n}w_a$. Divide each row $b$ by $\beta_b$. The result reduces to the identity modulo two, so its determinant is nonzero.
+\end{proof}
+
+The argument allows tied weights and even negative valuations. With $r=n$ and strict separation, the first $n$ nodes also give the exact determinant valuation. Indeed their squared Vandermonde has the stated valuation and every different selection costs strictly more in the masses alone. With $r>n$ we need only the lower bound and a guarantee that some minor is nonzero. The next two estimates work for every choice of rows and columns.
+
+\newpage
+\section{Forward expansion at three}
+
+Put $F_p(m)=pm-\bin{p+1}$ and
+\[
+        B_{p,i}(m)= E_i C^p H_i^{m-p-1}q^{F_p(m)} \qquad(p,m\in\ZZ).
+\]
+Iteration in the other direction gives
+\[
+ Z_m= Z_0 C^m q^{\bin{m}}+
+ \begin{cases}
+     \displaystyle\sum_{0\le p<m}\sum_i B_{p,i}(m),&m\ge0,\\[4pt]
+     \displaystyle-\sum_{m\le p<0}\sum_i B_{p,i}(m),&m<0.
+ \end{cases}
+\]
+This follows also by checking the recurrence at each adjacent pair of dates. Subtract the same $u\ell$ terms, those with $0\le p<\ell$, at every $m$. Each gives a matrix of rank one because $B_{p,i}(m)$ is a constant times $(H_i q^p)^m$.
+
+\begin{lemma}
+At $m$ each term of level $p<\ell$, $p\ge0$, has valuation at least $G_p(m)$, and the residual has valuation at least $G_\ell(m)$, where
+\begin{align*}
+  G_p(m)&=Jp+K\min\{F_p(m),F_{p+1}(m)\}
+                                  &&(0\le p<\ell),\\
+  G_\ell(m)&=J\min(m,\ell)+K F_\ell(m).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Since $0\le v_3(H_i)\le K$, a single term costs at least
+\[
+        Jp+K\big(F_p(m)+\min(0,m-p-1)\big).
+\]
+Use $F_{p+1}(m)-F_p(m)=m-p-1$. The homogeneous term costs at least $Jm+K\bin{m}$, and $\bin{m}-F_\ell(m)=\bin{m-\ell}\ge0$ for every integer $m$.
+
+If $m\ge\ell$, the remaining terms have $\ell\le p<m$. In this range $F_p(m)\ge F_\ell(m)$ and $m-p-1\ge0$. If $m<\ell$, the terms besides the homogeneous one are the negatives of those with $m\le p<\ell$, including negative levels when $m<0$. Each costs at least
+\[
+                   Jm+K F_{p+1}(m)\ge Jm+K F_\ell(m)
+\]
+by the same difference formula.
+\end{proof}
+
+\newpage
+\subsection{Accounting for the rank-one terms}
+
+For $0\le a<n$ define
+\[
+       p_a=\min(\ell,\lfloor a/u\rfloor),\qquad
+       m_a=2(n-1-a)-h .
+\]
+The exponent used in Theorem~\ref{th:finite} is
+\begin{equation}
+                   V_3=\sum_{a=0}^{n-1} G_{p_a}(m_a).
+                  \label{eq:V3}
+\end{equation}
+
+\begin{proposition}
+Every $n$-rowed minor of $A$ has valuation at least $V_3$ at three.
+\end{proposition}
+\begin{proof}
+Expand the determinant by multilinearity in its columns, selecting a rank-one term or the residual in each column. Reusing the same rank-one term makes the determinant zero. Hence each level $p<\ell$ can be used at most $u$ times. The residual, labeled $\ell$, has no limit.
+
+For any surviving selection expand in permutations. A matched row $i$ and column $j$ with label $p$ cost at least
+\[
+          G_p(i+j-h)\ge
+             \tfrac12 G_p(2i-h)+\tfrac12 G_p(2j-h)
+\]
+by concavity. Each $G_p$ is increasing in the weak sense. Also $G_{p'}-G_p$ is weakly increasing whenever $p'>p$. Indeed the slopes for a nonresidual label $p$ lie between $Kp$ and $K(p+1)$, while both residual slopes are at least $K\ell$.
+
+Thus on either side one can lower bound the cost by replacing the indices by $0,\ldots,n-1$ and assigning the labels in increasing order to the indices in decreasing order. The latter follows by interchanging each inverted pair. At position $a$ in this order the assigned label is at least $p_a$.
+
+For $a\ge u\ell$ the assigned label must equal $\ell$. For $a<u\ell$ we have $m_a\ge 2(n-u\ell)-h\ge\ell$. At such a date $G_p(m_a)$ is weakly increasing in $p$ through $\ell$, by the difference formula for $F_p$. Therefore the cost on either side before its factor of one half is at least \eqref{eq:V3}. The valuation of the sum has the same lower bound.
+\end{proof}
+
+At two, distinct node valuations supplied an invertible submatrix. Here the suffixes can have equal odd counts. The argument uses an upper bound on how many columns a level can supply and remains valid when the actual ranks are lower.
+
+\newpage
+\section{A divisor away from two and three}
+
+For $K>0$ set
+\[
+        D_b=\prod_{t=1}^{b-1}|3^{Kt}-2^{St}|^{\,b-t}\qquad(b\ge0).
+\]
+Use $D_b=1$ when $K=0$. Write $n=(u+1)a+b$ with $0\le b<u+1$, and put
+\begin{equation}
+                    \mathcal D=D_a^{\,u+1-b}D_{a+1}^{\,b}.      \label{eq:other}
+\end{equation}
+The factors are coprime to six. We work over $\ring$.
+
+\begin{proposition}
+Every $n$-rowed minor of $A$ belongs to $\mathcal D\ring$.
+\end{proposition}
+\begin{proof}
+Assume $K>0$. For each column $j$, apply the forward formula of page 6 for $j$ steps starting at $m=i-h$. It gives
+\[
+ Z_{m+j}=C^j q^{\bin{j}}(q^m)^j Z_m
+   +\sum_{s}\sum_{p=0}^{j-1}
+     E_s C^p H_s^{j-p-1}q^{pj-\bin{p+1}}H_s^m (q^m)^p .
+\]
+Each column is therefore a sum from $u+1$ families, a polynomial in $q^i$ times either $Z_{i-h}$ or one of the $H_s^{i-h}$. Polynomial coefficients lie in $\ring$.
+
+Expand by these families, then expand by minors along each group of columns. Within a group of size $v$ factor the common multiplier out of each row. The remaining determinant is alternating in its row variables $q^{i_1},\ldots,q^{i_v}$, hence divisible by their Vandermonde product. This follows by factoring the monic differences successively in the polynomial ring before evaluation.
+
+For increasing row indices, the polynomial
+$\prod_{a<b}(x^{i_b-i_a}-1)$ is divisible in $\ZZ[x]$ by $\prod_{t=1}^{v-1}(x^t-1)^{v-t}$. Indeed for each order $l$ the multiplicity at a primitive $l$-th root of unity counts pairs in the same class modulo $l$. With $v$ indices this is minimized by distributing them as evenly as possible, as consecutive indices do. The divisor is monic. Set $x=q$ and discard powers of two and three to obtain the factor $D_v$.
+
+Finally $D_{v+1}/D_v$ divides $D_{v+2}/D_{v+1}$. Moving one column from a larger family to a smaller one when the sizes differ by at least two can only reduce the product in divisibility order. Balancing all sizes gives \eqref{eq:other}.
+\end{proof}
+
+\newpage
+\section{Real size and a finite example}
+
+Put $b=\max_{m\in I}|m|$, $R=\max_i\max(H_i,1/H_i)$ over the active terms and let $Z\ge|Z_0|$. Write $z_+=\max(z,0)$ and define
+\begin{align}
+ B&=R^b\Big(Z+b\sum_i |E_i|\Big),\notag\\
+ U(m)&=\max(1,q)^{\bin{m}}\max(1,C)^{m_+}\max(1,1/C)^{(-m)_+},\notag\\
+ \mathcal U&=n!\, B^n\prod_{i=0}^{r-1}U(2i-h).        \label{eq:real}
+\end{align}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:finite}]
+Page 6 gives $|Z_m|\le B U(m)$ on $I$. In either direction the powers of $q$ lie between zero and $\bin{m}$, the exponents of $C$ lie between zero and $m$ in either order, and the $H_i$ exponents have magnitude at most $b$. Convexity of $\lgx U$ gives
+\[
+            U(i+j-h)\le\sqrt{U(2i-h)U(2j-h)}.
+\]
+Every factor on the right is at least one at integer arguments. Thus the permutation expansion bounds each $n$-rowed minor in absolute value by $\mathcal U$. Take one nonzero minor $M$ from Lemma~\ref{lem:projection}. Since $M\in\ring$, the lower bounds at two and three and the other divisor show
+\[
+                  M/(2^{V_2}3^{V_3}\mathcal D)\in\ZZ\setminus\{0\}.
+\]
+Taking absolute values proves \eqref{eq:test}.
+\end{proof}
+
+\begin{example}\label{ex:both}
+For $W_j=(1^j0)^2$ take $N=90$, $r=n=30$, $h=0$, $\ell=10$. We have $Z_0=4(X+1)$, $q=9/4$, $C=1/4$, $(E_1,H_1)=(1,3/2)$ and $(E_2,H_2)=(2,1)$. Condition \eqref{eq:sep} holds, and
+\[
+ V_2=11620,\qquad V_3=5740,\qquad
+ \mathcal D=\prod_{j=1}^9(9^j-4^j)^{3(10-j)}.
+\]
+At $Z=4(2^{51}+1)$ the product in \eqref{eq:test} exceeds $\mathcal U$, although every pair of its three factors has product below $\mathcal U$. Thus no start $X\le2^{51}$ reads the panels. This compares the stated bounds only. The example makes no claim of optimality.
+\end{example}
+
+\sources{The \code{growing_repetitions}{integer checker} verifies this inequality and its three deletions. It also checks twelve finite patterns on positive lifts, using actual minors for the active cases and the direct bound on page 2 otherwise.}
+\newpage
+\section{How many terms can be present?}\label{sec:fixed}
+
+Put $\gamma=\lgx 3$ and
+\[
+          g_S=(\gamma K-S)_+,\quad g_T=(\gamma J-T)_+,\quad
+          l_T=(T-\gamma J)_+ .
+\]
+There are two useful ways to specialize the finite test. First hold the words fixed.
+
+\begin{theorem}\label{th:fixed}
+For any fixed list with $u\ge1$, if
+\begin{equation}
+        \frac{\gamma K}{S}<
+         \frac{4+(2u+1)/u^2}{4-(2u+4)/(u+1)^2},                 \label{eq:threshold}
+\end{equation}
+then $N=O(1+\sqrt{\lgx(X+1)})$ on every positive path reading the panels. The implicit constant here can depend on the words. In particular an infinite sequence of these panels is impossible.
+\end{theorem}
+
+\begin{proof}
+For large $N$ take $n$ a multiple of $u$ of order $N$ with $r=n+4u\le N/5$, $h=0$ and $\ell=\lfloor n/(u+1)\rfloor$. Pages 11--12 justify \eqref{eq:sep} and give
+\begin{align*}
+ V_2 &\ge S\frac{2u+1}{6u^2}n^3-O(n^2),\\
+ V_3 &\ge K\frac{2u+3}{6(u+1)^2}n^3-O(n^2),\\
+ \lgx\mathcal U &\le n\lgx(X+1)+\frac23 g_S n^3+O(n^2).
+\end{align*}
+If $K>0$, put $A=\max(S,\gamma K)$. Then
+$\lgx|3^{Kj}-2^{Sj}|=Aj+O(1)$ because $3^K\ne 2^S$ and the words are fixed. Summing \eqref{eq:other} gives
+\[
+                 \lgx \mathcal D=\frac{A n^3}{6(u+1)^2}+O(n^2).
+\]
+For $g_S=0$ the first lower bound alone suffices. Otherwise compare the cubic coefficients in \eqref{eq:test}. Strict excess on the left is exactly \eqref{eq:threshold}, giving the assertion.
+\end{proof}
+
+The right side of \eqref{eq:threshold} equals $14/5$, $27/16$ and $344/243$ for $u=1,2,3$. Both of the first two exceed $\gamma$. With three terms, $K=S$ lies outside the result. Optimizing the matrix size in this proof cannot reverse a strict deficit in its cubic estimate.
+
+\newpage
+\section{Estimates uniform in the words}
+
+\heading{Controlling the denominators.}
+For a word of length $s$, $0\le B_U\le 3^s-2^s$ by comparison with the all-ones map at zero. If $P_i$ has length $s_i$ and $k_i$ ones, put $D_i'=3^{k_i}-2^{s_i}$. Then
+\[
+ L\mid 2^T\prod_i |D_i'|,\qquad
+ |f_i|\le3^{s_i},\qquad
+ |Z_0|\le (X+1)2^{T+2\gamma S}.
+\]
+Indeed $f_i=B_{P_i}/D_i'$ and every spacer denominator divides the corresponding power of two. Each spacer slope and intercept is bounded in absolute value by $(3/2)^{|Q_i|}$. Hence
+\begin{equation}
+               |E_i|\le 3\cdot2^{\gamma T+2\gamma S}
+                         \quad\text{for all }i.                 \label{eq:Eheight}
+\end{equation}
+These bounds and the argument on page 2 already prove Theorem~\ref{th:uniform} for $u=0$.
+
+\heading{Sizes used below.}
+Choose $n=uP$, $P\ge12$, $r=n+4u$, $N\ge5r$, $0\le h\le P/3$. Put
+\[
+             F(p)=(p+1)T+S\bin{p}-hSp .
+\]
+Since $w_a=F(p)+(p-h)R_i+v_2 E_i$, convexity of $F$ and $F(P-1)\ge F(0)$ give
+\[
+   \max_{a<n}w_a\le F(P-1)+SP+2+\gamma T+2\gamma S<F(P+4).
+\]
+The last inequality uses $F(P+4)-F(P-1)=5T+5S(P+1-h)$. For $a\ge r$ we have $p\ge P+4$, so $w_a\ge F(P+4)$. Also $D_2\ge3rT+9Sr^2$ by $|m|\le2r$ on $I$, whereas $2\sum_{a<r-1}\lambda_a\le2Sr^2$. With the displayed upper bound on the first weights this proves \eqref{eq:sep}.
+
+\heading{The two-adic sum.}
+The lower bounds $F(p)-hS$ on $w_a$ are smallest on the first $P$ levels, since $F(P)\ge F(0)$ and $F$ increases thereafter. Thus
+\[
+       V_2\ge u\sum_{p=0}^{P-1}\big(F(p)-hS\big)
+                    +2S\sum_{a<n}(n-1-a)(a/u-1).
+\]
+Here $\lambda_a\ge S\lfloor a/u\rfloor$. We used separate minima for the masses and the powers.
+
+\newpage
+\subsection{Leading terms and uniform error bounds}
+
+Write $\eta=h/n$ and take $\ell=tn+O(1)$ satisfying the condition of Theorem~\ref{th:finite}. Evaluating the sums on page 11 gives, with an absolute error constant,
+\begin{equation}
+  V_2\ge \left(\frac{2u+1}{6u^2}-\frac{\eta}{2u}\right)S n^3
+                 +\frac{Tn^2}{2u}-O(Sn^2).                    \label{eq:lead2}
+\end{equation}
+Indeed $\sum_{p<P}\bin{p}=\binom P3$, $\sum_{p<P}p=\binom P2$ and $\sum_{a<n}(n-1-a)a=\binom n3$.
+
+For fixed $u$, summing \eqref{eq:V3} gives
+\begin{align}
+     V_3&= A K n^3+ B J n^2+O_u(Kn^2+Jn),                     \label{eq:lead3}\\
+     A&=t(1-\eta)-t^2\big(u(1-\eta/2)+1/2\big)
+                                  +u(u+1)t^3/3,\notag\\
+     B&=t-ut^2/2-(t+\eta)^2/4. \notag
+\end{align}
+To see the coefficients put $p(x)=\min(x/u,t)$ and $m(x)=2(1-x)-\eta$. The integrals on $[0,1]$ are of $p(x)m(x)-p(x)^2/2$ for $A$, and of $\min(p(x),m(x))$ for $B$. On $[0,ut]$ one has $m(x)\ge t$ for the choices below. The last minimum switches from $t$ to $m(x)$ at $1-(t+\eta)/2$. Replacing $a$ by $nx$ costs $O_u(n)$ in each quadratic summand and $O_u(1)$ in each linear one, by the floors and bounded derivatives on each piece.
+
+For $Z=|Z_0|$ the real bound is
+\begin{align}
+ \lgx\mathcal U\ \le\ & n\lgx(X+1)+
+     (2/3-\eta+\eta^2/2)g_S n^3                                 \notag\\
+ &+\big((1-\eta/2)^2g_T+\eta^2 l_T/4\big)n^2+O_u(Sn^2+Tn).     \label{eq:leadR}
+\end{align}
+Indeed $\lgx R\le S$, $u\le S$, and \eqref{eq:Eheight} bounds the remaining entry factors on page 9. The three coefficients integrate $(2x-\eta)^2/2$, $(2x-\eta)_+$ and $(\eta-2x)_+$ on $[0,1]$. Extending the products from $n$ to $n+4u$ costs $O_u(Sn^2+Tn)$. Taking $\eta=0$, $t=1/(u+1)$ gives the estimates used on page 10.
+
+\newpage
+\section{A bound for all choices of the spacers}
+
+\begin{proof}[Proof of Theorem~\ref{th:uniform}]
+The case $u=0$ was settled on page 11. For $u=1,2$ take the largest multiple $n$ of six with $5(n+4u)\le N$. As $N$ tends to infinity, $n$ is of order $N$ and the choices
+\[
+                r=n+4u,\qquad h=n/6,\qquad \ell=n/3
+\]
+meet all conditions on pages 3 and 11. In particular $2(n-u\ell)-h\ge\ell$.
+
+Use $\mathcal D\ge1$. In \eqref{eq:lead2} call the coefficients of $Sn^3$ and $Tn^2$ respectively $a$ and $b$. With $A,B$ from \eqref{eq:lead3} and $t=1/3$ the values are
+\[
+\begin{array}{c|cccc}
+ u&a&b&A&B\\ \hline
+ 1&5/12&1/2&47/324&31/144\\
+ 2&1/6&1/4&5/54&23/144
+\end{array}
+\]
+Put $x=\gamma K/S$ and $y=\gamma J/T$, with $y=0$ for $T=0$. Both belong to $[0,8/5]$ since $3^5<2^8$. By \eqref{eq:test} and \eqref{eq:leadR},
+\begin{align*}
+ n\lgx(X+1)&\ge f(x)Sn^3+g(y)Tn^2-O(Sn^2+Tn),\\
+ f(x)&=a+xA-\tfrac{37}{72}(x-1)_+,\\
+ g(y)&=b+yB-\tfrac{121}{144}(y-1)_+-\tfrac1{144}(1-y)_+.
+\end{align*}
+Both functions are concave, so the two endpoints suffice. At zero they are $a$ and $b-1/144$. At $8/5$ the margins are
+\[
+  \begin{array}{c|cc}
+     u&f(8/5)&g(8/5)\\ \hline
+     1&1103/3240&49/144\\
+     2&7/1080&1/720
+  \end{array}
+\]
+They are strictly positive. The absolute error is absorbed for all sufficiently large $n$. Divide by $n$ to obtain the theorem.
+\end{proof}
+
+The shift matters here. With $h=0$ and $\ell=n/3$, the second margin at $u=2$, $y=8/5$ would be $1/4+(8/5)(7/36)-3/5<0$. Counting long spacers only as an error would not give a bound uniform in the words.
+
+\newpage
+\section{More phases and missing panels}
+
+\begin{theorem}\label{th:growing}
+There are absolute $C_0,c_0>0$ such that for $u\ge1$, $N\ge C_0u$, if
+\[
+                g_S\le S/(100u),\qquad g_T\le T/(100u),
+\]
+then any path reading the panels has
+\[
+                \lgx(X+1)\ge (c_0/u)(SN^2+TN).
+\]
+The number of active terms may grow with $N$.
+\end{theorem}
+\begin{proof}
+Take $h=\ell=0$ and the largest $n=uP$ with $5(n+4u)\le N$. Choose $C_0$ large enough that $P$ is sufficiently large below. By \eqref{eq:lead2},
+\[
+ V_2\ge (Sn^3/3+Tn^2/2)/u-O(Sn^2)
+\]
+with absolute error constant. Use $V_3=0$, $\mathcal D\ge1$. The definition on page 9, $r\le2n$, and \eqref{eq:Eheight} give the absolute bound
+\[
+ \lgx\mathcal U\le n\lgx(X+1)+16g_S n^3+8g_T n^2+O(Sn^2+Tn).
+\]
+Indeed each of the $r$ factors has $\bin{2i}\le 8n^2$ and $2i\le4n$. The two displayed gain terms cost at most $0.16 Sn^3/u+0.08 Tn^2/u$. The errors cost a fraction $O(1/P)$ of $(Sn^3+Tn^2)/u$. Apply \eqref{eq:test} and $n\gg N$.
+\end{proof}
+
+\heading{An elementary tolerance for interruptions.}
+Fix a list satisfying \eqref{eq:threshold} with $u\ge1$. Even an infinite word obtained by replacing or deleting some $W_j$ cannot be the parity of a positive integer if the first $m$ panels have total modified length $O(m^2)$ for every $m$ and the number of altered panels up to $N$ is $o(\log N)$ along a subsequence.
+
+In fact there must be clean intervals $[m,m+L)$ with $L/(m+1)$ unbounded. Otherwise each successive alteration increases the index plus one by at most a fixed factor, forcing $\gg\log N$ alterations. At such an interval $\lgx(X_m+1)=O((m+1)^2)$ since a step at most doubles the state. Absorb $P_i^m$ into $Q_i$ on its left. The active coefficients become $E_i H_i^m$ before rescaling, and $C$ becomes $Cq^m$. Thus $u,H_i,q$ are unchanged.
+
+\newpage
+\subsection{Restarting the finite test}
+
+In the clean interval use $N=L$ in place of the original number of panels and take the parameters of page 10. The new total spacer length is $T+mS=o(L)$. The separation on page 11 is uniform in this length. The errors in \eqref{eq:lead2}--\eqref{eq:leadR}, the term $n\lgx(X_m+1)$ and both spacer terms in \eqref{eq:leadR} are $o(n^3)$. The divisor on page 8 is unchanged at each fixed $n$. This contradicts the same strict cubic inequality as on page 10. The argument only needs some sufficiently long uninterrupted portions. It gives no estimate for frequent arbitrary replacements.
+
+\heading{A single growing gap.}
+A path on which the zero positions eventually coincide exactly with the values of an increasing integral quadratic polynomial is excluded. The successive gaps are eventually $aj+b$ for fixed integers $a>0$ and $b\ge1$ after reindexing. Starting just after a zero, use $P_1=1^a$ and $Q_1=1^{b-1}0$. Here $f_1=1$ and the map of $Q_1$ sends $-1$ to $-1/2$, so the term is active. Page 10 applies. Fixed clusters in place of single zeros can likewise be incorporated into the spacer when the resulting term is active.
+
+\heading{Why the argument leaves room for a hard path.}
+Prescribing a finite word of length $l$ never contradicts integrality alone. Its affine numerator gives one initial class modulo $2^l$, and the representative one modulus above the least nonnegative one is positive. Indeed divisibility of the numerator by $2^l$ forces the first bit by reduction modulo two. Applying that branch and dividing out one factor of two forces the rest inductively. Theorem~\ref{th:uniform} gives a lower bound on the size needed, with no assertion of rarity for a fixed word drawn at a large enough starting scale.
+
+\sources{For background see \href{https://arxiv.org/pdf/math/0506086\#page=2}{Zudilin on Tschakaloff series} and \href{https://arxiv.org/pdf/0812.2921\#page=4}{Krattenthaler, Rochev, V\"a\"an\"anen and Zudilin on Hankel determinants and cyclotomic factors}. An earlier \href{https://github.com/muaijaz/not-an-ai-collatz-proof/blob/main/docs/PROJECT_JOURNEY.md\#196-a-p-adic-tschakaloff-theorem-excludes-the-explicit-infinite-ray}{Collatz project log, Section 19.6}, reports a $2$-adic Tschakaloff argument for a specific infinite itinerary. Our proofs here use only the finite expansions, elementary divisibility and real estimates given above. We make no claim of priority for the special cases.}
+\newpage
+\section{Counting interruptions at arbitrary density}\label{sec:packing}
+
+There is another way to bound the real determinant. Pay for its largest entry directly. This avoids restrictions on the slopes and tolerates many more interruptions on paths of controlled growth.
+
+\begin{theorem}\label{th:packing}
+Let $u\ge1$ and replace any $e$ panels among $W_0,\ldots,W_{N-1}$ by arbitrary words, including possibly empty ones. Suppose the result is read by a positive path with largest state $Y$, including its endpoints. For some absolute $A,c>0$,
+\[
+       N\ge A u(e+1)\quad\Longrightarrow\quad
+           (e+1)\lgx(Y+1)\ \ge\ \frac c u(SN^2+TN).
+\]
+\end{theorem}
+\begin{proof}
+First take an uninterrupted sequence of $L$ panels starting at index zero, $L\ge A_0u$ for a sufficiently large absolute $A_0$. Use the sizes in Theorem~\ref{th:growing} with $N=L$ and $\ell=h=0$, but impose no slope conditions. The proof up to \eqref{eq:lead2} gives a nonzero $n$-rowed integer minor with
+\[
+       v_2\ge (Sn^3/3+Tn^2/2)/u-O(Sn^2).
+\]
+The absolute value of every entry is at most $(Y+1)2^{T+2\gamma S}$ by page 11. Thus
+\[
+    n\lgx(Y+1)\ge (Sn^3/3+Tn^2/2)/u-O(Sn^2+Tn).
+\]
+Here the factorial costs at most $n\lgx n$. Take $A_0$ large enough to absorb the errors, using $n\gg L$ and $n/u$ large.
+
+For a clean interval of $L$ panels starting at $m$, replacing each spacer by $P_i^m Q_i$ leaves the active list unchanged and replaces $T$ by $T+mS$. Hence
+\[
+     \lgx(Y+1)\gg \big(S L^2+(T+mS)L\big)/u
+           \ \ge\ \frac1u\sum_{j=m}^{m+L-1}(S(j+1)+T)
+\]
+where the absolute implied constant applies to the lower estimate.
+
+There are at most $e+1$ clean intervals. Discard those shorter than $A_0u$ and the $e$ altered indices. At least $N/2$ indices remain for $A$ large. Their sum of $S(j+1)+T$ is at least the sum on the first $\lceil N/2\rceil$ indices, which is $\gg SN^2+TN$. Summing the interval estimates proves the result.
+\end{proof}
+
+\newpage
+\subsection{An application with a growing number of words}
+
+Here both the number of active terms and the number of damaged panels can tend to infinity. Take $S=N$, $K=\lceil N/\gamma\rceil$ and $T=0$. Use any even $d\ge2$ words $P_1,\ldots,P_d$ of aggregate length $N$ and grade $K$ with alternating initial bits, and empty spacers. The grade is the total number of ones. All $u=d$ terms are active. Indeed the odd denominator of $f_i$ gives $f_i\bmod2$ equal to the initial bit of $P_i$, so $f_{i+1}\ne f_i$ even at the wrap.
+
+Allow at most $e$ exceptional panel indices. Within these panels arbitrary permutations are free, and a total of at most $e$ single-bit insertions, deletions or substitutions is also allowed. Consider any sequence of these choices as $N$ grows with
+\[
+                           u(e+1)=o(N).
+\]
+If a positive path starting at $X$ reads the resulting word, then
+\begin{equation}
+                  \lgx(X+1)\gg \frac{N^3}{u(e+1)} .             \label{eq:edit}
+\end{equation}
+
+\begin{proof}
+Take the first date at which the maximum $Y$ on this finite path is reached. All earlier states are distinct, since after a repeat all future states were already seen. Through this date the product of the corrections $1+1/(3x)$ at odd steps is at most $1+$ the number of steps, by bounding the distinct integers below by $1,2,\ldots$ after sorting. Its logarithm is $O(\lgx N)$.
+
+The contribution to log growth from homogeneous multipliers on any whole panel $W_j$ is $j(\gamma K-S)<\gamma j$. Permutations preserve it, and edits on complete panels change the total by $O(e)$. A partial panel has length at most $N^2+e$. Thus $\lgx(Y+1)\le\lgx(X+1)+O(N^2)$. Apply Theorem~\ref{th:packing} and absorb this error by $u(e+1)=o(N)$.
+\end{proof}
+
+For example take $u$ the nearest even integer to $\sqrt{\lgx N}$ and $e=\lfloor N/\lgx N\rfloor$. The required initial bits can be assigned since there are at least $u/2$ occurrences of each bit available. Allocate the rest in any way. The lower bound on $\lgx(X+1)$ is of order at least $N^2\sqrt{\lgx N}$. This argument charges the observed maximum even when the path eventually repeats.
+
+\newpage
+\section{Using different data on the two sides}\label{sec:mixed}
+
+The proof does not require one exact recurrence for every estimate. The following formulation separates the two observations. Consider any $r\times r$ rational matrix $A$ over $\ring$, with $r\ge n\ge1$. The following are sufficient data for the indicated lower and upper bounds.
+
+\heading{At two.}
+Give a finite list of at least $r$ nonzero rational nodes $z_a$ and nonzero masses $\beta_a$, with strictly increasing nonnegative $\lambda_a=v_2 z_a$. Put $w_a=v_2\beta_a$. Supply an integer $D_2$ satisfying \eqref{eq:sep} and verify
+\[
+       v_2\left(A_{ij}-\sum_a\beta_a z_a^{i+j}\right)\ge D_2
+                           \qquad(0\le i,j<r).
+\]
+Compute $V_2$ from the sorted weights and node orders on page 3.
+
+\heading{At three.}
+Independently choose integers $u\ge1$, $h,\ell,K,J\ge0$ satisfying $2(n-u\ell)-h\ge\ell$. Use their functions $G_p$ on page 6. Give a decomposition of $A$ into rational matrices, at most $u$ of rank at most one per level $0\le p<\ell$, and one unrestricted residual with label $\ell$. Each matrix at level $p$ must have entries of valuation at least $G_p(i+j-h)$. Compute $V_3$ by \eqref{eq:V3}. A zero residual entry meets any such bound.
+
+\heading{Elsewhere.}
+Give a positive integer $D$ coprime to six dividing every $n$-rowed minor in $\ring$. One can always take $D=1$. Give positive rationals $b_i,c_j$ with $|A_{ij}|\le b_i c_j$. Let $B,C$ be the products of the $n$ largest $b_i,c_j$ respectively.
+
+\begin{proposition}\label{pr:mixed}
+These data force $2^{V_2}3^{V_3}D\le n!BC$.
+\end{proposition}
+\begin{proof}
+Use the moment-minor bound and projection on pages 4--5 and the column expansion on page 7. They give one nonzero minor satisfying both prime bounds. Use the given $D$ on the same minor, expand in permutations and apply the product argument on page 9.
+\end{proof}
+
+This permits changing the observation in each direction as long as the matrix stays fixed. The earlier proof constructs the observations for specific trajectories. Arbitrarily choosing two unrelated cheap matrices would not give the comparison.
+
+\newpage
+\section{Closing the panels into a circle}
+
+\begin{theorem}\label{th:lap}
+Suppose one least period of an extra positive cycle is the concatenation $W_0\cdots W_{N-1}$ at some cut. If $q\ge1$ and $u\ge1$, then $N=O(u^2)$ with an absolute constant.
+\end{theorem}
+\begin{proof}
+Write $D=TN+S\bin N$ for the period length and $B=JN+K\bin N$ for its number of ones. Multiplying step ratios gives $3^B<2^D$. Both $B,D$ are multiples of $d_0=N/\gcd(N,2)$. With $m$ the minimum state,
+\[
+  2^{-D/d_0}\le 1-3^{B/d_0}/2^{D/d_0}
+       \le 1-3^B/2^D
+       = 1-\prod_{x\ \mathrm{odd}}\Big(1-\frac1{3x+1}\Big)
+       \le D/(3m).
+\]
+Consequently $\lgx m=O(D/N+\lgx D)$ without a logarithmic input.
+
+Let $a=\lgx q\ge0$ and $v(j)=j\lgx C+a\binom j2$. In one lap the total log correction is $O(\lgx D)$ by distinctness of all departures. Therefore $v(N)=O(\lgx D)$ and, for every boundary,
+\[
+ \lgx X_j=\lgx X_0+v(j)+O(\lgx D),\qquad
+ v(j)=\frac{j}{N}v(N)-\frac{a}{2}j(N-j).
+\]
+The next boundary after $m$ has log height at most $\lgx m+T+SN$. The quadratic is smallest within $O(\lgx D+S)$ of its value at the midpoint. Thus for $|j-N/2|\le L+1$,
+\[
+          \lgx(X_j+1)\ll D/N+\lgx D+S(L+1)^2.
+\]
+
+If $N/u^2$ could tend to infinity, take $L=\lfloor\epsilon N/u\rfloor$ consecutive panels beginning at $j_0=\lfloor N/2\rfloor$, for a small fixed $\epsilon>0$. The clean interval estimate on page 16 uses only boundary states. Since $L/u\to\infty$ it gives
+\[
+ \max_{j_0\le j\le j_0+L}\lgx(X_j+1)
+          \gg (T+j_0S)L/u\gg\epsilon D/u^2 .
+\]
+But $D\gg N^2$, so the upper bound is $o(D/u^2)+O(\epsilon^2 D/u^2)$. Choose $\epsilon$ small enough to contradict it.
+\end{proof}
+
+\newpage
+\section{A finite test for arbitrary binary words}\label{sec:open}
+
+For a word $w$ let $p_t$ be its number of ones before date $t$, and $B_t$ the numerator from page 2 for that prefix. Its least positive lift $\rho(w)$ is the representative in $[1,2^{|w|}]$ of
+\[
+                    -3^{-p_{|w|}}B_{|w|}\pmod{2^{|w|}} .
+\]
+For an initial bound $X\le2^b$ put $U_t=(3^{p_t}2^b+B_t)/2^t$. This bounds each actual state at date $t$, whenever the word is realized within the initial bound.
+
+\heading{Panel rejection at scale $b$.}
+Use any contiguous factor beginning at $t$ with the form of page 1 and $u\ge1$. A rejection consists of such a parsing and parameters of Theorem~\ref{th:finite} with
+\[
+       Z=L(U_t+|f_1|),\qquad
+       2^{V_2}3^{V_3}\mathcal D>\mathcal U .
+\]
+All quantities are computed on the proposed factor. No initial integer $\le2^b$ can read the whole word in this case.
+
+\heading{A more flexible rejection.}
+Choose $r^2$ dates $t_{ij}$ in $w$ and data as on page 18 with $D=1$, $D_2\ge1$. Only the data are supplied. The candidate matrix itself has as entries the unknown states at these dates. Verify all of the following using the word.
+\begin{enumerate}
+ \item At each $t=t_{ij}$ at least $D_2$ bits remain. Test the binary approximation using the lift of the next $D_2$ bits as the entry.
+ \item Supply the rank-one matrices for the nonresidual levels at three and verify their individual valuation bounds. At $t=t_{ij}$ require $p_t\ge G_\ell(i+j-h)$. Use $B_t/2^t$ as the entry when checking the residual bound by subtracting the given nonresidual entries.
+ \item Require $b_i c_j\ge U_{t_{ij}}$ and $2^{V_2}3^{V_3}>n!BC$ in the notation of page 18.
+\end{enumerate}
+If there were an actual start $X\le2^b$, its state at $t$ would agree with the future lift modulo $2^{D_2}$. It would differ from $B_t/2^t$ by $3^{p_t}X/2^t$, of valuation at least $p_t$ at three. The actual matrix would therefore satisfy Proposition~\ref{pr:mixed}, contradicting the strict inequality. Both rejections use only finite data.
+
+\newpage
+\section{The remaining obligation for full Collatz}
+
+\target{W}{Lower bounds for lifts of the surviving words}
+For every integer $b\ge6$, prove there exists an integer $l\ge b$ such that every binary word $w$ of length $l$ with
+\[
+                8p_t>5t\qquad (1\le t\le l)
+\]
+and with neither rejection of page 20 at scale $b$ satisfies
+\[
+                    \rho(w)\notin [33,2^b].
+\]
+At each fixed length one could omit either or both rejection tests without changing the statement. A lift in the specified interval realizes the whole word, so neither rejection is possible at such a lift. The tests provide tools for eliminating classes of words before evaluating their lifts.
+
+\begin{theorem}
+W implies the full Collatz conjecture.
+\end{theorem}
+\begin{proof}
+Suppose some positive integer avoids one forever. Let $X$ be the least such integer. Every state along its path is at least $X$, and $X>32$ by direct iteration through 32. For each prefix of length $t\ge1$,
+\[
+  1\le\frac{\act^t X}{X}
+       \le\frac{(3+1/33)^{p_t}}{2^t}.
+\]
+Since $(100/33)^5<2^8$, this gives $8p_t>5t$. Choose $b\ge6$ with $X\le2^b$ and take $l$ from W. The actual prefix has $\rho(w)=X$ since $l\ge b$. By page 20 neither rejection is possible. This contradicts W, including if the least failure lies on a cycle. Reinserting the omitted even steps proves the ordinary conjecture.
+\end{proof}
+
+\heading{Scope of the reduction.}
+W has the logical strength of the conjecture. If all starts converge, each of the finitely many starts in the interval eventually has an odd fraction below $5/8$, because the shortcut loop has odd fraction $1/2$. Take a common length large enough. Thus even the prefix and lift tests alone eventually suffice under that hypothesis.
+
+The arithmetic issue is to force a large lift uniformly over the words that survive. Theorem~\ref{th:finite} gives a strict inequality in specific cases and Theorem~\ref{th:packing} restricts how many panels may be disturbed. No bound here shows that a general word with high prefix counts and small lift must have those patterns, or supplies the two observations of page 18 for an arbitrary failure.
+
+\status{W remains open. The finite calculations, including the base through 32, are in the \code{growing_repetitions}{checker}. The results here are paper proofs without Lean verification.}
+\end{document}

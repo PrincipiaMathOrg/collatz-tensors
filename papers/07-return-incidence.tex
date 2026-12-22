@@ -4,7 +4,7 @@
 \newcommand{\bits}{\{0,1\}}
 \begin{document}
 \paper{07}{Weighted return incidence}{Weighted returns and repeated blocks}
-\abstracttext{A weighted incidence matrix has two vanishing sums on an integer cycle. Tracking their joint determinant rules out every extra cycle whose successive binary return codings can reach a singleton. We bound the length of two repeated blocks and the scale of iterated returns on a simple path. For an extremal cycle, rearrangements preserving integrality give additional order and divisibility restrictions. The remaining statements for cycles and escape are on pages 14 and 24.}
+\abstracttext{A weighted incidence matrix has two vanishing sums on an integer cycle. Tracking their joint determinant rules out every extra cycle whose successive binary return codings can reach a singleton. We bound the length of two repeated blocks and the scale of iterated returns on a simple path. For an extremal cycle, rearrangements preserving integrality give additional order and divisibility restrictions. Ordering the cuts at each shift gives a further test without a parsing assumption. The remaining statements for cycles and escape are on pages 14, 24 and 35.}
 
 \section{The two rows forced by a cycle}
 
@@ -825,4 +825,323 @@ Choose a shortest extra lap and then the least state for its counts. It passes C
 \end{proof}
 
 \sources{The \code{extremal_words}{exact checks} reproduce the short shifts, the two orientations, the coordinated changes, the pairing tests, the grouped comparisons and the changes of clock. The arguments on pages 16--24 are paper proofs. The residual assertions N and E remain open.}
+\newpage
+\section{An order forced at every shift}\label{sec:translate}
+
+Keep $\gamma,D,\delta$ from page 1 and put $B=-\lgx\delta$. In this section the lap can be any primitive extra lap. There is no minimality comparison with other laps. Extend $J$ to all integer times by $J_{t+S}=J_t+K$. Define
+\[
+   h_i=Ki-SJ_i,\qquad H=\max_i h_i=h_t,\qquad P_i(n)=J_{i+n}-J_i
+                       \quad(n\in\ZZ).
+\]
+For a shift $0<r<S$ let
+\[
+   k=\min_i P_i(r),\qquad d_i=P_i(r)-k,\qquad
+   \Delta=Kr-Sk=\sum_{i=0}^{S-1}d_i .
+\]
+If $\Delta=0$ then all $P_i(r)$ are equal, so $e_{i+r}=e_i$ for every $i$. A periodic bit word has the same rational value at identical rotations, contradicting primitivity. Thus $\Delta>0$. Set
+\[
+     R=\lceil S/\Delta\rceil,\qquad i_j=t-jr\qquad(0\le j<R).
+\]
+
+\begin{lemma}\label{lem:ordershift}
+The cuts $i_j$ are distinct modulo $S$. In that order the values $P_{i_j}(n)$ are weakly decreasing for \emph{every} integer $n$. The states are strictly increasing and
+\[
+       X_{i_j}<K2^B,\qquad
+       0<X_{i_j}-X_{i_{j-1}}<\min(K,\Delta)2^B\quad (j\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $h_{i+r}=h_i+\Delta-Sd_i$, induction gives
+\[
+              h_{i_j}=H-j\Delta,\qquad d_{i_j}=0 \quad(j\ge1).
+\]
+Indeed a positive $d_{i_j}$ would give $h_{i_j}\ge H-j\Delta+S>H$. These heights are distinct. At $i=i_j$ with $j\ge1$,
+\[
+              P_{i+r}(n)-P_i(n)=d_{i+n}-d_i=d_{i+n}\ge0.
+\]
+For every selected $i$, including $t$, one has $h_{i+n}-h_i<S$. Each of the $K$ terms in
+\[
+        D X_i=\sum_{\substack{0\le n<S\\ e_{i+n}=1}}2^n3^{K-P_i(n)-1}
+\]
+is less than $2^S$. Replace $3$ by $2^{S/K}$ to bound its base-two logarithm by $S+(h_{i+n}-h_i-S)/K$. This proves the state bound.
+
+\newpage
+\subsection{Two readings of one positive difference}
+
+The coordinate $2X_i+1$ obeys $2(2X_{i+1}+1)=3^{e_i}(2X_i+1)+1$. Consequently
+\[
+              D(2X_i+1)=\sum_{n=0}^{S-1}2^n3^{K-P_i(n+1)} .
+\]
+For $i=i_j$, $j\ge1$, subtract the formula at $i+r$ to get
+\[
+   2D(X_i-X_{i+r})=\sum_{n=0}^{S-1}2^n3^{K-P_i(n+1)}
+                              (1-3^{-d_{i+n+1}}).
+\]
+Between one and $\Delta$ terms contribute. The logarithm of each leading factor is at most $S-1+(h_{i+n+1}-h_i)/K<S+1$ since $S<2K$. This gives the sign and the second bound.
+\end{proof}
+
+Let $\ell_j(a)$ be the distance from $i_j$ back to the $a$-th preceding one, counting a one immediately before the cut at distance one. For every $n>0$ the count $-P_{i_j}(-n)$ of preceding ones increases weakly in $j$, so $\ell_j(a)$ decreases weakly.
+
+\begin{theorem}[Simultaneous readings]\label{th:area}
+For all integers $b,c\ge0$ with $2^b3^c\ge\min(K,\Delta)2^B$,
+\begin{equation}
+    R-1\le\sum_{n=1}^b\big(P_t(n)-P_{i_{R-1}}(n)\big)
+          +\sum_{a=1}^c\big(\ell_0(a)-\ell_{R-1}(a)\big).
+    \label{eq:area}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If two adjacent cuts agree in the first $b$ prefix counts, their first $b$ future bits agree. Subtracting the corresponding affine maps shows $2^b$ divides the starting difference. Agreement in the $c$ backward distances gives an identical word from the $c$-th preceding one to each cut. The two final states therefore differ by a multiple of $3^c$. Empty readings cost nothing.
+
+The product of the two divisors exceeds the positive difference by Lemma~\ref{lem:ordershift}. Hence at least one integer coordinate drops at each transition. Summing the drops proves \eqref{eq:area}.
+\end{proof}
+
+This argument charges only differences between adjacent cuts. No coprimality of $S$ and $K$ is needed. The $S-r$ test also controls $S\max_i P_i(r)-Kr$ by complementation.
+
+\newpage
+\subsection{Uniform separation from the mean}
+
+\begin{corollary}\label{cor:shift}
+Put $M_\Delta=\lceil\lgx\min(K,\Delta)+B\rceil$. For every proper shift,
+\begin{align}
+ R-1&\le\sum_{n=1}^{M_\Delta}
+             \min\left(n,\left\lceil (H-h_{t+n})/S\right\rceil\right)
+       \le M_\Delta(M_\Delta+1)/2 .                           \label{eq:tri}
+\end{align}
+In particular, uniformly over primitive extra laps and shifts,
+\[
+    Kr-S\min_i P_i(r)\gg S/(\lgx S)^2,\qquad
+    S\max_i P_i(r)-Kr\gg S/(\lgx S)^2 .
+\]
+If $\max h-\min h\le A S$ for a fixed $A$, both lower bounds improve to $\gg_A S/\lgx S$. The asymptotic conclusions use the external estimate on page 4.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:area} take $b=M_\Delta,c=0$. Each difference at index $n$ is at most $n$ and equals
+\[
+ P_t(n)-P_{i_{R-1}}(n)
+     =\frac{h_{i_{R-1}+n}-h_{t+n}+(R-1)\Delta}{S}
+     <1+\frac{H-h_{t+n}}{S}.
+\]
+Use integrality for the ceiling. Since $B=O(\lgx S)$ by page 4, $M_\Delta=O(\lgx S)$. Apply the two bounds on $R$ to $r$ and $S-r$.
+\end{proof}
+
+\heading{A quick example.}
+Suppose the heights are contained in an interval of length less than $2S$. Then $R\le 1+2M_\Delta$. The weaker triangular estimate on the right of \eqref{eq:tri} can allow many more cuts. The next family separates the two tests even when neither return coding on the individual bits can start.
+
+\heading{Why measure the total excess?}
+A window with the fewest ones may differ from the mean by much less than one. The bound controls the product of this deficit and the period. The point is that a small product would locate \emph{many} ordered cuts near one height maximum. Each of the two residue observations is taken on exactly those cuts. Neither an assumed bound on the maximum state of the entire lap nor an estimate on the number of possible return words enters the proof.
+
+\newpage
+\section{A family separated by the order test}\label{sec:apery}
+
+Here the states are \emph{rational} values from the lap formula. The construction produces no integer cycle. We will prove that all the triangular bounds hold, yet one of the sums in \eqref{eq:tri} is too small.
+
+For a sufficiently large integer $j$ set $K=2^j$. Choose the unique odd integer $S$ with $\gamma K+1<S<\gamma K+3$. Define
+\[
+ L=S-K,\quad w=\lfloor(2L-K)/4\rfloor,\quad a=K-L+2w,\quad
+ q=2\left\lceil\frac{5S}{2(j+1)^2}\right\rceil .
+\]
+Here $L/K\to\gamma-1$, $a/K\to1/2$, and $0<q<2w<a<L<K$. Let
+\[
+ \Gamma=\{0\}\cup\{n\ge q:n\text{ even}\}\cup\{n\ge a:n\text{ odd}\}.
+\]
+It is closed under addition and contains $K,L,S$. Let $h_i$ be the least element of $\Gamma$ congruent to $Ki$ modulo $S$. As $K$ is coprime to $S$, these heights visit each residue once. All lie in $[0,S+a)$. Closure under $K$ and $L$ gives
+\[
+       h_i-L\le h_{i+1}\le h_i+K .
+\]
+The only choices are the endpoints. Write $h_{i+1}=h_i+K-Se_i$. Thus $e_i=1$ exactly when $h_i-L\in\Gamma$. This defines a primitive word with $K$ ones, by coprimality.
+
+\heading{Calculating the shifts.}
+For every proper $r$ we have
+\[
+       \Delta_r=\max_i(h_{i+r}-h_i)\ge h_r\ge q .
+\]
+When $Kr\equiv q\bmod S$, equality holds by closure under $q$. Here $B\in(0,1)$ and $M_q=\lceil\lgx q+B\rceil=j-O(\lgx j)$. Thus all shifts pass the triangular bound since
+\[
+       R_r\le\lceil S/q\rceil\le\lceil(j+1)^2/5\rceil
+                       \le 1+M_q(M_q+1)/2 .
+\]
+At equality $\Delta_r=q$, the left side $R_r$ grows quadratically in $j$. The height range is below $2S$, so $R_r\le1+2M_q$ fails for large $j$.
+
+\newpage
+\subsection{Checking the two return alphabets}
+
+A height $h\in\Gamma$ occurs in the word exactly when $h-S\notin\Gamma$. At a zero, the heights are precisely
+\[
+                    \{h\in\Gamma:h-L\notin\Gamma\}.
+\]
+Indeed $h-S\in\Gamma$ would imply $h-L\in\Gamma$. The number of consecutive ones following this zero is $\max\{n\ge0:h+K-nL\in\Gamma\}$. Closure under $L$ ensures that every intermediate subtraction is possible.
+
+At $h=0$ this number is zero since $K-L$ is odd below $a$. At $h=2w$ it is one since $2w+K-L=a<L$. There must be a value at least two by the mean $K/L>1$. Thus at least three counts separate consecutive zeros.
+
+Immediately after a one the heights are precisely
+\[
+                    \{h\in\Gamma:h-K\notin\Gamma\}.
+\]
+Indeed in reverse the predecessor is $h-K$ if this lies in $\Gamma$, and $h+L$ otherwise. The number of zeros immediately before that one is $\max\{n\ge0:h+L-nK\in\Gamma\}$. The heights $0,a,2K-L$ give $0,1,2$ respectively, using $a+L-K=2w$ and $K-L\notin\Gamma$. Neither initial return coding applies.
+
+\heading{The minimum can grow.}
+Since $|h_{i+n}-h_i|<2S$, $P_i(n)<Kn/S+2$. In the original sum for $D X_i$ each odd term is larger than $3^K/27$, by $2^S>3^K$. Also $D<7\cdot3^K$. Thus all the rational states exceed $K/189$.
+
+\begin{example}
+For $j=11$, $(K,S,w,a,q)=(2048,3249,88,1023,114)$. At $r=1596$ the chain has $R=29$ cuts and $M_q=8$. The triangular bound allows $37$. The actual sum of the eight prefix differences is six, allowing only seven. The floor of the rational minimum is $205$ and both return counts range over $\{0,1,2\}$.
+\end{example}
+
+\sources{The \code{ordered_cuts}{ordered cuts checker} builds the words and verifies the displayed instance by integer arithmetic. The family separates two necessary tests. Other direct ways of detecting nonintegrality can also apply.}
+\newpage
+\section{Sign changes at arbitrary cuts}\label{sec:shatter}
+
+We now allow cuts anywhere in a path, with no prescribed shift. At each cut the state is an integer. Compare two cuts $i,j$ by the signs of $P_i(n)-P_j(n)$ in increasing order of $n$, erasing zeros. An alternation is a transition between opposite strict signs.
+
+\begin{theorem}\label{th:crossings}
+Let $R$ distinct states lie in an interval of width strictly less than $2^M3^q$. At each corresponding cut observe $Q$ past and $M$ future departures, with at least $q$ ones in each observed past. If each pair has at most $d$ alternations for $-Q\le n\le M$, then
+\begin{equation}
+    R\le \sum_{\substack{j,k\ge0\\j+k\le d+1}}
+                  \binom{Q+1}{2j}\binom{M+1}{2k} .              \label{eq:shatter}
+\end{equation}
+Here $Q,M,q,d$ are nonnegative integers. With $Q=q=0$ the bound also holds when all states have the same residue modulo $3^b$ and the interval has width less than $2^M3^b$.
+\end{theorem}
+
+\begin{proof}
+Equal future and past words force $2^M3^q$ to divide the state difference, as on page 26. Under the last hypothesis the same reasoning uses the given common residue. Thus all observed rows are different.
+
+Read each side outwards. For side length $L$ and count function $p$ on that side, record all the truth values
+\[
+        p(a+b-1)\ge a\qquad (a,b\ge1,\ a+b\le L+1).
+\]
+These determine the side. A set of coordinates is called shattered if all assignments on it occur. The number of distinct rows is at most the number of shattered sets. Indeed, separate the rows according to one coordinate and erase it. The union and intersection of the two resulting families have sizes adding to the original size. Each set shattered by the union was already shattered. Each set shattered by the intersection can also include the erased coordinate. Induct from zero coordinates.
+
+In a shattered set on one side, sorting by $a$ must give both $a$ and $b$ strictly increasing, since raising $a$ or lowering $b$ can only make the event harder. The possible lists of length $j$ are counted by $\binom{L+1}{2j}$, via
+\[
+              a_1<\cdots<a_j<L+2-b_j<\cdots<L+2-b_1 .
+\]
+
+\newpage
+\subsection{From symbolic orders to actual heights}
+
+Now take any shattered set with $j$ past and $k$ future coordinates and $j+k>0$. Their dates are distinct. Choose two complementary assignments that alternate strict count order in chronological order, reversing the truth convention on the past since $p(n)=-P_i(-n)$ there. This forces at least $j+k-1$ alternations. Summing over the possible lists proves \eqref{eq:shatter}.
+\end{proof}
+
+\begin{corollary}\label{cor:real}
+For $R$ distinct starts in $[2^{M-1},2^M)$ with $M\ge1$, suppose each pair changes its strict order of \emph{actual states} at most $d$ times over dates $1,\ldots,M$. Then
+\[
+                   R\le \sum_{j=0}^{d+1}\binom{M+1}{2j}.
+\]
+\end{corollary}
+\begin{proof}
+For a start $x$ with $p$ ones in the first $n$ bits,
+\[
+        T^n x=3^p2^{-n}(x+c),\qquad
+        0\le c\le (2^n-1)/3 .
+\]
+Each odd departure at date $s$ adds $2^s/3^{P_0(s)+1}$ in input units. If a start has a strictly higher count at date $n\le M$ than another, the state ratio in that direction is strictly greater than
+\[
+                    \frac{3\cdot2^{M-1}}{2^M+2^M/3}=\frac98 .
+\]
+Thus the actual orders contain every strict count order as a subsequence. Apply Theorem~\ref{th:crossings}.
+\end{proof}
+
+\heading{Many disjoint pairs.}
+For a fixed $C\ge1$ consider a simple lap with all states $\le S^C$. For every $\epsilon>0$ there is $c>0$ such that all but $O(S^\epsilon\lgx S)$ cuts can be matched in disjoint pairs in the same dyadic interval, each with at least $cM$ alternations by its own date $M$. Indeed take $2c<1/2$ with $C H_2(2c)<\epsilon$ for binary entropy $H_2(x)=-x\lgx x-(1-x)\lgx(1-x)$. Greedily remove such pairs in each interval and apply the corollary to the remainder. The binomial sum is $\le 2^{M H_2(2c)+O_c(1)}$, by expanding $(2c+1-2c)^{M+1}$ and lower bounding the probability weight of each retained term.
+
+\newpage
+\section{What simple paths must do locally}\label{sec:local}
+
+\heading{Ordered cuts near a segment minimum.}
+Let distinct positive states occur throughout a segment from $t_0$ through $t_s$, and suppose $m=X_{t_0}$ is its minimum. Choose cuts $t_0<t_1<\dots<t_s$ so that
+\[
+             3^{P_{t_0}(t_i-t_0)}\le2^{t_i-t_0}\qquad(0\le i\le s).
+\]
+Put $k=P_{t_0}(t_s-t_0)$ and $M=\lceil\lgx(1+k)\rceil$. Then all cut states lie in $[m,m+k]$, since the $k$ odd departures are distinct integers at least $m$ and
+\[
+         X_{t_i}\le m\prod_{a=0}^{k-1}(1+1/(m+a))=m+k .
+\]
+If no pair changes strict prefix-count order in the next $M$ bits, then $s\le M(M+1)/2$ by Theorem~\ref{th:crossings}. All required bits must be observed. For instance this order condition holds if each interval $[t_i,t_{i+1})$ minimizes its count among its translates by $0,\ldots,M$. The change of that count on translation by $n$ equals $P_{t_{i+1}}(n)-P_{t_i}(n)$.
+
+\begin{proposition}\label{pr:opposite}
+Set $a=\lceil\lgx(x+1)\rceil$ and $n=4a+4$. In any $9a+10$ consecutive distinct positive departures starting from $x$, there are two equal-length factors of length $\le n+1$ starting with opposite bits, where the one starting with zero contains more ones.
+\end{proposition}
+\begin{proof}
+Otherwise discard the initial run and one further bit. The run has length at most $a$ by divisibility of $x$ or $x+1$. In the remaining word any two windows of the same length $\le n$ differ in count by at most one. Indeed move the higher one back through preceding ones, increasing its count weakly, and the lower one back through preceding zeros. Both stop at opposite preceding bits because the discarded portion contains both bits. A gap of two would give the prohibited factors by adjoining those bits.
+
+Use the first $2n+1$ remaining bits. At each length below $n$ at most one factor occurs with both continuations. Two such factors of the same length would, by their longest common suffix $z$, give both $0z0$ and $1z1$. Thus the number of factors grows by at most one per length and at most $n+1$ different $n$-factors occur. Two of the $n+2$ starts agree. Their states are distinct and below $(x+1)(3/2)^{a+n+2}<2^n$, since $\lgx(3/2)<3/5$. Binary lifting gives a contradiction.
+\end{proof}
+
+\newpage
+\section{Large excess at every shift is possible}\label{sec:large}
+
+Here is a second infinite family of primitive rational words. Every proper shift has $\Delta\ge S-K$. Even so, the few alternations on a large subset of cuts will contradict \eqref{eq:shatter} for integral states.
+
+Choose $S,K\to\infty$ so that $1\le K(S-\gamma K)\le4$. For example take upper continued fraction convergents $s/k$ of $\gamma$ with $0<e=s-\gamma k<1/k$ and multiply both integers by $\lceil(ke)^{-1/2}\rceil$. The convergent bounds follow from the alternating unit determinant of consecutive convergents and the intervening value of $\gamma$. Write
+\[
+       \alpha=K/S,\qquad
+       l=\lceil5\lgx\lgx S\rceil,\qquad F=\lceil2048\lgx S\rceil .
+\]
+Begin with $e_i=\lfloor(i+1)\alpha\rfloor-\lfloor i\alpha\rfloor$, whose heights are in $[0,S)$. For large $S$, $5/8<\alpha<0.64$. Preserve the counts on the following disjoint intervals.
+\begin{enumerate}
+ \item On the first $48l$ bits put all $z$ zeros before all the ones. Here $z\ge17l$.
+ \item Use $2^l$ further intervals of length $4l$ separated from one another and the first by circular gaps exceeding $4F$. This fits since $2^l F=o(S)$. Put a different $l$-bit string first in each, then fill to the original count. Both symbol counts exceed $l$.
+ \item Partition the word from index zero into groups of 256 and a remainder. In each full group disjoint from the preceding intervals mark one $10$ in its first six positions and optionally change it to $01$. Such a pair exists since the original word contains neither $00$ nor $111$ by the floor counts.
+\end{enumerate}
+
+The unique height maximum is $H=zK$ at the end of the initial zeros. The two neighbors are lower by $K$ and $S-K$. Elsewhere outside the first interval the heights have absolute value $\le(4l+1)S$, too small to compete. Thus the modified word is primitive and $H-h_{t-r}\ge S-K$ at the maximum for every proper $r$. This implies the claimed lower bound for $\Delta$.
+
+All $l$-bit strings occur, which in particular blocks both initial return codings. The height range is $O(lS)$. With $E=S-\gamma K$ the lap formula at any cut gives
+\[
+ \frac{K}{3}2^{B-(H-\min h)/K-E}\le X_i\le
+                  \frac{K}{3}2^{B+(H-h_i)/K}.
+\]
+
+\newpage
+\subsection{Too few sign changes}
+
+Indeed, after extracting $2^B/3$, each odd summand has log base two equal to $(h_{i+n}-h_i)/K-E(1-P_i(n)/K)$. Hence every rational state is $S^{2+o(1)}$. Choose an integer $M=2\lgx S+O(l)$ with $2^M\ge\max_i X_i$.
+
+Remove cuts whose next $M$ bits touch either of the first two changes, and cuts whose own height the optional interchanges modified. This removes at most $O((1+2^l)(M+l))+S/256$ cuts. The remaining $R\ge S/2$ cuts have counts
+\[
+             P_i(n)=\lfloor n\alpha+\{i\alpha\}\rfloor
+\]
+at all but $M/256+O(1)$ dates in $0\le n\le M$. Indeed only an endpoint between the two interchanged bits can affect the count. The original floors have a fixed weak order at every date. Each exceptional date for either of two cuts contributes at most two additional alternations. With $d\le4M/256+O(1)$, integrality would imply
+\[
+              S/2\le R\le 2^{(H_2(1/32)+o(1))M}=o(S)
+\]
+by Theorem~\ref{th:crossings}, since $H_2(1/32)<1/2$.
+
+\heading{Avoiding a repeated parsing.}
+One can choose the optional swaps so that no length $F$ factor repeats. Choose independently by fair coins. Any such window contains $v\ge F/256-O(l)$ whole marked pairs. Equality to its translate by a nonzero shift forces each first bit to be a constant, another variable or its complement. A self-comparison forces a bit equal to its complement. Otherwise each connected component of the equality constraints is fixed or has at most two choices on at least two variables. Thus at least $v/2$ independent bits are lost, even counting variables outside the source window. A union bound gives failure probability at most $S^2 2^{-v/2}=o(1)$ using the uniform lower bound on $v$.
+
+In a two-word parsing with each word used twice or more, both lengths are now below $F$. If at least one exceeds one, the number of complete block sequences of total length $\le l$ is $O(\varphi^l)$ for $\varphi=(1+\sqrt5)/2$, by the Fibonacci recurrence bound for lengths one and two. A factor has at most $2F$ starting offsets and at most two choices of final partial block of prescribed length. Thus only $O(F\varphi^l)=o(2^l)$ factors occur, impossible. This excludes all such parsings except by the bits themselves.
+
+The example does force some duplicate shorter binary readings. It does not separate the sign test from a search through every pair of such readings.
+\newpage
+\section{Remaining statements with the new tests}
+
+The shift and alternation tests can be imposed together. In a circular word all past and future readings wrap around, with the signed convention on page 25. For proposed states $C_U/D$ which are rational, an interval still has its ordinary real width. Use the main inequality \eqref{eq:shatter} without its last common-residue variant.
+
+\target{Z}{Circular words with order restrictions}
+Use the domain and all tests of N on page 24. Add the following necessary tests.
+\begin{enumerate}
+\item For each proper shift $r$ and every maximum cut $t$ the conclusions of Lemma~\ref{lem:ordershift} and \eqref{eq:area} hold for the prescribed chain and all allowed $b,c$.
+\item For every subset of cuts with distinct states and every choice of $M,Q,q,d$ satisfying the hypotheses on width, counts and alternations in Theorem~\ref{th:crossings}, the bound \eqref{eq:shatter} holds.
+\end{enumerate}
+Prove that every such primitive word has $D\nmid C_U$ for some rotation $U$.
+
+\target{P}{A restriction at future minima}
+For every integer $x>32$, prove there exists $L\ge1$ such that if the first $L$ departing states from $x$ are distinct and all at least $x$, at least one of the following holds within this segment.
+\begin{enumerate}
+\item One of the two alternatives of E holds with $n=x$.
+\item Some cuts with the observations of Theorem~\ref{th:crossings} satisfy the width, count and alternation hypotheses but have cardinality strictly greater than the right side of \eqref{eq:shatter}.
+\item Some subsegment of the length in Proposition~\ref{pr:opposite}, computed at its own start, has no pair as in that proposition.
+\end{enumerate}
+
+\begin{theorem}
+Z and P jointly suffice for full Collatz with the inputs to Theorem~\ref{th:singleton}.
+\end{theorem}
+\begin{proof}
+The extra lap selected on page 24 passes the new tests, contrary to Z. An unbounded path consists of distinct positive integers. Take its least value $x$ and start there. Starts through 32 reach one. Every prefix at $x$ meets P's premise, while pages 10--13 and 30--32 preclude each conclusion. Thus there is no such path.
+\end{proof}
+
+\status{Both statements are open. P is equivalent in strength to bounding all orbits. The tests exclude structured words, but no argument here forces any one of their violations on an arbitrary simple path.}
 \end{document}

@@ -85,6 +85,23 @@ def paths():
     print("7  Weighted return determinant", det)
 
 
+def panels():
+    # The integer 193528050 starts with the seven words 1**j followed by 0.
+    from growing_repetitions import budgets, determinant, model, v
+    x = 193528050
+    z = [2*(x+1)]
+    for j in range(7):
+        for bit in "1"*j + "0":
+            assert x % 2 == int(bit)
+            x = shortcut(x)
+        z.append(2*(x+1))
+    hankel = [z[i:i+3] for i in range(3)]
+    value = determinant(hankel)
+    lower = budgets(model([("1", "0")]), 7, 3, 3, 0, 1, z[0])[0]
+    assert v(value) == lower == 18
+    print("8  Hankel determinant", value, "exact power of two", lower)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions required")
@@ -93,3 +110,4 @@ if __name__ == "__main__":
     walsh()
     crossing()
     paths()
+    panels()
