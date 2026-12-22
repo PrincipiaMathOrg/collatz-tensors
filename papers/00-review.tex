@@ -1,41 +1,43 @@
 \documentclass[11pt]{article}
 \usepackage{collatzpaper}
 \begin{document}
-\paper{00}{Comparative review}{Seven tensor constructions for Collatz}
-\abstracttext{Three Astra reviewers assessed all seven constructions from arithmetic, dynamical and geometric perspectives. All three now put signed path substitutions first. For certain inputs this method produces a genuine integer of smaller weight. The decisive question is whether failure of the original path transfers to a cheaper one. Both unbounded orbits and additional cycles remain open.}
+\paper{00}{Comparative review}{Eight tensor constructions for Collatz}
+\abstracttext{Three Astra reviewers each assessed all eight constructions. Signed path substitutions lead the comparison. They give a smaller positive integer in one common weight on several classes of inputs. Producing a cheaper comparison on the remaining inputs is open. Each reviewer placed the new Hankel argument among their first three choices. Its prospects for a finish by one calculation received lower scores.}
 
 \section{Where to look first}
 
-The table ranks the \href{\repo/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers}{papers as reviewed}. Each name links to the paper. The three middle columns are means on a scale of 1 to 5. A larger barrier score is worse. All other scores increase with preference.
+The table ranks the \href{\repo/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers}{eight papers as reviewed}. Each name links to its paper. The three middle columns are means on a scale of 1 to 5. A higher barrier score means a more serious obstacle. Higher scores in the other two columns are better.
 \begin{center}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.17}
 \begin{tabular}{@{}rclrrrc@{}}
 \toprule
 Rank & ID & Construction & Promise & Barriers & Calculation & Points\\
 \midrule
-1 & 06 & \articlelink{06-signed-substitutions}{Signed path substitutions} & 3.67 & 4.00 & 2.00 & 23\\
+1 & 06 & \articlelink{06-signed-substitutions}{Signed path substitutions} & 4.00 & 4.00 & 2.00 & 24\\
 2 & 05 & \articlelink{05-first-crossings}{First crossings} & 3.33 & 4.00 & 2.00 & 22\\
 3 & 07 & \articlelink{07-return-incidence}{Weighted return incidence} & 3.67 & 4.33 & 1.67 & 21\\
 4 & 03 & \articlelink{03-digit-addition}{Digit addition} & 3.33 & 4.67 & 2.00 & 20\\
-5 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.67 & 4.67 & 1.67 & 17\\
-6 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 4.67 & 1.33 & 16\\
-7 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.67 & 5.00 & 1.67 & 16\\
+5 & 08 & \articlelink{08-growing-repetitions}{Growing repetitions} & 3.67 & 4.67 & 1.33 & 19\\
+6 & 02 & \articlelink{02-semigroup-multiplication}{Semigroup multiplication} & 2.67 & 4.67 & 1.67 & 17\\
+7 & 01 & \articlelink{01-affine-residues}{Affine residues} & 2.67 & 4.67 & 1.33 & 16\\
+8 & 04 & \articlelink{04-walsh-parity}{Walsh parity probes} & 2.67 & 5.00 & 1.67 & 16\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent Each reviewer gives three judgments. \textbf{Promise} measures how directly the method could reach both kinds of failure. \textbf{Barriers} rates the severity of the missing inputs, from local to structural. \textbf{Calculation} rates the prospect that a specific computation or choice of parameters will suffice. A 1 indicates little evidence for such a finish. A 5 would require a concrete finite decision problem with a proof that a positive result suffices.
 
-With equal weights across factors and reviewers, the total is
+\noindent\textbf{Promise} measures how directly the method might reach both failure types. \textbf{Barriers} rates the difficulty of the missing ingredients, from local to structural. \textbf{Calculation} rates the prospect that one identified calculation or choice of parameters will suffice. A 5 would require a concrete finite problem with proof that a positive answer suffices. No reviewer went above 2 in that column.
+
+We weight the factors and reviewers equally. The point total ranges from 9 to 45 and is given by
 \[
        \sum_{\rm reviewers} \big(\text{promise}+6-\text{barriers}
                                       +\text{calculation}\big).
 \]
-The range is 9 to 45. A tie uses the reviewers' head-to-head preferences. Arithmetic and geometry put 01 ahead of 04. Two reviewers individually place 07 second. The aggregate favors 05 there because it faces lower reported barriers and has a higher calculation score. Giving priority to promise alone ties 07 with 06.
+A tie uses head-to-head preference. Arithmetic and geometry both put 01 above 04. Paper 06 leads under any strictly positive weighting of the three means, since it has the highest promise and ties for best on each other factor.
 
-\heading{How to read this.}
-The scores are editorial judgments by three AI agents using the same model. They are correlated and have no probabilistic interpretation. No reviewer gave a calculation score above 2. Several exact calculations already work, but each leaves a universal arithmetic assertion open.
+\heading{How to read the numbers.}
+The three reviewers scored separately. They use the same model and helped develop or audit these arguments. Their judgments are correlated and carry no probabilistic interpretation. Pages 5 and 6 compare the scores with the personal orders and earlier reviews.
 
-\status{Each paper gives at least one explicit sufficient chain to full Collatz. The series contains paper arguments and reproducible finite checks. It contains no claimed solution or Lean certification.}
+\status{All eight papers give explicit sufficient chains to full Collatz. Both unbounded trajectories and additional cycles remain open. The series contains paper proofs and reproducible finite checks, without Lean certification.}
 
 \newpage
 \section{Which assertions would finish the proof?}
@@ -50,11 +52,14 @@ On each remaining input, force a decline in the prescribed weight or transfer to
 \heading{\articlelink{05-first-crossings}{05. First crossings}\quad J (p.~12).}
 Exclude infinite sequences of the specified jumps above 32 that meet the exact integer condition. Other choices are S or P (p.~4), A (p.~9), or the two compression upper bounds E+C (p.~7). A bound on large escapes alone would leave the cycle problem.
 
-\heading{\articlelink{07-return-incidence}{07. Weighted returns}\quad C+E (p.~14) or N (p.~24) with E.}
-Show that some rotation of each surviving primitive circular word fails the required divisibility test. N imposes extra tests at an extremal cut. E must also force a forbidden pattern on long simple paths from each fixed start. The cycle reduction uses the real logarithmic estimate and finite calculation on pp.~2--4. The separate large computational base on p.~9 is optional.
+\heading{\articlelink{07-return-incidence}{07. Weighted returns}\quad Z+P (p.~35).}
+Show that a surviving primitive word fails divisibility at some rotation, and force a forbidden configuration on simple paths from future minima. C+E (p.~14) or N (p.~24) with E also suffice. The cycle argument uses a logarithmic estimate and finite calculation on pp.~2--4. The large base on p.~9 is optional.
 
 \heading{\articlelink{03-digit-addition}{03. Digit addition}\quad I (p.~2), S or V (p.~4).}
 Construct a trit-to-block injection within the stated budget on some prefix, bound a signed average, or build a nonnegative potential. The single-date option C (p.~7) additionally needs P and D from that paper.
+
+\heading{\articlelink{08-growing-repetitions}{08. Growing repetitions}\quad W (p.~21).}
+For every starting scale, force a sufficiently large least positive lift or a value below 33 on all surviving words with more than five eighths odd steps in every prefix.
 
 \heading{\articlelink{02-semigroup-multiplication}{02. Semigroup multiplication}\quad S (p.~4) or M (p.~5).}
 Bound the signed average of the carry-sensitive score on actual odd trajectories, or prove a strict exponential upper estimate for the rank moment on the indicated weighted interval.
@@ -66,10 +71,10 @@ Cover each dyadic interval by certificates of meetings with smaller positive sta
 Make an off-diagonal correlation average have nonpositive lower limit. The conditional choice W (p.~3) needs both G and D of that paper. T uses neither.
 
 \heading{Why some targets look as hard as Collatz.}
-An equivalence tells us backwards as well as forwards what an upper bound would cost. For example, a failure at an odd $m$ contributes at least $1/(5m^2)$ in the lower limit of the weighted average in 02. Each other fixed odd start contributes a nonnegative lower limit, and the tail is uniformly summable. The point of S is the precise sign and distribution a proof must control. A negative average on one complete residue system supplies no such control.
+Several statements are equivalent to Collatz. They specify an exact estimate and the domain where a new argument is needed. For example the mean in 02 is negative on a complete residue system, but that calculation gives no bound on every individual orbit.
 
 \newpage
-\section{What changed the assessments?}
+\section{Why the first three stand out}
 
 \subsection{Two ways to follow a single failure}
 
@@ -81,7 +86,7 @@ One can weaken the aim. For each residual $m$ it suffices to find $y$ with
  w(y)<w(m),\qquad \liminf_{n\to\infty}
              \frac{p_n(m)-p_n(y)}{n}\le\frac18 ,
 \]
-where $p_n$ counts odd departures. A successful $y$ has limiting odd fraction $1/2$, whereas failure forces a lower limit strictly above $5/8$. The criterion therefore contradicts a failure of least weight. The choice of $y$ is the unresolved part.
+where $p_n$ counts odd departures. A successful $y$ has limiting odd fraction $1/2$, whereas failure forces a lower limit strictly above $5/8$. The criterion therefore contradicts a failure of least weight. H now protects the graph and five further classes under one weight. The choice of $y$ outside those classes is unresolved.
 
 \heading{05. A forced decomposition with one growing move.}
 On a failing trajectory, take odd dates minimizing a cumulative signed crossing score over the remaining future. There are infinitely many. For the refined score a gap $g=v_2(3x+1)$ earns $3$ if $g=1$ and $-4(g-2)$ otherwise. Between consecutive selected dates only a single gap of one can increase the state. On every admissible jump of $K$ gaps and total length $S$ the true endpoint is
@@ -98,13 +103,22 @@ If a primitive extra integer cycle with minimum $m$ has a circular parsing by $A
 \[
                          |A|+|B|\le167\log_2m .
 \]
-This result uses neither a computation of the conjecture up to a large base nor a linear form in logarithms. It reaches pairs beyond those reduced by the original determinant argument. The barrier is to rule out the remaining words. A path without repetitions requires its own argument. Two reviewers favor this route over 05, while the arithmetic reviewer places it fifth because of those two separate barriers.
+This result uses neither a computation of the conjecture up to a large base nor a linear form in logarithms. It reaches pairs beyond those reduced by the original determinant argument. The newer argument orders the cuts near a height maximum at \emph{every} shift, even when there is no useful parsing. Combining binary observations of the future with ternary observations of the past separates adjacent cuts. One must still force a violation for all surviving words. A path with no repeated state requires a separate argument.
 
 \newpage
 \section{Arithmetic tests that help explain the order}
 
 \heading{03. A regularity obstruction.}
 Genuine long rises can begin in any prescribed residue class and end in any prescribed class prime to three. They can carry a large positive score. Consequently a nonnegative potential for the score cannot even have a finite normalized logarithmic limit at a single profinite point whose ternary coordinate is a unit. The one-date alternative shifts the problem to an upper bound under specified sampling and transport hypotheses.
+
+\heading{08. A lower bound at three sets of primes.}
+Write $P_i$ for a repeated binary word and $Q_i$ for a spacer. Take $N$ successive groups, with group $j$ reading $P_1^jQ_1\cdots P_d^jQ_d$, starting at $j=0$. For example, $(1^j0)^2$ begins $00,1010,110110$. The affine coordinates $Z_j$ at group boundaries satisfy
+\[
+              Z_{j+1}=Cq^j Z_j+\sum_i E_i H_i^j.
+\]
+Interpolation at two forces a nonzero minor of the matrix $(Z_{i+j-h})$. A different expansion at three bounds the same minor from below in divisibility. Polynomial factors give a further divisor coprime to six. In the example with $N=90$ these bounds together exclude starts up to $2^{51}$. Omitting any one loses the comparison at the displayed parameters.
+
+With at most two nonzero $E_i$ and sufficiently many groups, the required initial bit length is at least a fixed fraction of the entire word length, uniformly in the words, apart from constant boundary states. There are versions with growing numbers of terms and damaged groups. For arbitrary paths the missing ingredient is the production of incompatible estimates on one matrix. The lift test W states the residual question without a hypothesis of repeated words.
 
 \heading{02. A calculation that changes a sign.}
 The signed score sums to $-2$ on the 64 odd classes modulo 128. Suppressing recovered carries changes this sum to $+51$. This distinguishes the two ranks on a meaningful test. The remaining problem is an estimate on integer trajectories, where successive residues need not be uniformly distributed.
@@ -115,8 +129,59 @@ Rank for the affine observations is invariant under changes of intercept. Order 
 \heading{04. A bound on the benefit of tuning.}
 For $q$ time shifts the best attainable off-diagonal average lies within $2/q$ of the weighted squared temporal bias. Thus optimizing the shifts alone leaves this bias unresolved. In the conditional formulation, an artificial stopping test at 5 also gives the positive cost.
 
-\section{Individual scores before and after the new arguments}
-\noindent Entries give promise, barrier severity and calculation, in that order. The first three columns of scores assess the \href{\repo/tree/\basecommit}{21 December snapshot}. The last three assess the revised papers. A, D and G denote arithmetic, dynamics and geometry.
+\newpage
+\section{Individual ratings of the eight papers}
+
+Entries give promise, barrier severity and calculation, in that order. The rank at left follows the equal-weight rule on page 1.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rc ccc r@{}}
+\toprule
+Rank & ID & Arithmetic & Dynamics & Geometry & Points\\
+\midrule
+1 & 06 & 4/4/2 & 4/4/2 & 4/4/2 & 24\\
+2 & 05 & 3/4/2 & 4/4/2 & 3/4/2 & 22\\
+3 & 07 & 3/5/1 & 4/4/2 & 4/4/2 & 21\\
+4 & 03 & 3/4/2 & 4/5/2 & 3/5/2 & 20\\
+5 & 08 & 3/5/1 & 4/4/2 & 4/5/1 & 19\\
+6 & 02 & 3/4/2 & 3/5/2 & 2/5/1 & 17\\
+7 & 01 & 2/5/1 & 3/5/1 & 3/4/2 & 16\\
+8 & 04 & 2/5/2 & 4/5/2 & 2/5/1 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What each reviewer would try first}
+
+The reviewers also gave a separate ordering by research preference. These orderings permit a reviewer to give extra weight to one criterion or to a particular new result.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l cccccccc@{}}
+\toprule
+&1&2&3&4&5&6&7&8\\ \midrule
+Arithmetic & 06 & 08 & 05 & 07 & 03 & 02 & 01 & 04\\
+Dynamics & 07 & 06 & 08 & 05 & 03 & 04 & 01 & 02\\
+Geometry & 06 & 07 & 08 & 05 & 01 & 03 & 04 & 02\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{Arithmetic.}
+The common weight in 06 raises its promise score. The recurrence in 08 gives a uniform size obstruction and earns second preference, even though finding the requisite estimates on arbitrary paths is a major unresolved step.
+
+\heading{Dynamics.}
+Paper 07 moves to first place because the new shift and sign tests apply when neither initial return rule works. The first four choices tie on the three numerical ratings. The order reflects which constraints this reviewer would pursue.
+
+\heading{Geometry.}
+The common descent in 06 remains first. In 08, observing one matrix at several primes gives a new way to compare representations, while W still requires control outside the covered patterns.
+
+\heading{Sensitivity to the aggregation rule.}
+The majority order is 06, 07, 08, 05, 03, 01, 04, 02. Each paper wins against every later one by at least two votes. All three reviewers put 08 ahead of 05 and 03. Two high barrier scores and two low calculation scores put 08 fifth in the equal-weight table. The point totals and personal rankings answer different questions.
+
+\newpage
+\section{The first two reviews}
+\noindent Entries give promise, barrier severity and calculation, in that order. The first three columns of scores assess the \href{\repo/tree/\basecommit}{21 December snapshot}. The last three assess the \href{\repo/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers}{first seven papers}. A, D and G denote arithmetic, dynamics and geometry.
 \begin{center}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}c ccc r ccc r@{}}
@@ -134,8 +199,18 @@ ID&A&D&G&Points&A&D&G&Points\\ \midrule
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent The earlier order was 07, 04, 03, 06, 05, 02, 01. The first-round tie favored 05 by two votes to one. The \href{\repo/tree/main/papers}{paper index} gives both rounds of individual preferences, all sources and reproduction instructions.
+\noindent The original order was 07, 04, 03, 06, 05, 02, 01. The first-round tie favored 05 by two votes to one. The first seven papers ranked 06, 05, 07, 03, 02, 01, 04. At that stage all three reviewers put 06 first.
 
-\heading{Extensions after the review.}
-The scores above preserve both review rounds. Paper 06 now gives one weight that works for the graph and five additional classes, even when two trajectories take different numbers of steps. Paper 07 gives further restrictions by rearranging a least cycle while preserving integrality. Neither argument covers the remaining inputs.
+\subsection{What changed between rounds?}
+
+\heading{First release.}
+The new proofs produced an actual integer of lower weight in 06, identified a sharp ceiling on the jumps in 05 and established an unconditional alternative for 04. The last result also bounded the benefit of optimizing its time shifts.
+
+\heading{Eight-paper release.}
+A single weight in 06 now supports comparisons at different clocks and from internal cuts. Arithmetic raised its promise rating for 06 from 3 to 4. In 07 the extra cycle tests use rearrangements, ordered shifts and sign alternations. These changed personal preferences even when the three numerical ratings stayed the same. The eighth construction entered the series in this round.
+
+\heading{External inputs.}
+For the cycle argument in 07, the manuscript names the logarithmic estimate and gives a finite calculation. In other papers, some choices of sufficient conditions require outside results while alternative statements avoid them. The paper-specific bookmarks give the exact scope of each option.
+
+\sources{The \href{\repo/tree/main/papers}{paper index} gives all three rounds, links to the eight manuscripts and their LaTeX sources, and reproduction instructions. The \href{\repo/blob/main/papers/ratings.csv}{ratings file} records all 66 judgments and preference ranks. All proofs and open statements in the papers are mathematical text. The finite checks do not certify the uniform arguments.}
 \end{document}

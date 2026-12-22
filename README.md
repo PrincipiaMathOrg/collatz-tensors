@@ -1,31 +1,33 @@
 # Collatz tensors
 
-Seven ways to measure information along a Collatz trajectory. Each has a [standalone LaTeX paper](papers/), a compiled PDF and a small [executable example](checks/examples.py). The six original research notes are linked below.
+Eight arithmetic constructions for the Collatz conjecture. Each has a [standalone LaTeX paper](papers/), a compiled PDF and an [executable example](checks/examples.py). The [paper index](papers/README.md) lists exactly which statements in each paper would imply full Collatz.
 
-**22 December 2026 · Open problem.** Neither unbounded orbits nor nontrivial cycles have been excluded. The papers separate proved implications, external assumptions, finite evidence and the missing assertions. The arguments have no Lean certification here.
+**22 December 2026 · Open problem.** Neither unbounded orbits nor nontrivial cycles have been excluded. The papers separate proved implications, external inputs, finite evidence and open obligations. These arguments have no Lean certification here.
 
-## Three reviews of the seven constructions
+## Three reviews of the eight constructions
 
-Read the [comparative review](papers/00-review.pdf) or go to the [individual scores, LaTeX sources and exact obligations](papers/README.md). Three Astra reviewers independently assessed every construction and then reassessed the extended papers. They all put signed path substitutions first. Its finite graph can produce a lower-weight integer on covered inputs. A general transfer of failure to that integer is still open.
+Read the [comparative review](papers/00-review.pdf), [individual scores](papers/README.md#how-the-ranking-was-made) or [raw data](papers/ratings.csv). Three Astra reviewers assessed all eight methods. **Signed path substitutions** ranks first. It produces a positive integer of smaller weight in several classes. The unresolved question is how to transfer failure to a cheaper start in all remaining cases.
 
 | Rank | Paper | Promise ↑ | Barriers ↓ | Calculation ↑ | Points | One route to full Collatz |
 |---:|---|---:|---:|---:|---:|---|
-| 1 | [06 · Signed path substitutions](papers/06-signed-substitutions.pdf) | 3.67 | 4.00 | 2.00 | 23 | Force a transfer or compare odd counts with a start of lower weight. |
+| 1 | [06 · Signed path substitutions](papers/06-signed-substitutions.pdf) | 4.00 | 4.00 | 2.00 | 24 | Force a transfer or compare odd counts with a start of lower weight. |
 | 2 | [05 · First crossings](papers/05-first-crossings.pdf) | 3.33 | 4.00 | 2.00 | 22 | Rule out infinite paths of admissible jumps with the exact numerator. |
 | 3 | [07 · Weighted return incidence](papers/07-return-incidence.pdf) | 3.67 | 4.33 | 1.67 | 21 | Exclude the remaining circular words and force structure on simple paths. |
 | 4 | [03 · Digit addition](papers/03-digit-addition.pdf) | 3.33 | 4.67 | 2.00 | 20 | Build an injection with all auxiliary data charged, or bound a signed score. |
-| 5 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.67 | 4.67 | 1.67 | 17 | Bound the signed average of the rank score on actual odd trajectories. |
-| 6 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 4.67 | 1.33 | 16 | Cover each dyadic interval by meetings with smaller positive starts. |
-| 7 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.67 | 5.00 | 1.67 | 16 | Bound correlations for a growing set of distinct time shifts. |
+| 5 | [08 · Growing repetitions](papers/08-growing-repetitions.pdf) | 3.67 | 4.67 | 1.33 | 19 | Prove that surviving words with high odd counts have no small initial lift. |
+| 6 | [02 · Semigroup multiplication](papers/02-semigroup-multiplication.pdf) | 2.67 | 4.67 | 1.67 | 17 | Bound the signed average of the rank score on actual odd trajectories. |
+| 7 | [01 · Affine residues](papers/01-affine-residues.pdf) | 2.67 | 4.67 | 1.33 | 16 | Cover each dyadic interval by meetings with smaller positive starts. |
+| 8 | [04 · Walsh parity probes](papers/04-walsh-parity.pdf) | 2.67 | 5.00 | 1.67 | 16 | Bound correlations for a growing set of distinct time shifts. |
 
-Each factor is rated from 1 to 5. The columns show means. Points sum promise, 6 minus barrier severity, and the prospect of completion by one calculation across all three reviewers. The reviewers’ individual orders break the 16-point tie by two votes to one. These judgments guide research priorities. **No construction has a known finish by parameter tuning alone.**
+Each factor runs from 1 to 5. The columns show means. Points sum promise, 6 minus barrier severity, and the prospect of completion by one calculation across the three reviewers. The reviewers’ preferences break the 16-point tie by two votes to one. These judgments guide research priorities. **No reviewer gave any method more than 2 out of 5 for a finish by one calculation or parameter choice.**
 
-### After the reviews
+The [reviewed papers](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/a8dc0717b4bd18efabf939693b547154f01e8220/papers) include the new Hankel argument. All three reviewers placed 08 in their personal top three. Its structural barrier and low calculation score put it fifth by equal weighting. Paper 06 leads for any strictly positive weighting of the three mean scores.
 
-The scores refer to the [papers as reviewed](https://github.com/PrincipiaMathOrg/collatz-tensors/tree/06bf81be268268940277d0b149c137c2cb21f2b6/papers). Two extensions now give more restrictive sufficient conditions.
+### Recent results
 
-- [Paper 06](papers/06-signed-substitutions.pdf), pages 13–20, uses one weight for the original graph and five further classes of trajectories. The comparisons include different step counts and starts partway through a block. **H on page 20** asks for a cheaper comparison on the remaining inputs.
-- [Paper 07](papers/07-return-incidence.pdf), pages 16–24, uses rearrangements that preserve integrality on a cycle of least minimum for its length and odd count. They constrain the order of runs and rule out additional families. **N on page 24** states the remaining cycle problem. It still needs **E on page 14** for unbounded paths.
+- [Paper 06](papers/06-signed-substitutions.pdf), pages 13–20, uses one weight for the original graph and five additional classes of trajectories. The paths can take different numbers of steps. **H on page 20** asks for a cheaper comparison on the remaining inputs.
+- [Paper 07](papers/07-return-incidence.pdf), pages 16–35, studies changes of order at an extremal cut and both time directions at every shift. The tests also apply when no initial return coding works. **Z and P on page 35** separate the residual cycle and escape questions.
+- [Paper 08](papers/08-growing-repetitions.pdf) uses three divisibility bounds on one matrix of sampled states. With one or two active terms, reading enough of the prescribed growing repetitions requires an initial integer with at least a fixed fraction as many bits as the pattern, apart from constant boundary states. **W on page 21** asks for a lower bound on the least positive lift of every surviving word with high prefix counts.
 
 ## Start with a crossing
 
@@ -64,7 +66,7 @@ python -B checks/examples.py
 python -B verify.py
 ```
 
-The first command shows all seven examples. The second also runs the ten finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
+The first command shows all eight examples. The second also runs the twelve finite check programs below. A successful run checks specific inputs and arithmetic identities. It cannot verify the asymptotic claims or the external theorems cited by the papers.
 
 | Program | Coverage |
 |---|---|
@@ -78,8 +80,10 @@ The first command shows all seven examples. The second also runs the ten finite 
 | [Joint comparisons](checks/seven_transfer.py) | Five additional classes, different numbers of steps and the starting positions inside groups |
 | [Return paths](checks/return_paths.py) | Exact rational clipping for the 377 cases in the simple-path argument |
 | [Extremal cycles](checks/extremal_words.py) | Ordered shifts, simultaneous rearrangements, congruences and three grouped comparisons |
+| [Ordered cuts](checks/ordered_cuts.py) | Shifts, binary and ternary readings, alternations, local reversals and separating families |
+| [Growing repetitions](checks/growing_repetitions.py) | Negative indices, determinant bounds, twelve patterns and the three-factor obstruction |
 
-To rebuild all eight PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
+To rebuild all nine PDFs, run `python -B papers/build.py` with pdfLaTeX installed. The [paper index](papers/README.md#reproduction) lists the dependencies and the check-only option.
 
 ## Sources and scope
 
